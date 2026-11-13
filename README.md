@@ -15,10 +15,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The **pattern registry and instance engine** lives in [`server/mcp-server.ts`](./server/mcp-server.ts). It reads all patterns from [`lib/patterns.ts`](./lib/patterns.ts) at startup and exposes tools agents can use to discover patterns, spin up live instances, update state, and hand off between patterns.
 
-The core is a **TypeScript module**, not a daemon — Next.js API routes import it in-process. Two entrypoints wrap it:
+The core is a **TypeScript module**, not a daemon, Next.js API routes import it in-process. Two entrypoints wrap it:
 
-- [`server/mcp-server.ts`](./server/mcp-server.ts) — run directly to verify the registry (prints a banner, no transport).
-- [`server/mcp-stdio.ts`](./server/mcp-stdio.ts) — a real **MCP stdio server** (`@modelcontextprotocol/sdk`) exposing the seven tools below to any MCP client (Claude Desktop, Cursor, Windsurf, MCP Inspector).
+- [`server/mcp-server.ts`](./server/mcp-server.ts), run directly to verify the registry (prints a banner, no transport).
+- [`server/mcp-stdio.ts`](./server/mcp-stdio.ts), a real **MCP stdio server** (`@modelcontextprotocol/sdk`) exposing the seven tools below to any MCP client (Claude Desktop, Cursor, Windsurf, MCP Inspector).
 
 ### Verify the registry
 
@@ -68,10 +68,10 @@ Claude Desktop (`claude_desktop_config.json`):
 
 Each registered pattern includes:
 
-- **Triggers** — auto-generated from slug, title, and explanation for discovery
-- **State schema** — `title`, `description`, `evidence`, `context`, `workspace`, etc. (backing strength is pattern metadata only, not instance state)
-- **Handlers** — `instantiate`, `updateState`, `handoffTo`
-- **UI sections** — structured copy for chat previews and pattern cards
+- **Triggers**, auto-generated from slug, title, and explanation for discovery
+- **State schema**, `title`, `description`, `evidence`, `context`, `workspace`, etc. (backing strength is pattern metadata only, not instance state)
+- **Handlers**, `instantiate`, `updateState`, `handoffTo`
+- **UI sections**, structured copy for chat previews and pattern cards
 
 ### HTTP API (used by the web app)
 
@@ -81,7 +81,7 @@ When `npm run dev` is running, the MCP layer is reachable over HTTP:
 |----------|--------|---------|
 | `/api/patterns/discover` | POST | `{ "query": "record decisions" }` → ranked pattern matches |
 | `/api/patterns/[slug]` | GET | Full component definition for one slug |
-| `/api/instances` | POST | Instance lifecycle — see actions below |
+| `/api/instances` | POST | Instance lifecycle, see actions below |
 | `/api/chat` | POST | `{ "message": "..." }` → AI-style recommendations (uses discover + fetch internally) |
 
 **`/api/instances` actions:**
@@ -110,15 +110,15 @@ app/api/*                ← HTTP layer for the Next.js app
 
 ### Notes
 
-- **In-memory storage** — instances reset when the dev server restarts. For production, swap the `instances` / `installations` maps in `mcp-server.ts` for a database adapter.
-- **No Anthropic dependency** — the registry itself is pure TypeScript; `/api/chat` uses keyword discovery today (LLM integration can wrap the same tools).
-- **Full setup walkthrough** — see [/setup](http://localhost:3000/setup) or run the app and open `/setup`.
+- **In-memory storage**, instances reset when the dev server restarts. For production, swap the `instances` / `installations` maps in `mcp-server.ts` for a database adapter.
+- **No Anthropic dependency**, the registry itself is pure TypeScript; `/api/chat` uses keyword discovery today (LLM integration can wrap the same tools).
+- **Full setup walkthrough**, see [/setup](http://localhost:3000/setup) or run the app and open `/setup`.
 
 ## Deploy
 
 **GitHub:** push from this folder (remote: `IoC-patterns-and-server`).
 
-**Reviewa** (static prototype — advisor runs in-browser; instances are session-local):
+**Reviewa** (static prototype, advisor runs in-browser; instances are session-local):
 
 ```bash
 npm run deploy:reviewa
@@ -130,7 +130,7 @@ Updates https://epbhm84q.reviewa.work/
 
 ```
 app/
-  (site)/          Main site — homepage, gallery, advisor, pattern pages, setup, studio
+  (site)/          Main site, homepage, gallery, advisor, pattern pages, setup, studio
   (themed)/        Theme-switcher gallery at /design-system (internal reference)
   api/             Chat + instance APIs (dev only; excluded from Reviewa export)
 components/
@@ -162,7 +162,7 @@ npm run build:reviewa    # static export → out/ (runs scripts/fix-static-expor
 
 ## Docs
 
-- [`patterns.md`](./patterns.md) — numbered catalog (01–16)
+- [`patterns.md`](./patterns.md), numbered catalog (01–16)
 
 ## What stays private
 

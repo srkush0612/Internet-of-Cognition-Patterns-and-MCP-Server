@@ -11,7 +11,7 @@ import { V3Audience } from "@/components/v3/V3Audience";
 import { V3Footer } from "@/components/v3/V3Footer";
 
 export const metadata: Metadata = {
-  title: "HAX — human–agent interaction",
+  title: "HAX | human–agent interaction",
   description:
     "One pattern library for people and agents working together at scale. Explore patterns for what agents do and how people experience it.",
 };
@@ -50,13 +50,13 @@ export default function V3Homepage() {
               <h1 id="v3-title">One pattern library for people and agents <span>working together at scale.</span></h1>
               <p className="v3-lede">
                 Explore patterns for what agents do and how people experience
-                it—from first interaction to decisions, handoffs, and ongoing work.
+                it, from first interaction to decisions, handoffs, and ongoing work.
               </p>
               <div className="v3-actions">
                 <Link href="/v3/patterns" className="v3-action v3-action-primary">
                   Explore patterns
                 </Link>
-                <Link href="/v3#studio" className="v3-action v3-action-secondary">See Studio</Link>
+                <Link href="/v3/studio" className="v3-action v3-action-secondary">Open Studio</Link>
               </div>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default function V3Homepage() {
           <div className="v3-container">
             <div className="v3-section-heading">
               <h2 id="v3-comparison-title">See how HAX <span>elevates the AI experience</span></h2>
-              <p>Define when agents act, ask, defer, and hand off work—and how they involve the person in context.</p>
+              <p>Define when agents act, ask, defer, and hand off work, and how they involve the person in context.</p>
             </div>
             <V3Comparison />
           </div>

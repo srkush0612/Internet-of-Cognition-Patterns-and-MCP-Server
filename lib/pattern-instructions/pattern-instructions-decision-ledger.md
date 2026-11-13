@@ -1,4 +1,4 @@
-# Decision Ledger Pattern — Instructions & Rules
+# Decision Ledger Pattern, Instructions & Rules
 
 ## Pattern Summary
 
@@ -375,7 +375,7 @@ Research finding: "Decisions made in the moment lose their reasoning when time p
 ### Example 3: Process Decision (From Interview Research)
 
 ```
-Decision: Code review process — require 2 approvals vs. 1 approval
+Decision: Code review process, require 2 approvals vs. 1 approval
 Alternatives:
   - 1 approval (faster, more bugs slip through)
   - 2 approvals (slower, catches more bugs)
@@ -399,7 +399,7 @@ Research finding: "Preserve the reasoning behind decisions."
 
 **DO:**
 - ✓ "Shows why a decision was made" (clear)
-- ✓ "You made one choice from several options — this pattern captures why"
+- ✓ "You made one choice from several options, this pattern captures why"
 - ✓ "Add reasoning: what made this option better than alternatives?"
 - ✓ "This is a single decision, not disagreement" (honest redirect)
 - ✓ "Research shows teams need to preserve decision reasoning"

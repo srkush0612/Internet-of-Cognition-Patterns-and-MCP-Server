@@ -32,9 +32,9 @@ export async function generateMetadata({
   const detail = getV3PatternDetail(id);
   const card = getV3Patterns().find((pattern) => pattern.id === id);
   const source = getSourcePatternForV3Id(id);
-  if (!detail && !card) return { title: "Pattern — HAX" };
+  if (!detail && !card) return { title: "Pattern | HAX" };
   return {
-    title: `${detail?.name ?? source?.name ?? card?.name} — HAX`,
+    title: `${detail?.name ?? source?.name ?? card?.name} | HAX`,
     description: detail?.summary ?? source?.oneline ?? card?.summary,
   };
 }

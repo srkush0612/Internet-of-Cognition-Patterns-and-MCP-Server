@@ -210,7 +210,7 @@ function parseFieldTips(markdown: string): Record<string, string> {
   return tips;
 }
 
-/** Default workspace key mapping — overridden per slug in field-mappers */
+/** Default workspace key mapping, overridden per slug in field-mappers */
 function defaultWorkspaceMap(fields: InstructionFieldDef[]): Record<string, string> {
   return Object.fromEntries(fields.map((field) => [field.key, field.key]));
 }

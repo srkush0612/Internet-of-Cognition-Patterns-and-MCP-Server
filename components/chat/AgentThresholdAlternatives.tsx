@@ -97,7 +97,7 @@ export function AgentThresholdAlternatives({
           </span>
         </div>
         <p className="agent-threshold-alt__intro">
-          Explore 3 alternative views to understand this conflict better — click
+          Explore 3 alternative views to understand this conflict better, click
           a card to open it in the preview panel.
         </p>
       </div>

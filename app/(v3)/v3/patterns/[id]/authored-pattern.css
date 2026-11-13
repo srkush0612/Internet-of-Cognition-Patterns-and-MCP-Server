@@ -26,8 +26,8 @@
  * token namespaces it reads from. The shadcn variant leans on the Open UI
  * SDK bridge (--sh-*), and inherits v2's Outshift --color-* palette for the
  * rest. The Material variant hits both namespaces, so the Material surface,
- * primary, and shape language reach every preview element — including the
- * ones that read --color-* or --radius-* directly — without changing any
+ * primary, and shape language reach every preview element, including the
+ * ones that read --color-* or --radius-* directly, without changing any
  * v2 code.
  *
  * The Material 3 Light tokens below are taken from the system's reference

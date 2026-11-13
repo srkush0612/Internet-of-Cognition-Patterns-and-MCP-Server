@@ -21,7 +21,7 @@ function isRepeatable(field: EditableField): boolean {
 
 /**
  * "many items" only makes sense for a pattern with at least one repeatable
- * (tags/table) field — hide the chip rather than show one that does nothing.
+ * (tags/table) field, hide the chip rather than show one that does nothing.
  */
 export function presetAvailable(slug: string, presetId: PresetId): boolean {
   if (presetId !== "many") return true;
@@ -52,7 +52,7 @@ function longTextFor(current: unknown, field: EditableField): string {
   const base =
     (typeof current === "string" && current.trim()) ||
     field.placeholder ||
-    `${field.label} — stress-test content`;
+    `${field.label}, stress-test content`;
   return Array.from({ length: 4 }, () => base).join(" ");
 }
 
@@ -78,7 +78,7 @@ function manyRowsFor(current: unknown, field: EditableField): unknown {
 }
 
 /**
- * Mechanical, schema-driven presets — no per-pattern authoring. Every one of
+ * Mechanical, schema-driven presets, no per-pattern authoring. Every one of
  * these works for any pattern the moment it has an editableFieldsForSlug
  * schema, because they operate on the schema itself, not hand-written content.
  */

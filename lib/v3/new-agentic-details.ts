@@ -242,7 +242,7 @@ const AUTHORED: Omit<Pattern, "composes_with" | "conflicts_with" | "v1_slugs" | 
     whatItSolves:
       "A person sees which task the agent plans to do next and why, with the ability to override. Work is not implicitly prioritized by order of arrival.",
     interactionModel:
-      "The agent ranks pending tasks by its own weighting — deadline, blocker status, impact — and shows the ranking with a short reason per task. The person can accept the order or drag to reorder; the agent updates its own weighting from the overrides.",
+      "The agent ranks pending tasks by its own weighting, including deadline, blocker status, and impact. It shows the ranking with a short reason per task. The person can accept the order or drag to reorder; the agent updates its own weighting from the overrides.",
     interactionSteps: [
       { title: "Rank", description: "Order pending tasks with a short reason attached to each." },
       { title: "Show", description: "Present the ranking where the person can see and inspect it." },

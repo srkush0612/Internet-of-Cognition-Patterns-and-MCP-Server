@@ -33,7 +33,7 @@ npm-debug.log*
 .env
 .env*.local
 
-# Private research / Dovetail pipeline — never commit (lives outside this repo)
+# Private research / Dovetail pipeline, never commit (lives outside this repo)
 analyze_transcripts.py
 agent.py
 __init__.py

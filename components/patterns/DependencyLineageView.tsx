@@ -114,7 +114,7 @@ const LINEAGE_INBOX_AGENTS = [
 ];
 
 const LINEAGE_INBOX_MESSAGE =
-  "Before you sign off on CHG-2231: the RCA summary it depends on is under dispute. Here is the blast radius — what cites this output and what breaks if the root cause turns out to be wrong.";
+  "Before you sign off on CHG-2231: the RCA summary it depends on is under dispute. Here is the blast radius, what cites this output and what breaks if the root cause turns out to be wrong.";
 
 export function DependencyLineageViewInbox() {
   return (

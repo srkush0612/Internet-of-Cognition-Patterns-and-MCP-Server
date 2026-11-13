@@ -3,10 +3,10 @@ import type { BackingStrength } from "@/lib/patterns";
 export type { BackingStrength };
 
 /**
- * The three intake questions (Studio home). Topology is unchanged — it
+ * The three intake questions (Studio home). Topology is unchanged, it
  * changes difficulty, not which situations exist. The other two were
  * reworded: duration conflated "how long" with "is anyone watching," and
- * those come apart — an hour-long run someone is watching is a different
+ * those come apart, an hour-long run someone is watching is a different
  * risk than ten unattended seconds at 3am.
  */
 export type Topology = "single" | "handoff" | "orchestrated";
@@ -41,13 +41,13 @@ export const IRREVERSIBILITY_LABEL: Record<Irreversibility, string> = {
   yes: "Yes",
 };
 
-/** Map state — derived from whether a Decision exists and whether it has a gap. */
+/** Map state, derived from whether a Decision exists and whether it has a gap. */
 export type SituationState = "unanswered" | "answered" | "answered_with_gap";
 
 /**
  * At-risk is a deterministic lookup over the scenario's attendance/
  * irreversibility answers only (per the intake screen's own "these two
- * decide risk" copy) — not inferred, not touching the chosen pattern.
+ * decide risk" copy), not inferred, not touching the chosen pattern.
  */
 export type RiskRule = {
   attendances: Attendance[];
@@ -69,7 +69,7 @@ export type SituationTension = {
 };
 
 /**
- * The fixed situation list. Content-authored (content/studio/situations.json) —
+ * The fixed situation list. Content-authored (content/studio/situations.json) -
  * never invented by code. `patternIds` is many-to-many with the real pattern
  * library (by slug); a situation with an empty list is a library gap, not an error.
  */
@@ -116,7 +116,7 @@ export type PatternElement = {
   markerNumber?: number;
   /**
    * How PatternEmbed locates this element's real DOM node inside the
-   * component it renders untouched — an exact (trimmed) text match against
+   * component it renders untouched, an exact (trimmed) text match against
    * a rendered node's textContent.
    */
   domMatchText?: string;
@@ -125,7 +125,7 @@ export type PatternElement = {
 /**
  * A named failure mode reintroduced by removing a required element.
  * `status` matters because no anti-pattern vocabulary exists in the library
- * yet — every entry ships `"proposed"` until the research backs a name.
+ * yet, every entry ships `"proposed"` until the research backs a name.
  */
 export type AntiPattern = {
   id: string;
@@ -137,7 +137,7 @@ export type AntiPattern = {
 };
 
 /**
- * Something continuity-checking follows across situations — a plan, an
+ * Something continuity-checking follows across situations, a plan, an
  * action item, a decision, a permission grant.
  */
 export type Entity = {
@@ -159,7 +159,7 @@ export type Decision = {
   reasoning?: string;
   elementsPresent: string[];
   elementsRemoved: string[];
-  /** Required reason per removed *required* element — the pushback record. */
+  /** Required reason per removed *required* element, the pushback record. */
   removedElementReasons?: Record<string, string>;
   state: "answered" | "answered_with_gap";
 };
@@ -179,7 +179,7 @@ export type Scenario = {
    *
    * For a pattern with an edit schema in lib/editable-fields.ts this is that
    * schema's workspace shape, passed straight to the live component through
-   * `resolveLivePreview` — the same pipeline the playground and the pattern
+   * `resolveLivePreview`, the same pipeline the playground and the pattern
    * pages already use, not a second one built for Studio.
    */
   workspaces?: Record<string, Record<string, unknown>>;
@@ -187,7 +187,7 @@ export type Scenario = {
   updatedAt: string;
 };
 
-/** A continuity gap — the harder finding is `not_reachable`, not `not_designed`. */
+/** A continuity gap, the harder finding is `not_reachable`, not `not_designed`. */
 export type ContinuityGap = {
   entityId: string;
   sourceSituationId: string;

@@ -3,19 +3,19 @@
 Pattern page copy and preview work follows the repository's
 [v2 pattern page conventions](../../AGENTS.md#v2-pattern-page-conventions).
 
-This directory is the whole of v2's data. It is a transcription of `context.md` —
-the Studio redesign brief — into typed files, plus the queries the v2 pages need.
+This directory is the whole of v2's data. It is a transcription of `context.md` -
+the Studio redesign brief, into typed files, plus the queries the v2 pages need.
 It does not import, extend, or replace `lib/patterns.ts`, which is still what v1,
 the MCP server, and every pattern page read.
 
 | File | What it holds |
 | --- | --- |
-| `types.ts` | `Level` (the participant dimension), `Mode`, `Channel`, `Audience`, `Evidence`, `ModeDef`, `Pattern`, `Interaction` — section 6, field names unchanged because the MCP server will expose them |
-| `modes.ts` | The nine modes, their families, responses, and the four rejected candidates — section 4 |
-| `levels.ts` | Participant dimensions, channels, audiences, their labels and sentence forms, and which channels and audiences each dimension allows — sections 3 and 10 |
-| `catalog.ts` | The 23 patterns — section 7 |
-| `gaps.ts` | Empty modes, missing patterns, thin participant dimensions, judgment calls — sections 8 and 9 |
-| `spec.ts` | The behavior-spec sentence: slots, composition, matching, `instantiate` — section 5 |
+| `types.ts` | `Level` (the participant dimension), `Mode`, `Channel`, `Audience`, `Evidence`, `ModeDef`, `Pattern`, `Interaction`, section 6, field names unchanged because the MCP server will expose them |
+| `modes.ts` | The nine modes, their families, responses, and the four rejected candidates, section 4 |
+| `levels.ts` | Participant dimensions, channels, audiences, their labels and sentence forms, and which channels and audiences each dimension allows, sections 3 and 10 |
+| `catalog.ts` | The 23 patterns, section 7 |
+| `gaps.ts` | Empty modes, missing patterns, thin participant dimensions, judgment calls, sections 8 and 9 |
+| `spec.ts` | The behavior-spec sentence: slots, composition, matching, `instantiate`, section 5 |
 | `catalog.test.ts` | Validation, including the per-mode and per-dimension counts the document states |
 
 ## What is grounded and what is synthesis

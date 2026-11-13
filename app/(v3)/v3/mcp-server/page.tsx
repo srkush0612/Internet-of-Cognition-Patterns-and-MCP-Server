@@ -4,7 +4,7 @@ import { V3Header } from "@/components/v3/V3Header";
 import { V3Footer } from "@/components/v3/V3Footer";
 
 export const metadata: Metadata = {
-  title: "MCP server — HAX",
+  title: "MCP server | HAX",
   description: "Run the local HAX MCP server and let an agent discover and fetch interaction patterns.",
 };
 

@@ -20,10 +20,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, "..", ".next-reviewa");
 
 if (!fs.existsSync(outDir)) {
-  // No static export present — this step only applies to `build:reviewa`
+  // No static export present, this step only applies to `build:reviewa`
   // (output: "export"). A plain `next build` produces `.next/`, not this
   // directory, so treat the absence as a no-op instead of failing the build.
-  console.log(".next-reviewa/ not found — skipping static-export path fixes (not an export build).");
+  console.log(".next-reviewa/ not found, skipping static-export path fixes (not an export build).");
   process.exit(0);
 }
 
@@ -144,8 +144,8 @@ for (const route of routes) {
 console.log("mirrored *.html routes as */index.html for directory-style URLs");
 
 // Reviewa caps an upload at 300 files. Once v2 roughly doubled the route
-// count, keeping four files per route — the page, its /index.html mirror,
-// Next's .txt RSC payload, and a .html.txt prefetch mirror of it — blew past
+// count, keeping four files per route, the page, its /index.html mirror,
+// Next's .txt RSC payload, and a .html.txt prefetch mirror of it, blew past
 // that. The two .txt sets are what we drop: internal links are patched to
 // `.html`, so a soft navigation that can't fetch an RSC payload falls back to
 // a full page load (correct, just not instant), and direct or shared
@@ -173,7 +173,7 @@ console.log(`dropped ${dropped} RSC .txt payloads to stay under the file cap`);
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
- * Only a complete route is rewritten — never one with a trailing slash.
+ * Only a complete route is rewritten, never one with a trailing slash.
  * `"/v2/patterns/"` in a bundle is the first half of `"/v2/patterns/" + id`,
  * and rewriting it produces `/v2/patterns.htmlauthority-gradient`. The
  * client-side router does not need the extension anyway: it fetches the

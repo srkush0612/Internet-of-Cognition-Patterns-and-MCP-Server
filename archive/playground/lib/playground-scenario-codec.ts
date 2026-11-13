@@ -7,7 +7,7 @@ export type PlaygroundScenario = {
 
 /**
  * The whole point of a "shareable scenario" is that it renders identically
- * forever — so the state lives in the URL itself, not in a server-side store
+ * forever, so the state lives in the URL itself, not in a server-side store
  * that resets whenever the dev process restarts (see server/mcp-server.ts's
  * in-memory maps). No backend, nothing to keep alive.
  */

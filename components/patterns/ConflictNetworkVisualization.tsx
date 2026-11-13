@@ -382,7 +382,7 @@ export function ConflictNetworkVisualization({
       </div>
 
       <p className="cp-conflict-network__caption">
-        Agents as nodes. Lines show disagreement intensity — thicker lines mean stronger conflict.
+        Agents as nodes. Lines show disagreement intensity, thicker lines mean stronger conflict.
       </p>
     </div>
   );

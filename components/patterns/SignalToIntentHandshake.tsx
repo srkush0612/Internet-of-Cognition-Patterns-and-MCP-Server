@@ -90,7 +90,7 @@ export function SignalToIntentHandshake({
 const HANDSHAKE_INBOX_AGENTS = [
   {
     name: "Triage agent",
-    preview: "Retry storm on svc-payments — proposing a fix…",
+    preview: "Retry storm on svc-payments, proposing a fix…",
     timestamp: "just now",
     status: "active" as const,
   },

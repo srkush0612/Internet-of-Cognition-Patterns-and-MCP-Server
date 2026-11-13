@@ -86,7 +86,7 @@ const EVIDENCE_FILES: EditableField = {
   label: "Evidence",
   type: "file",
   section: "parameters",
-  description: "Supporting documents (metadata only — upload handled by parent).",
+  description: "Supporting documents (metadata only, upload handled by parent).",
   accept: FILE_ACCEPT,
 };
 

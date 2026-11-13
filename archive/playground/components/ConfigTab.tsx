@@ -16,7 +16,7 @@ type Props = {
 /**
  * Thin wrapper around the app's existing instance-edit form (already built,
  * already reused across all 8 ready patterns for the /advisor "Customise"
- * drawer) — no new field-rendering code needed. `embedded` mode fires the
+ * drawer), no new field-rendering code needed. `embedded` mode fires the
  * on*Change callbacks on every keystroke, not just on save, which is what
  * lets the live preview above update instantly.
  */

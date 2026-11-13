@@ -143,7 +143,7 @@ function tokenize(text: string): string[] {
     .map(stem);
 }
 
-/** Crude suffix stemmer — enough to fold plurals/gerunds onto a common root. */
+/** Crude suffix stemmer, enough to fold plurals/gerunds onto a common root. */
 function stem(word: string): string {
   if (word.length > 5 && word.endsWith("ing")) return word.slice(0, -3);
   if (word.length > 4 && word.endsWith("ed")) return word.slice(0, -2);

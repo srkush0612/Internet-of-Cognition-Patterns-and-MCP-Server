@@ -18,7 +18,7 @@ Headline: One pattern library for people and agents working together at scale.
 
 Headline emphasis: Only “working together at scale.” is blue.
 
-Supporting copy: Explore patterns for what agents do and how people experience it—from first interaction to decisions, handoffs, and ongoing work.
+Supporting copy: Explore patterns for what agents do and how people experience it, from first interaction to decisions, handoffs, and ongoing work.
 
 Actions: Explore patterns · Open Studio
 
@@ -28,7 +28,7 @@ Motion: A quiet field of connected agent and person particles drifts behind the 
 
 Heading: See how HAX elevates the AI experience
 
-Intro: Define when agents act, ask, defer, and hand off work—and how they involve the person in context.
+Intro: Define when agents act, ask, defer, and hand off work, and how they involve the person in context.
 
 Two interface panels load side by side. The separate agent actions resolve first, then the coordinated recovery proposal appears with its decision controls and takeaway. Replay restarts the sequence. The content remains visible without animation when reduced motion is requested. The recovery example follows slide 4 of the [V3 presentation](https://ru2s6zn8.reviewa.work/).
 

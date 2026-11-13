@@ -33,7 +33,7 @@ export const DECISION_LEDGER_INSTRUCTION_FIELDS: EditableField[] = [
     required: true,
     placeholder: "e.g. Choose between immediate rollout vs. delayed rollout with testing",
     description:
-      "What choice needed to happen? Not the outcome — the decision itself.",
+      "What choice needed to happen? Not the outcome, the decision itself.",
   }),
   f({
     key: "chosen",
@@ -52,7 +52,7 @@ export const DECISION_LEDGER_INSTRUCTION_FIELDS: EditableField[] = [
     required: true,
     placeholder: "e.g. Risk of production incident outweighs speed-to-market",
     description:
-      "Why did this option win? Include constraints, trade-offs, or evidence — not just 'we picked it'.",
+      "Why did this option win? Include constraints, trade-offs, or evidence, not just 'we picked it'.",
   }),
   f({
     key: "alternatives",
@@ -133,7 +133,7 @@ export const ASSUMPTION_SURFACE_INSTRUCTION_FIELDS: EditableField[] = [
     label: "Were assumptions later validated or proved wrong?",
     type: "textarea",
     section: "parameters",
-    placeholder: "e.g. Code team was right — load grew 8x in 3 months.",
+    placeholder: "e.g. Code team was right, load grew 8x in 3 months.",
     description: "Which assumptions turned out correct or incorrect?",
   }),
   f({
@@ -175,7 +175,7 @@ export const CREDENTIAL_BOUNDARY_INSTRUCTION_FIELDS: EditableField[] = [
     required: true,
     placeholder:
       "e.g. Legal: GDPR requirements. Finance: $200K budget. Engineering: 6-month timeline.",
-    description: "Specific contribution from each role — not just 'teams involved'.",
+    description: "Specific contribution from each role, not just 'teams involved'.",
   }),
   f({
     key: "capability_gaps",
@@ -315,7 +315,7 @@ export const DEFERRED_DETAIL_INSTRUCTION_FIELDS: EditableField[] = [
     section: "parameters",
     required: true,
     placeholder: "Q1: scale (no data yet), Q2: ops model (needed pilot results)",
-    description: "What wasn't decided yet at each phase — usually not enough information.",
+    description: "What wasn't decided yet at each phase, usually not enough information.",
   }),
   f({
     key: "handoff_points",

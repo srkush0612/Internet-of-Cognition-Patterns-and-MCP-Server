@@ -92,7 +92,7 @@ function asTagArray(value: unknown): string[] {
 }
 
 /**
- * A small rule-based instruction interpreter — no external LLM call. Understands:
+ * A small rule-based instruction interpreter, no external LLM call. Understands:
  *   set/change/make <field> to <value>
  *   add <value> to <field>          (tags fields only)
  *   remove <value> from <field>     (tags fields only)
@@ -135,7 +135,7 @@ export function applyPlaygroundInstruction(
     if (match.kind === "field" && !["text", "textarea", "enum"].includes(match.field.type)) {
       return {
         ok: false,
-        message: `"${match.field.label}" is a ${match.field.type} field — Ask can't edit that type yet. Try the Config tab.`,
+        message: `"${match.field.label}" is a ${match.field.type} field, Ask can't edit that type yet. Try the Config tab.`,
       };
     }
     return {

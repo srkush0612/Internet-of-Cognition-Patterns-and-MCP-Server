@@ -13,8 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const principle = HAX_PRINCIPLES.find((entry) => entry.id === id);
-  if (!principle) return { title: "Principle not found — HAX" };
-  return { title: `${principle.name} — HAX principles`, description: principle.description };
+  if (!principle) return { title: "Principle not found | HAX" };
+  return { title: `${principle.name} | HAX principles`, description: principle.description };
 }
 
 export default async function PrinciplePage({ params }: { params: Promise<{ id: string }> }) {

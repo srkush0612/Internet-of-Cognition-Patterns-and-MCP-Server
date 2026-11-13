@@ -13,7 +13,7 @@ const base = process.env.PLAYGROUND_BASE_URL ?? "http://localhost:3000";
 
 let failures = 0;
 const check = (label, cond, detail = "") => {
-  console.log(`${cond ? "PASS" : "FAIL"}  ${label}${detail ? ` — ${detail}` : ""}`);
+  console.log(`${cond ? "PASS" : "FAIL"}  ${label}${detail ? `, ${detail}` : ""}`);
   if (!cond) failures += 1;
 };
 
@@ -22,7 +22,7 @@ const page = await browser.newPage();
 
 await page.goto(`${base}/playground`, { waitUntil: "networkidle" });
 
-// decision-ledger's title flows into a visible header label (contextLabel) —
+// decision-ledger's title flows into a visible header label (contextLabel) -
 // a known, verifiable spot to assert against.
 await page.locator("#playground-pattern").selectOption("decision-ledger");
 await page.waitForTimeout(200);
@@ -30,7 +30,7 @@ await page.waitForTimeout(200);
 const preview = page.locator(".playground__preview-body");
 check("live preview renders the real reference-design component", (await preview.innerHTML()).length > 200);
 
-// Config tab is active by default — find the pattern's title/name input.
+// Config tab is active by default, find the pattern's title/name input.
 const nameInput = page.locator("#edit-instance-name");
 await nameInput.waitFor({ state: "visible" });
 await nameInput.fill("Ship OAuth end to end");
@@ -82,7 +82,7 @@ check(
   previewAfterAsk.includes("Restart svc-payments now"),
 );
 
-// Presets: "long text" is a mechanical, schema-driven transform — should
+// Presets: "long text" is a mechanical, schema-driven transform, should
 // visibly stress-test text length without any per-pattern authoring.
 await page.locator("#playground-pattern").selectOption("assumption-surface");
 await page.waitForTimeout(200);

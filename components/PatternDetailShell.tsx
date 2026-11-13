@@ -420,7 +420,7 @@ export function PatternDetailShell({
                   Multi-agent systems are often pitched as more capable than a
                   single agent, but that case is easy to argue against: why not
                   just build one really good agent? The honest answer is usually
-                  you could — except in environments where access itself is
+                  you could, except in environments where access itself is
                   partitioned, legally, technically, or organizationally, and no
                   single agent, however capable, is permitted to hold both sides.
                   Credential Boundary makes that partition the reason multiple

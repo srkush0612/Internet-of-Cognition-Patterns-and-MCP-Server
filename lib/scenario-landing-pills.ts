@@ -2,7 +2,7 @@ import type { PatternSlug } from "@/lib/patterns/types";
 
 export type ScenarioLandingPill = {
   slug: PatternSlug;
-  /** User-facing scenario — derived from Typical scenario in instruction markdown. */
+  /** User-facing scenario, derived from Typical scenario in instruction markdown. */
   label: string;
 };
 
@@ -35,7 +35,7 @@ export const ALL_SCENARIO_LANDING_PILLS: ScenarioLandingPill[] = [
   },
 ];
 
-/** Featured on landing — keep to 3–4 most common; rotate as the library grows. */
+/** Featured on landing, keep to 3–4 most common; rotate as the library grows. */
 export const FEATURED_SCENARIO_LANDING_PILLS: ScenarioLandingPill[] = [
   ALL_SCENARIO_LANDING_PILLS[0], // convergence-point
   ALL_SCENARIO_LANDING_PILLS[1], // decision-ledger

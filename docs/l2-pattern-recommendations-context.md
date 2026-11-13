@@ -130,11 +130,11 @@ Use these existing catalog patterns as foundations or adjacent patterns rather t
 
 For an initial L2 design and validation pass, prioritize:
 
-1. **Intent Contract** — establish shared purpose and completion conditions.
-2. **Boundary-Safe Exchange** — define safe cross-agent information flow.
-3. **Negotiated Commitment** — make agreement and authority states explicit.
-4. **Constraint-Fair Selection** — test group decisions against individual constraints.
-5. **Evidence-Backed Completion** — verify outcomes before declaring success.
+1. **Intent Contract**, establish shared purpose and completion conditions.
+2. **Boundary-Safe Exchange**, define safe cross-agent information flow.
+3. **Negotiated Commitment**, make agreement and authority states explicit.
+4. **Constraint-Fair Selection**, test group decisions against individual constraints.
+5. **Evidence-Backed Completion**, verify outcomes before declaring success.
 
 Treat Shared Meaning and Change Propagation as important supporting patterns. They may be designed alongside the initial set if the use case depends on ambiguous terms or changing plans.
 

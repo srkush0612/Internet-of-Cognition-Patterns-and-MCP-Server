@@ -4,7 +4,7 @@ import { V3Header } from "@/components/v3/V3Header";
 import { V3Footer } from "@/components/v3/V3Footer";
 
 export const metadata: Metadata = {
-  title: "How we built this — HAX",
+  title: "How we built this | HAX",
   description: "How HAX connects observed interactions, authored patterns, guiding principles, and interface previews.",
 };
 

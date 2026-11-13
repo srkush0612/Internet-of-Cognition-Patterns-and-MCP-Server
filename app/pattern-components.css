@@ -1785,7 +1785,7 @@
   border-bottom: none;
 }
 
-/* Authority Gradient — panel variant (stacked cards for narrow context panel) */
+/* Authority Gradient, panel variant (stacked cards for narrow context panel) */
 
 .authority--panel {
   display: flex;

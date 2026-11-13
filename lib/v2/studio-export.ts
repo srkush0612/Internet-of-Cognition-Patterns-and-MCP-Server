@@ -41,7 +41,7 @@ export function studioMarkdown(pattern: Pattern, state: StudioExportState): stri
   }
   const shapedSpec = composeSpec(draft).sentence ?? "Complete the missing behavior details in Studio.";
   return [
-    `# ${pattern.name} — behavior for your UI`,
+    `# ${pattern.name}, behavior for your UI`,
     "",
     `Adapted from the **${pattern.name}** pattern in the HAX catalog.`,
     "",

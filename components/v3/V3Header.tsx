@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const NAV = [
   { href: "/v3/patterns", label: "Patterns" },
-  { href: "/v3#studio", label: "Studio" },
+  { href: "/v3/studio", label: "Studio" },
   { href: "/v3/mcp-server", label: "MCP server" },
 ] as const;
 

@@ -122,7 +122,7 @@ const NEXT_STEPS = [
   {
     label: "Browse patterns",
     href: "/gallery",
-    description: `Explore all ${PATTERN_COUNT} patterns — ${PATTERN_READY_SLUGS.length} ready today.`,
+    description: `Explore all ${PATTERN_COUNT} patterns, ${PATTERN_READY_SLUGS.length} ready today.`,
   },
   {
     label: "REST API",

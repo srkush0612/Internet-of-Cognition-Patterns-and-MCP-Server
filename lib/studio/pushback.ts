@@ -1,7 +1,7 @@
 import type { AntiPattern, Decision } from "@/lib/studio/types";
 
 /**
- * The pushback gate always fires for a required element — `required` is a
+ * The pushback gate always fires for a required element, `required` is a
  * structural fact on PatternElement, known even when no anti-pattern content
  * exists yet. `antiPatterns` may come back empty; the caller renders an
  * honest "not yet in the library" block rather than skipping the gate.
@@ -26,7 +26,7 @@ export function acceptRemoval(decision: Decision, elementId: string, reason: str
   };
 }
 
-/** "Put it back" — restores the element; the situation is only clean again if no gaps remain. */
+/** "Put it back", restores the element; the situation is only clean again if no gaps remain. */
 export function restoreElement(decision: Decision, elementId: string): Decision {
   const removedElementReasons = { ...decision.removedElementReasons };
   delete removedElementReasons[elementId];

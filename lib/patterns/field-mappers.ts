@@ -83,7 +83,7 @@ export const INSTRUCTION_SUPPLEMENTS: Partial<
       {
         field: "agentRoster",
         question:
-          "How many agents are involved? (Need at least 2 for conflict visualization — e.g., policy, legal, compliance)",
+          "How many agents are involved? (Need at least 2 for conflict visualization, e.g., policy, legal, compliance)",
       },
       {
         field: "disagreementDimension",
@@ -98,7 +98,7 @@ export const INSTRUCTION_SUPPLEMENTS: Partial<
       {
         field: "outcome",
         question:
-          "What was the final outcome? Be specific — not 'approved' but what was actually done.",
+          "What was the final outcome? Be specific, not 'approved' but what was actually done.",
       },
     ],
     fieldTips: {
@@ -151,10 +151,10 @@ export const INSTRUCTION_SUPPLEMENTS: Partial<
       reasoning: "Why was this option chosen?",
     },
     fieldTips: {
-      decision: "What choice needed to happen? Not the outcome — the decision itself. E.g. 'Choose deployment timing'.",
+      decision: "What choice needed to happen? Not the outcome, the decision itself. E.g. 'Choose deployment timing'.",
       chosen: "The specific option that was actually selected.",
       reasoning:
-        "Why did this option win? Include constraints, trade-offs, or evidence — not just 'we picked it'.",
+        "Why did this option win? Include constraints, trade-offs, or evidence, not just 'we picked it'.",
       alternatives:
         "Name 2+ options you considered. This shows it was a real decision with alternatives.",
       decided_by: "Who had authority or consensus to decide?",
@@ -209,7 +209,7 @@ export const INSTRUCTION_SUPPLEMENTS: Partial<
     },
     recommendation: {
       researchQuote:
-        "Disagreements often aren't about the decision itself—they're about different beliefs about the world.",
+        "Disagreements often aren't about the decision itself, they're about different beliefs about the world.",
       defaultReasons: [
         "Disagreement stems from different beliefs/assumptions",
         "Shows ROOT CAUSE (not just positions)",

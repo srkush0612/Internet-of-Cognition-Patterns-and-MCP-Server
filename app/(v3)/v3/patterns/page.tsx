@@ -6,7 +6,7 @@ import { getV3Patterns } from "@/lib/v3/catalog";
 import { getSourcePatternForV3Id } from "@/lib/v3/source-patterns";
 
 export const metadata: Metadata = {
-  title: "The pattern library — HAX",
+  title: "The pattern library | HAX",
   description: "Explore agentic patterns by participant dimension, or browse the full HAX pattern library.",
 };
 

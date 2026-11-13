@@ -4,7 +4,7 @@
 
 /* ── Metric-matched fallback for Inter ────────────────────────
    Inter is loaded from a stylesheet we do not control, with
-   font-display: swap — so the page paints in a system font and then
+   font-display: swap, so the page paints in a system font and then
    re-lays-out when Inter arrives. Every text width changes at once,
    and the nav's right-hand cluster, being right-aligned and full of
    short labels, visibly jumps.
@@ -79,7 +79,7 @@
 
   --bg:        var(--ink-25);
   --surface:   var(--ink-0);
-  --border:    #dcdcd5;          /* bumped from ink-100 (#ebebe8) — slightly stronger edge against bg */
+  --border:    #dcdcd5;          /* bumped from ink-100 (#ebebe8), slightly stronger edge against bg */
   --border-strong: #c4c4bc;      /* nudged from ink-200 so the hierarchy stays */
   --fg:        var(--ink-950);
   --fg-alt:    var(--ink-700);
@@ -113,8 +113,8 @@ html {
   background: var(--bg);
   /* Reserve the scrollbar's width from the first frame.
 
-     A page that starts short and grows — a carousel mounting, images
-     landing, a list rendering — gains a scrollbar partway through
+     A page that starts short and grows, a carousel mounting, images
+     landing, a list rendering, gains a scrollbar partway through
      load, the viewport narrows by its width, and everything anchored
      to the right edge slides left. In this layout that is the nav's
      action cluster, which is why GitHub, X, Contact and Sign In were
@@ -175,7 +175,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; 
 .container--wide { max-width: 1480px; }
 
 /* ============================================================
-   GLOBAL NAV — outshift.com style
+   GLOBAL NAV, outshift.com style
    ============================================================ */
 .gnav {
   position: sticky;
@@ -188,7 +188,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; 
   height: var(--nav-h);
 
   /* Chrome drops a backdrop-filter's compositing layer when the tab is
-     backgrounded and re-rasterises it on return — the bar and
+     backgrounded and re-rasterises it on return, the bar and
      everything riding on it flash for a frame, which is what showed up
      as the right-hand actions flickering on every tab switch.
 
@@ -196,8 +196,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; 
      compositor keeps it rather than rebuilding it from scratch; and
      the bar's own ground is raised from 84% to 92% opacity, so even if
      a re-raster does happen there is almost nothing behind it left to
-     show through. The glass is still glass — content scrolling under
-     still blurs — it just no longer depends on a layer surviving a
+     show through. The glass is still glass, content scrolling under
+     still blurs, it just no longer depends on a layer surviving a
      round trip through the background. */
   transform: translateZ(0);
   will-change: backdrop-filter;
@@ -206,7 +206,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; 
 /* Three columns, not a flex row with space-between.
 
    With space-between the free space is split between the items, so the
-   centre links move whenever the right-hand cluster changes width — and
+   centre links move whenever the right-hand cluster changes width, and
    that cluster is assembled by script on load. A grid pins the centre to
    the middle of the bar and the actions to the right edge, so neither
    can be moved by the other. */
@@ -223,13 +223,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; 
 
 /* The action cluster is built by nav-mega.js: the GitHub link becomes an
    icon, an X button and Sign In are added, Contact Us collapses. Until
-   that has run the markup is the raw, half-finished version — so it is
+   that has run the markup is the raw, half-finished version, so it is
    held back rather than painted and swapped a frame later. The class is
    set inline in the head and cleared by nav-mega, with a failsafe timer
    so a script error can never leave the nav invisible. */
 html.gnav-pending .gnav__actions { visibility: hidden; }
 
-/* Brand lockup — animated mark + wordmark */
+/* Brand lockup, animated mark + wordmark */
 .gnav .container { max-width: 1480px; }
 .brand {
   display: inline-flex;
@@ -274,7 +274,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   display: block;
   max-width: none;
 }
-/* HAX wordmark — the logo IS the brand, no text accompanies it */
+/* HAX wordmark, the logo IS the brand, no text accompanies it */
 .brand__mark {
   height: 28px;
   width: auto;
@@ -290,7 +290,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   margin-top: 4px;
 }
 
-/* Centre nav — Library / Scenarios / Practices / Docs */
+/* Centre nav, Library / Scenarios / Practices / Docs */
 .gnav__center {
   display: inline-flex; align-items: center;
   gap: var(--s-6);
@@ -415,7 +415,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 .gnav__cta:hover { background: var(--ink-950); color: var(--ink-0); }
 
 /* ── Shape morph on hover ────────────────────────────────────
-   At rest every control keeps the shape it already had — nothing
+   At rest every control keeps the shape it already had, nothing
    in the default state moves. Under the pointer the pill relaxes
    into a rounded rectangle and springs back on the way out.
 
@@ -423,7 +423,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
    shape. It is the cheapest possible "this is pressable" signal:
    the corner change is legible without colour, so it survives the
    greyscale test the rest of this library is held to. And it costs
-   no layout — a radius animates on the compositor, so nothing
+   no layout, a radius animates on the compositor, so nothing
    beside the button shifts, which is exactly the failure the nav
    already had to be fixed for.
 
@@ -438,7 +438,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 /* The resting shape is unchanged to the eye but not to the animation.
    A radius is clamped to half the box, so a pill written as 9999px
    spends 99% of a transition still clamped and then snaps over the
-   last frame — the morph was there and you could not see it. Stated
+   last frame, the morph was there and you could not see it. Stated
    as exactly half the control's height it renders as the identical
    pill and animates through its whole range. Erring high is safe:
    anything at or above half stays a pill, and these controls only get
@@ -508,14 +508,14 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 .btn:hover .btn__arrow { transform: translateX(3px); }
 
 /* ============================================================
-   OUTSHIFT AGENTIC DESIGN SYSTEM — Component Layer
+   OUTSHIFT AGENTIC DESIGN SYSTEM, Component Layer
    Extracted from Figma: "Outshift Agentic Design System"
    Palette: Tailwind Slate  |  Radius: 8px  |  Font: Inter
    ============================================================ */
 
 /* DS Semantic tokens (appended to :root via cascade) */
 :root {
-  /* Slate scale — DS primary palette */
+  /* Slate scale, DS primary palette */
   --ds-slate-950: #020617;
   --ds-slate-900: #0f172a;
   --ds-slate-800: #1e293b;
@@ -775,7 +775,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   border-color: var(--ds-slate-900);
 }
 
-/* ── Live-preview mock base — DS themed ─────────────────── */
+/* ── Live-preview mock base, DS themed ─────────────────── */
 .mock--lg .ds-preview-root {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -789,7 +789,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 }
 
 /* ============================================================
-   SCENE — wraps hero + framework so the particle cluster
+   SCENE, wraps hero + framework so the particle cluster
    persists and morphs through both sections via sticky canvas.
    ============================================================ */
 .scene {
@@ -840,7 +840,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   color: var(--fg);
   max-width: 1280px;
 }
-/* "agentic" word — same weight as siblings, gradient via background-clip */
+/* "agentic" word, same weight as siblings, gradient via background-clip */
 .hero__title em {
   font-style: normal;
   font-family: inherit;
@@ -878,7 +878,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   flex-wrap: wrap;
 }
 
-/* Ambient bloom — animated, behind text on the left */
+/* Ambient bloom, animated, behind text on the left */
 .hero::before {
   content: "";
   position: absolute;
@@ -911,7 +911,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 }
 
 /* ============================================================
-   STAT BAND — with spotting gradient backdrop
+   STAT BAND, with spotting gradient backdrop
    ============================================================ */
 .stat-band {
   position: relative;
@@ -956,7 +956,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 }
 
 /* ============================================================
-   FRAMEWORK — overview
+   FRAMEWORK, overview
    No CAPS titles. Larger, sentence-case names.
    ============================================================ */
 .framework {
@@ -970,7 +970,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   overflow: hidden;
 }
 .framework a, .framework button { pointer-events: auto; }
-/* Spotting blob — animated drift behind framework */
+/* Spotting blob, animated drift behind framework */
 .framework::before {
   content: "";
   position: absolute;
@@ -1098,7 +1098,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 }
 
 /* ============================================================
-   CATEGORIES — preview panels
+   CATEGORIES, preview panels
    No 01/04 numbering. Cleaner.
    ============================================================ */
 /* ── Cats section: third block, glass + spotting + cluster fadeout ── */
@@ -1119,7 +1119,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 .cats > * { pointer-events: auto; }
 .cats a, .cats button { pointer-events: auto; }
 
-/* Spotting blobs — animated */
+/* Spotting blobs, animated */
 .cats::before {
   content: "";
   position: absolute;
@@ -1187,7 +1187,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   display: flex; flex-direction: column; gap: var(--s-5);
 }
 
-/* Stage icon tile — glassmorphic, subtle gradient sheen */
+/* Stage icon tile, glassmorphic, subtle gradient sheen */
 .cat__icon {
   display: inline-flex;
   align-items: center;
@@ -1266,7 +1266,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 }
 .cat__sub-desc { color: var(--fg-mid); font-size: 13.5px; }
 
-/* Animated arrow chip — replaces the count badge.
+/* Animated arrow chip, replaces the count badge.
    Sits inside a circle that brightens + the arrow translates on hover. */
 .cat__sub-arrow {
   display: inline-flex;
@@ -1304,7 +1304,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 .cat__sub:hover .cat__sub-name { transform: translateX(2px); }
 
 /* ============================================================
-   PRACTICES — where this library applies
+   PRACTICES, where this library applies
    8-tile grid of agentic AI practice areas. Glassy cards,
    each with a brand-tint accent that washes in on hover.
    ============================================================ */
@@ -1479,7 +1479,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
    ============================================================ */
 .px-page, .docs-page { position: relative; z-index: 1; }
 
-/* — Practices hero — small, phrase-style — */
+/*, Practices hero, small, phrase-style, */
 .px-hero {
   padding-block: var(--s-12) var(--s-8);
 }
@@ -1500,7 +1500,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   margin: var(--s-4) 0 0;
 }
 
-/* — Scenario chip (used across the page) — */
+/*, Scenario chip (used across the page), */
 .chip-px {
   display: inline-flex;
   align-items: center;
@@ -1516,7 +1516,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 }
 .chip-px:hover { background: rgba(12,12,10,0.10); border-color: rgba(12,12,10,0.16); }
 
-/* — Scenario grid — uniform card grid, no zig-zag — */
+/*, Scenario grid, uniform card grid, no zig-zag, */
 .px-grid {
   padding-block: var(--s-4) var(--s-20);
 }
@@ -1631,7 +1631,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   margin-top: var(--s-1);
 }
 
-/* — Docs page — */
+/*, Docs page, */
 .docs-hero {
   padding-block: var(--s-20) var(--s-10);
 }
@@ -1720,7 +1720,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   margin: var(--s-1) 0 0;
 }
 
-/* — Simple footer variant for inner pages — */
+/*, Simple footer variant for inner pages, */
 .foot--simple {
   background: var(--ink-25);
   margin-top: 0;
@@ -1730,7 +1730,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 .foot--simple::before, .foot--simple::after { display: none; }
 
 /* ============================================================
-   FOOTER — animating glow + balanced lockup
+   FOOTER, animating glow + balanced lockup
    ============================================================ */
 .foot {
   border-top: 1px solid var(--border);
@@ -1778,7 +1778,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
    A gradient scrim darkens the top (where text lives) and
    fades to transparent at the bottom (where people sit).
    Headline is centered at the top; pitch sits below it on
-   the left — both stay in the upper whiteboard area, clear
+   the left, both stay in the upper whiteboard area, clear
    of faces. The "agentic" gradient is preserved on the <em>. */
 .makers {
   position: relative;
@@ -1962,7 +1962,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
    Kept for reference; the new magazine-overlay layout uses
    .makers__bg-img + .makers__scrim + .makers__content instead. */
 
-/* ─── Studio collage — polaroid-style photo arrangement ───
+/* ─── Studio collage, polaroid-style photo arrangement ───
    Three photos at slight rotations + offsets, overlapping each
    other. Brand-tinted halo behind each. Names in Fraunces
    italic. Hover lifts and straightens. */
@@ -2030,7 +2030,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   --halo: rgba(217,119,6, 0.22);
 }
 
-/* Stagger the three items — overlap horizontally + vertical offset */
+/* Stagger the three items, overlap horizontally + vertical offset */
 .collage__item:nth-child(1) {
   --rot: -4deg;
   --halo: rgba(217,119,6, 0.24);
@@ -2052,7 +2052,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   margin-top: 30px;
 }
 
-/* Photo frame — white border, drop shadow, brand halo behind */
+/* Photo frame, white border, drop shadow, brand halo behind */
 .collage__frame {
   position: relative;
   width: 170px;
@@ -2099,7 +2099,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
     0 0 0 1px rgba(12,12,10, 0.05);
 }
 
-/* Caption — Fraunces italic for the name, mono for the role */
+/* Caption, Fraunces italic for the name, mono for the role */
 .collage__cap {
   display: flex;
   flex-direction: column;
@@ -2138,7 +2138,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   }
 }
 
-/* ─── (legacy) Team cards — kept for reference, not rendered ─ */
+/* ─── (legacy) Team cards, kept for reference, not rendered ─ */
 
 .foot__team {
   margin-top: var(--s-16);
@@ -2266,7 +2266,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   letter-spacing: -0.005em;
 }
 
-/* Replace if a photo is dropped in — keep API stable */
+/* Replace if a photo is dropped in, keep API stable */
 .team-card__photo img {
   position: absolute;
   inset: 0;
@@ -2289,8 +2289,8 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
 .foot__links a:hover { color: var(--fg); }
 
 /* ============================================================
-   LIBRARY PAGE — sidebar shell
-   No overflow:hidden here — that would break position:sticky on
+   LIBRARY PAGE, sidebar shell
+   No overflow:hidden here, that would break position:sticky on
    the sidebar. Spotting blobs are hoisted to body level.
    ============================================================ */
 .shell {
@@ -2300,7 +2300,7 @@ html.gnav-pending .gnav__actions { visibility: hidden; }
   position: relative;
 }
 
-/* Page-level shimmer — animated radial blobs fixed to viewport.
+/* Page-level shimmer, animated radial blobs fixed to viewport.
    Body must be transparent (set above) so these read through. */
 body.has-shell::before {
   content: "";
@@ -2400,7 +2400,7 @@ body.has-shell::after {
 .tree__stage-body { display: none; padding-block: 4px 8px; }
 .tree__stage[aria-expanded="true"] .tree__stage-body { display: block; }
 
-/* ── ACTIVE SIDEBAR ITEM — soft colored shimmer
+/* ── ACTIVE SIDEBAR ITEM, soft colored shimmer
    Applies to stage / sub-category / pattern depending on scroll depth.
    ─────────────────────────────────────────────────────── */
 @keyframes sb-shimmer {
@@ -2446,7 +2446,7 @@ body.has-shell::after {
   padding-left: var(--s-3);
   border-left: 1px solid var(--border);
 }
-/* Sub-category header — strong, readable, indented under the stage */
+/* Sub-category header, strong, readable, indented under the stage */
 .tree__sub-head {
   font-size: 13px;
   font-weight: 600;
@@ -2492,7 +2492,7 @@ body.has-shell::after {
 }
 .sidebar__extra:hover { background: var(--ink-50); color: var(--fg); }
 
-/* Library main — centered within its grid cell so right whitespace is balanced */
+/* Library main, centered within its grid cell so right whitespace is balanced */
 .main {
   padding: var(--s-12) var(--s-10);
   max-width: 1180px;
@@ -2550,7 +2550,7 @@ body.has-shell::after {
   border-bottom: 1px dashed var(--border);
   margin-bottom: var(--s-5);
 }
-/* Sub-category name — sentence case, visible h-style */
+/* Sub-category name, sentence case, visible h-style */
 .lib-sub__name {
   font-size: 20px;
   font-weight: 600;
@@ -2661,7 +2661,7 @@ body.landing-dark .pcard {
 .badge--scaffold { background: var(--ink-50); color: var(--fg-muted); border-color: var(--border); }
 
 /* ============================================================
-   PATTERN DETAIL — 3-column balanced layout
+   PATTERN DETAIL, 3-column balanced layout
    sidebar · content · "On this page" TOC
    ============================================================ */
 .detail-shell {
@@ -2716,14 +2716,14 @@ body.landing-dark .pcard {
 /* Title, then the line that explains it, stacked and left-aligned.
 
    These used to sit on one baseline with the description pushed to
-   the right margin — which put the sentence a long way from the
+   the right margin, which put the sentence a long way from the
    heading it belongs to, ragged-left, in a column narrow enough to
    break four short lines. A section intro reads as an intro when it
    sits under its own title. */
 .section-block__head {
   margin-bottom: var(--s-5);
 }
-/* Sentence case, larger, visible — not tracked uppercase */
+/* Sentence case, larger, visible, not tracked uppercase */
 .section-block__title {
   font-size: 22px;
   font-weight: 600;
@@ -2975,7 +2975,7 @@ body.landing-dark .pcard {
 }
 
 /* ============================================================
-   VARIANT CARDS — full live preview per card
+   VARIANT CARDS, full live preview per card
    ============================================================ */
 .vcards {
   display: grid;
@@ -3043,7 +3043,7 @@ body.landing-dark .pcard {
 }
 
 /* ============================================================
-   IN-CONTEXT — minimal independent carousel.
+   IN-CONTEXT, minimal independent carousel.
    No surrounding box. Template sits independently on the page.
    ============================================================ */
 .incx {
@@ -3054,7 +3054,7 @@ body.landing-dark .pcard {
   width: 100%;
 }
 
-/* Small label above the template — generic, sentence case, no orange */
+/* Small label above the template, generic, sentence case, no orange */
 .incx__label {
   display: flex;
   align-items: baseline;
@@ -3074,7 +3074,7 @@ body.landing-dark .pcard {
 .incx__use::before { content: "·"; margin-right: 8px; color: var(--fg-muted); }
 .incx__use:empty { display: none; }
 
-/* Template stage — equal size across all templates, no surrounding box */
+/* Template stage, equal size across all templates, no surrounding box */
 .incx__stage {
   display: block;
   width: 100%;
@@ -3101,7 +3101,7 @@ body.landing-dark .pcard {
 }
 .incx__stage-inner .tshell__body { flex: 1; }
 
-/* Details under template — small, unobtrusive */
+/* Details under template, small, unobtrusive */
 .incx__details {
   display: flex;
   flex-direction: column;
@@ -3153,12 +3153,12 @@ body.landing-dark .pcard {
 .incx__dot:hover { background: var(--fg-mid); }
 .incx__dot.is-active {
   background: var(--ink-950);
-  width: 22px;            /* active dot becomes a pill — quiet auto-rotate cue */
+  width: 22px;            /* active dot becomes a pill, quiet auto-rotate cue */
   border-radius: 4px;
 }
 
 /* ============================================================
-   THE FOUR QUESTIONS — single-column stacked list at the bottom
+   THE FOUR QUESTIONS, single-column stacked list at the bottom
    ============================================================ */
 .qa-list {
   display: flex;
@@ -3192,7 +3192,7 @@ body.landing-dark .pcard {
 }
 
 /* ============================================================
-   LIGHTBOX CAROUSEL — wide preview that escapes the column grid
+   LIGHTBOX CAROUSEL, wide preview that escapes the column grid
    ============================================================ */
 body.is-lbx-open { overflow: hidden; }
 
@@ -3350,7 +3350,7 @@ body.is-lbx-open { overflow: hidden; }
 
 /* ============================================================
    TOOL-SHELL WIREFRAMES (templatized AI-native tool archetypes)
-   These are deliberately generic — neutral surfaces, skeleton
+   These are deliberately generic, neutral surfaces, skeleton
    lines, no branded elements. The `__slot` is the area where
    the actual pattern variant is rendered.
    ============================================================ */
@@ -3392,14 +3392,14 @@ body.is-lbx-open { overflow: hidden; }
   margin: 4px 0;
 }
 .tshell__slot {
-  /* the active slot where a variant lives — subtle highlight ring */
+  /* the active slot where a variant lives, subtle highlight ring */
   position: relative;
   outline: 1.5px dashed var(--accent);
   outline-offset: 4px;
   border-radius: 6px;
 }
 
-/* — chat (centered thread) ————————————— */
+/*, chat (centered thread) ------------- */
 .tshell__body--chat { background: var(--surface); }
 .tshell__nav {
   width: 90px;
@@ -3455,7 +3455,7 @@ body.is-lbx-open { overflow: hidden; }
   background: var(--ink-950);
 }
 
-/* — right-rail assistant ——————————————— */
+/*, right-rail assistant --------------- */
 .tshell__body--rightrail { background: var(--surface); }
 .tshell__workspace {
   flex: 1;
@@ -3498,7 +3498,7 @@ body.is-lbx-open { overflow: hidden; }
   color: var(--fg-muted);
 }
 
-/* — creative canvas ————————————————— */
+/*, creative canvas ----------------- */
 .tshell__body--creative { background: var(--ink-25); }
 .tshell__tools {
   width: 38px;
@@ -3551,7 +3551,7 @@ body.is-lbx-open { overflow: hidden; }
   margin-bottom: 6px;
 }
 
-/* — video / audio editor ——————————————— */
+/*, video / audio editor --------------- */
 .tshell__body--video {
   flex-direction: column;
   background: var(--ink-900);
@@ -3614,7 +3614,7 @@ body.is-lbx-open { overflow: hidden; }
   color: var(--fg);
 }
 
-/* — code editor (IDE) ————————————————— */
+/*, code editor (IDE) ----------------- */
 .tshell__body--code { background: var(--ink-900); color: var(--ink-100); }
 .tshell__filetree {
   width: 95px;
@@ -3667,7 +3667,7 @@ body.is-lbx-open { overflow: hidden; }
   outline-color: var(--accent);
 }
 
-/* — email / productivity ——————————————— */
+/*, email / productivity --------------- */
 .tshell__body--email { background: var(--surface); }
 .tshell__inbox {
   width: 130px;
@@ -3723,7 +3723,7 @@ body.is-lbx-open { overflow: hidden; }
 }
 .reveal.is-in { opacity: 1; transform: translateY(0); }
 
-/* Continuous parallax — landing.js writes --py variable per element */
+/* Continuous parallax, landing.js writes --py variable per element */
 [data-parallax-y] { transform: translateY(var(--py, 0px)); transition: transform 100ms linear; will-change: transform; }
 [data-parallax-y].reveal:not(.is-in) { transform: translateY(40px); }
 [data-parallax-y].reveal.is-in { transform: translateY(var(--py, 0px)); }
@@ -3738,7 +3738,7 @@ body.is-lbx-open { overflow: hidden; }
 @media (max-width: 1000px) {
   /* minmax(0, …), not a bare 1fr. A grid track's automatic minimum
      is its MIN-CONTENT, so at phone widths the single column was
-     sized by the widest thing in it — the simulator — and the page
+     sized by the widest thing in it, the simulator, and the page
      scrolled sideways. The two-column rule above already knew
      this; this one did not. */
   .shell, .detail-shell { grid-template-columns: minmax(0, 1fr); }
@@ -3774,7 +3774,7 @@ body.is-lbx-open { overflow: hidden; }
 }
 
 /* ============================================================
-   MOBILE NAV — hamburger + slide-down panel
+   MOBILE NAV, hamburger + slide-down panel
    The inline centre nav collapses at ≤1080px; this hamburger +
    panel (built by global.js on every page) restores navigation.
    ============================================================ */
@@ -3859,7 +3859,7 @@ body.nav-open { overflow: hidden; }
 }
 
 /* ============================================================
-   MOBILE — home hero + display type readability
+   MOBILE, home hero + display type readability
    Keep long display headings from overflowing narrow viewports.
    ============================================================ */
 .hero__title, .makers__bigword, .cat__name,
@@ -3867,7 +3867,7 @@ body.nav-open { overflow: hidden; }
   overflow-wrap: break-word;
 }
 /* Gradient (background-clip:text) words clip their descenders when the line
-   box is tight — the paint box ends above the g/p/y tails. Pad the box so the
+   box is tight, the paint box ends above the g/p/y tails. Pad the box so the
    full glyph shows. Negative margin keeps layout unchanged. */
 .hero__title em, .makers__bigword em, .practices__title em, .cat__name em {
   padding-bottom: 0.14em;
@@ -3898,11 +3898,11 @@ body.nav-open { overflow: hidden; }
 }
 
 /* ============================================================
-   HAX GLOBAL — search, launcher, assistant, sandbox
+   HAX GLOBAL, search, launcher, assistant, sandbox
    Loaded by global.js on every page. Self-contained namespace.
    ============================================================ */
 
-/* — Search trigger in the gnav ————————————— */
+/*, Search trigger in the gnav ------------- */
 .gnav__search {
   display: inline-flex;
   align-items: center;
@@ -3934,7 +3934,7 @@ body.nav-open { overflow: hidden; }
   .gnav__search { padding: 8px; }
 }
 
-/* — Search modal —————————————————————— */
+/*, Search modal ---------------------- */
 body.is-nx-search { overflow: hidden; }
 .nx-search {
   position: fixed; inset: 0;
@@ -4057,7 +4057,7 @@ body.is-nx-search { overflow: hidden; }
   margin-right: 3px;
 }
 
-/* — Floating launcher ——————————————— */
+/*, Floating launcher --------------- */
 .nx-launcher {
   position: fixed;
   bottom: 24px;
@@ -4091,7 +4091,7 @@ body.is-nx-search { overflow: hidden; }
 }
 body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-events: none; }
 
-/* — Assistant panel ———————————————— */
+/*, Assistant panel ---------------- */
 .nx-asst {
   position: fixed;
   bottom: 20px;
@@ -4196,7 +4196,7 @@ body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-e
   color: var(--fg-mid);
 }
 
-/* Lumen's first message — slightly more breathing than a normal bubble */
+/* Lumen's first message, slightly more breathing than a normal bubble */
 .nx-asst__msg--first .nx-asst__bubble { padding: 14px 16px; }
 .nx-asst__greet-line {
   font-size: 14.5px;
@@ -4221,7 +4221,7 @@ body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-e
   letter-spacing: -0.005em;
 }
 
-/* Soft hint chips under the greeting — italic, low-emphasis, not a menu */
+/* Soft hint chips under the greeting, italic, low-emphasis, not a menu */
 .nx-asst__hints {
   display: flex;
   flex-wrap: wrap;
@@ -4253,7 +4253,7 @@ body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-e
   border-color: var(--fg);
 }
 
-/* Persona chips — appear only after the user signals they're building something */
+/* Persona chips, appear only after the user signals they're building something */
 .nx-asst__chips {
   display: flex;
   flex-wrap: wrap;
@@ -4275,7 +4275,7 @@ body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-e
 .nx-asst__chip:hover { border-color: var(--fg); transform: translateY(-1px); }
 .nx-asst__chip span { font-size: 13px; line-height: 1; }
 
-/* Plain bubble — no chrome, used when the bubble is just a container for other UI */
+/* Plain bubble, no chrome, used when the bubble is just a container for other UI */
 .nx-asst__bubble--plain {
   background: transparent !important;
   border: 0 !important;
@@ -4516,7 +4516,7 @@ body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-e
 }
 #nx-asst-send:hover { background: var(--ink-700); }
 
-/* — Immersive sandbox (inside expanded assistant) ————— */
+/*, Immersive sandbox (inside expanded assistant) ----- */
 .nx-asst__sandbox {
   flex: 1;
   background: var(--bg);
@@ -4608,12 +4608,12 @@ body.is-nx-asst .nx-launcher { transform: translateY(8px); opacity: 0; pointer-e
 body.is-nx-asst-expanded .nx-launcher { display: none; }
 
 /* ============================================================
-   FULLSCREEN MODE — Lumen as a Claude/ChatGPT-style interface
-   Sits BELOW the global header — gnav remains visible.
+   FULLSCREEN MODE, Lumen as a Claude/ChatGPT-style interface
+   Sits BELOW the global header, gnav remains visible.
    Sidebar (left) + centered conversation column + composer.
    ============================================================ */
 body.is-nx-asst-fullscreen { overflow: hidden; }
-/* When Lumen is fullscreen, the gnav stays — but quiet its selection
+/* When Lumen is fullscreen, the gnav stays, but quiet its selection
    highlight so the user knows they're in the agent surface. */
 body.is-nx-asst-fullscreen .gnav__link.is-current::after { display: none; }
 body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var(--fg-mid); }
@@ -4639,7 +4639,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   background: var(--bg);
 }
 
-/* — Sidebar — */
+/*, Sidebar, */
 .nx-asst.is-fullscreen .nx-asst__sidebar {
   display: flex;
   flex-direction: column;
@@ -4716,7 +4716,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .nx-asst__sb-foot-name { font-size: 12px; font-weight: 600; color: var(--fg); }
 .nx-asst__sb-foot-meta { font-size: 10.5px; color: var(--fg-muted); }
 
-/* — Main column — */
+/*, Main column, */
 .nx-asst.is-fullscreen .nx-asst__head {
   grid-column: 2;
   padding: 14px 28px;
@@ -4757,7 +4757,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .nx-asst.is-fullscreen .nx-asst__btn--fs::after { content: "Collapse to bot"; }
 .nx-asst.is-fullscreen [data-asst-restart]::after { content: "New chat"; }
 .nx-asst.is-fullscreen [data-asst-close]::after { content: "Close"; }
-/* The expand-to-sandbox button is contextual — only show when a sandbox exists */
+/* The expand-to-sandbox button is contextual, only show when a sandbox exists */
 .nx-asst.is-fullscreen [data-asst-expand] { display: none; }
 .nx-asst.is-fullscreen.has-sandbox [data-asst-expand] { display: inline-flex; }
 .nx-asst.is-fullscreen.has-sandbox [data-asst-expand]::after { content: "Sandbox"; }
@@ -4767,7 +4767,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   border-color: var(--ink-950);
 }
 .nx-asst.is-fullscreen [data-asst-close]:hover { background: var(--ink-700); }
-/* Restart already lives in the sidebar — hide the duplicate in the header */
+/* Restart already lives in the sidebar, hide the duplicate in the header */
 .nx-asst.is-fullscreen [data-asst-restart] { display: none; }
 /* Make the title more prominent so users know where they are */
 .nx-asst.is-fullscreen .nx-asst__title { font-size: 15px; }
@@ -4804,7 +4804,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   width: 36px; height: 36px;
 }
 
-/* Assistant messages in fullscreen — Claude-style flat prose, no bubble */
+/* Assistant messages in fullscreen, Claude-style flat prose, no bubble */
 .nx-asst.is-fullscreen .nx-asst__msg--ai .nx-asst__bubble {
   background: transparent;
   border: 0;
@@ -4832,7 +4832,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   box-shadow: 0 0 0 2px rgba(255,255,255,0.10) inset;
 }
 
-/* User messages in fullscreen — subtle right-aligned bubble */
+/* User messages in fullscreen, subtle right-aligned bubble */
 .nx-asst.is-fullscreen .nx-asst__msg--user .nx-asst__bubble {
   background: var(--ink-100);
   color: var(--fg);
@@ -4844,7 +4844,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   max-width: 80%;
 }
 
-/* Pattern cards / video POCs in fullscreen — full width, more breathing */
+/* Pattern cards / video POCs in fullscreen, full width, more breathing */
 .nx-asst.is-fullscreen .nx-asst__pcard {
   padding: 12px 16px;
 }
@@ -4864,13 +4864,13 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   font-size: 13px;
 }
 
-/* Suggested starters chips — softer in fullscreen */
+/* Suggested starters chips, softer in fullscreen */
 .nx-asst.is-fullscreen .nx-asst__starter {
   padding: 8px 14px;
   font-size: 12.5px;
 }
 
-/* Sandbox split inside fullscreen — when sandbox is opened */
+/* Sandbox split inside fullscreen, when sandbox is opened */
 .nx-asst.is-fullscreen.is-expanded {
   grid-template-columns: 260px 460px 1fr;
 }
@@ -4897,12 +4897,12 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 .nx-asst.is-fullscreen.is-expanded .nx-sbx__stage .tshell { max-width: 880px; }
 
-/* Fullscreen button — icon swap */
+/* Fullscreen button, icon swap */
 .nx-asst__icon-collapse { display: none; }
 .nx-asst.is-fullscreen .nx-asst__icon-expand { display: none; }
 .nx-asst.is-fullscreen .nx-asst__icon-collapse { display: block; }
 
-/* Hide initial greeting hints in fullscreen — they look like menu items */
+/* Hide initial greeting hints in fullscreen, they look like menu items */
 .nx-asst.is-fullscreen .nx-asst__hints {
   margin-top: 12px;
   justify-content: flex-start;
@@ -4916,7 +4916,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .nx-asst.is-fullscreen .nx-asst__chip { font-size: 12.5px; padding: 8px 14px; }
 
 /* ============================================================
-   SCENARIOS — CTA row added by inline script on practices.html
+   SCENARIOS, CTA row added by inline script on practices.html
    ============================================================ */
 .scn__rec {
   position: absolute;
@@ -4978,7 +4978,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .scn__action--ghost:hover { border-color: var(--fg); }
 
 /* ============================================================
-   SCENARIO CARD THUMBNAILS — mini product-UI previews per archetype
+   SCENARIO CARD THUMBNAILS, mini product-UI previews per archetype
    Injected by the inline script in practices.html. The .scn__chrome
    and .scn__play sit on top of these as the recorded-video overlay.
    ============================================================ */
@@ -5033,7 +5033,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   top: 6px; right: 6px;
 }
 
-/* — chat preview — */
+/*, chat preview, */
 .scn-pv--chat { display: grid; grid-template-columns: 30px 1fr; }
 .scn-pv__sidebar {
   background: var(--ink-25);
@@ -5100,7 +5100,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   background: var(--ink-950);
 }
 
-/* — rightrail preview — */
+/*, rightrail preview, */
 .scn-pv--rightrail { display: grid; grid-template-columns: 1.4fr 1fr; }
 .scn-pv__doc {
   background: var(--surface);
@@ -5139,7 +5139,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   position: relative;
 }
 
-/* — code preview — */
+/*, code preview, */
 .scn-pv--code { background: #1a1a1a; color: #e0e0e0; display: grid; grid-template-columns: 24px 1fr; }
 .scn-pv__filetree {
   background: #0c0c0a;
@@ -5170,7 +5170,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .scn-pv__tok--fn { color: #93c5fd; }
 .scn-pv__tok--str { color: #fcd34d; }
 
-/* — email preview — */
+/*, email preview, */
 .scn-pv--email { display: grid; grid-template-columns: 32px 1fr; }
 .scn-pv__inbox {
   background: var(--ink-25);
@@ -5221,11 +5221,11 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 
 /* ============================================================
-   MEDHA — faithful UI mock used as thumbnail + hero preview.
+   MEDHA, faithful UI mock used as thumbnail + hero preview.
    Uses a CSS scale variable so the same HTML works at both sizes.
    ============================================================ */
 .medha-mock {
-  --m: 1;                                /* scale knob — bumped by .medha-mock--hero */
+  --m: 1;                                /* scale knob, bumped by .medha-mock--hero */
   width: 100%;
   height: 100%;
   display: grid;
@@ -5246,7 +5246,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .medha-mock--hero { --m: 2.2; font-size: calc(6px * var(--m)); }
 @media (max-width: 720px) { .medha-mock--hero { --m: 1.6; } }
 
-/* — Sidebar — */
+/*, Sidebar, */
 .medha-sb {
   background: rgba(252,251,254,.78);
   border-right: 1px solid #ECE6F6;
@@ -5352,7 +5352,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 .medha-time { font-size: calc(5px * var(--m)); color: #9892A6; font-family: "JetBrains Mono", monospace; }
 
-/* — Main — */
+/*, Main, */
 .medha-main {
   padding: calc(8px * var(--m)) calc(10px * var(--m));
   display: flex;
@@ -5411,7 +5411,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   box-shadow: 0 0 0 1px #ECE6F6;
 }
 
-/* — Centered hello + composer — */
+/*, Centered hello + composer, */
 .medha-center {
   flex: 1;
   display: flex;
@@ -5520,7 +5520,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 
 /* ============================================================
-   YANTRA — faithful skeleton wireframe recreation
+   YANTRA, faithful skeleton wireframe recreation
    Same --m scale knob as Medha. Dark sidebar + light dashboard.
    ============================================================ */
 .yantra-mock {
@@ -5542,7 +5542,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .yantra-mock--hero { --m: 2.2; font-size: calc(6px * var(--m)); }
 @media (max-width: 720px) { .yantra-mock--hero { --m: 1.6; } }
 
-/* — Dark sidebar — */
+/*, Dark sidebar, */
 .yantra-sb {
   background: linear-gradient(180deg, #1A1530, #2A1640 60%, #1F1230);
   color: #C7BFD8;
@@ -5694,7 +5694,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   margin-top: calc(1px * var(--m));
 }
 
-/* — Main dashboard — */
+/*, Main dashboard, */
 .yantra-main {
   padding: calc(8px * var(--m)) calc(10px * var(--m));
   display: flex;
@@ -5807,10 +5807,10 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .yantra-medha-spark { font-size: calc(6px * var(--m)); }
 
 /* ============================================================
-   SHAPE YOUR PRODUCT IDEA — featured product carousel
+   SHAPE YOUR PRODUCT IDEA, featured product carousel
    ============================================================ */
 .shape {
-  /* No prior page hero — the showcase IS the page top, so it carries the
+  /* No prior page hero, the showcase IS the page top, so it carries the
      page's leading padding. */
   padding: var(--s-16) 0 var(--s-12);
   background:
@@ -6010,7 +6010,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 .shape__cta--ghost:hover { border-color: var(--fg); transform: translateY(-1px); }
 
-/* — Visual frame (glossy product preview) — */
+/*, Visual frame (glossy product preview), */
 .shape__visual {
   display: grid;
   place-items: center;
@@ -6076,7 +6076,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   .shape__mock-wrap .medha-mock,
   .shape__mock-wrap .yantra-mock { --m: 1.2; }
 }
-/* Subtle gloss sweep across the whole frame — sells the polished product feel */
+/* Subtle gloss sweep across the whole frame, sells the polished product feel */
 .shape__gloss {
   position: absolute;
   inset: 0;
@@ -6093,7 +6093,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   mix-blend-mode: overlay;
 }
 
-/* Prev / next arrows — float beside the viewport */
+/* Prev / next arrows, float beside the viewport */
 .shape__arrow {
   position: absolute;
   top: 50%;
@@ -6147,7 +6147,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   background: linear-gradient(100deg, #7C5CF6, #E94B9C);
 }
 
-/* — creative preview — */
+/*, creative preview, */
 .scn-pv--creative { display: grid; grid-template-columns: 18px 1fr 24px; }
 .scn-pv__tools {
   background: var(--surface);
@@ -6430,7 +6430,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .scn-detail__cta--ghost:hover { border-color: var(--ink-0); }
 
 /* ============================================================
-   VIDEO POC CARDS — recorded scenario walkthroughs
+   VIDEO POC CARDS, recorded scenario walkthroughs
    ============================================================ */
 .nx-asst__video {
   display: grid;
@@ -6540,7 +6540,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   color: var(--fg-mid);
   line-height: 1.45;
 }
-/* Playing state — progress bar animates across once */
+/* Playing state, progress bar animates across once */
 .nx-asst__video.is-playing { box-shadow: var(--shadow-3); }
 .nx-asst__video-progress {
   position: relative;
@@ -6561,7 +6561,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   100% { width: 100%; }
 }
 
-/* CTA group — sandbox + contact stacked nicely */
+/* CTA group, sandbox + contact stacked nicely */
 .nx-asst__ctas {
   display: flex;
   flex-wrap: wrap;
@@ -6584,7 +6584,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 
 /* ============================================================
-   INTERACTIVE SANDBOX PAGE (sandbox.html) — redesigned
+   INTERACTIVE SANDBOX PAGE (sandbox.html), redesigned
    Agent dropdown selector at top, big realistic surface, slim rail.
    ============================================================ */
 
@@ -6643,7 +6643,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 .sbx-toolbar__btn--accent:hover { background: var(--ink-700); }
 
-/* Agent selector — ChatGPT-style model picker */
+/* Agent selector, ChatGPT-style model picker */
 .sbx-selector {
   position: relative;
 }
@@ -6735,7 +6735,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .sbx-selector__option-tag { font-size: 11px; color: var(--fg-muted); margin-top: 1px; }
 .sbx-selector__option svg { color: var(--accent); }
 
-/* Stage — main surface area */
+/* Stage, main surface area */
 .sbx-stage {
   padding: var(--s-8) 0 var(--s-16);
   background: var(--bg);
@@ -6770,7 +6770,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   flex-direction: column;
 }
 
-/* Live agent feed — replaces the seed content of the shell */
+/* Live agent feed, replaces the seed content of the shell */
 .sbx-feed {
   flex: 1;
   overflow-y: auto;
@@ -6992,7 +6992,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   display: grid; place-items: center;
 }
 
-/* Slim right rail — minimal active patterns list, no clutter */
+/* Slim right rail, minimal active patterns list, no clutter */
 .sbx-stage__rail {
   position: sticky;
   top: calc(var(--nav-h) + 90px);
@@ -7060,7 +7060,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 .sbx-rail__foot-link svg { color: var(--fg-muted); transition: transform var(--dur-1) var(--ease); }
 .sbx-rail__foot-link:hover svg { transform: translateX(2px); color: var(--fg); }
 
-/* Suggested prompts row below the shell — elegant chips */
+/* Suggested prompts row below the shell, elegant chips */
 .sbx-stage__prompts {
   display: flex;
   flex-wrap: wrap;
@@ -7086,7 +7086,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 .sbx-stage__prompt:hover { border-color: var(--fg); transform: translateY(-1px); }
 
-/* Welcome message — the agent's first AI bubble */
+/* Welcome message, the agent's first AI bubble */
 .sbx-welcome__ai {
   display: inline-block;
   margin-left: 4px;
@@ -7118,7 +7118,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
 }
 
 /* ============================================================
-   DARK "TUNNEL" HERO  —  scoped to .hero--tunnel only.
+   DARK "TUNNEL" HERO ,  scoped to .hero--tunnel only.
    Converts the first section to a dark, centered, Leonardo-style
    stage: the real heading stays centered while large stylized
    display words recede around it in perspective. All other
@@ -7173,7 +7173,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   pointer-events: none;
   transform-style: preserve-3d;
   /* --warp (0→1) is written by landing.js as the hero scrolls out:
-     the whole word-room rushes toward the viewer and fades — the
+     the whole word-room rushes toward the viewer and fades, the
      first beat of the "time jump" into the tunnel. */
   transform: scale(calc(1 + var(--warp, 0) * 1.75));
   opacity: calc(1 - var(--warp, 0) * 1.08);
@@ -7192,7 +7192,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   will-change: transform;
 }
 
-/* Ceiling — big brand word receding up-and-back */
+/* Ceiling, big brand word receding up-and-back */
 .tword--top {
   top: 3%; left: 50%;
   font-size: clamp(44px, 11vw, 150px);
@@ -7212,7 +7212,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   opacity: 0.85;
 }
 
-/* Left wall — word foreshortened toward the centre */
+/* Left wall, word foreshortened toward the centre */
 .tword--left {
   left: 1%; top: 50%;
   font-size: clamp(40px, 8.5vw, 132px);
@@ -7230,7 +7230,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   color: var(--tword);
 }
 
-/* Floor — big word receding down-and-back, plus a mirror reflection */
+/* Floor, big word receding down-and-back, plus a mirror reflection */
 .tword--bottom {
   bottom: 3%; left: 50%;
   font-size: clamp(44px, 11vw, 156px);
@@ -7273,7 +7273,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   opacity: calc(1 - var(--warp, 0) * 1.5);
   will-change: transform, opacity;
 }
-/* Solid black panel behind the heading — masks the tunnel like the
+/* Solid black panel behind the heading, masks the tunnel like the
    Leonardo reference so the centered text stays crisp. */
 .hero__panel {
   display: inline-block;
@@ -7293,7 +7293,7 @@ body.is-nx-asst-fullscreen .gnav__link.is-current { font-weight: 500; color: var
   max-width: none;
   margin-inline: auto;
 }
-/* no gradient — the accent word reads as plain white now */
+/* no gradient, the accent word reads as plain white now */
 .hero--tunnel .hero__title em {
   font-style: normal;
   background: none;
@@ -7372,7 +7372,7 @@ html.nav-over-hero .gnav__search {
 }
 
 /* ============================================================
-   WARP — scroll-driven "time jump" tunnel between the hero and
+   WARP, scroll-driven "time jump" tunnel between the hero and
    the library. .warp is a tall track; .warp__stage pins for its
    duration while landing.js writes --wp (0→1). The agentic
    component cards fly from deep space toward the viewer, warp
@@ -7397,7 +7397,7 @@ html.nav-over-hero .gnav__search {
     #050409;
 }
 
-/* HAX mark — starts hugely zoomed, pulls back to normal, then
+/* HAX mark, starts hugely zoomed, pulls back to normal, then
    recedes to the vanishing point as the components warp out (JS-driven). */
 .warp__x {
   position: absolute;
@@ -7412,7 +7412,7 @@ html.nav-over-hero .gnav__search {
   will-change: transform, opacity;
 }
 
-/* Star / light-trail warp — the space-warp particle field */
+/* Star / light-trail warp, the space-warp particle field */
 .warp__stars {
   position: absolute;
   inset: 0;
@@ -7440,7 +7440,7 @@ html.nav-over-hero .gnav__search {
   z-index: 1;
 }
 
-/* (Central colored bloom removed — the space-warp is carried by the
+/* (Central colored bloom removed, the space-warp is carried by the
    star trails + spokes now, per the "no blue fusing" direction.) */
 .warp__core { display: none; }
 
@@ -7535,7 +7535,7 @@ html.nav-over-hero .gnav { }        /* (handled by JS threshold incl. warp) */
 }
 
 /* ============================================================
-   LANDING — GLOBAL BLACK THEME  (scoped to body.landing-dark so
+   LANDING, GLOBAL BLACK THEME  (scoped to body.landing-dark so
    other pages sharing this stylesheet are unaffected). Flips the
    semantic tokens dark, unifies the nav, darkens the index cards
    and footer, and removes the coloured background glows.
@@ -7553,7 +7553,7 @@ body.landing-dark {
   color: var(--fg);
 }
 
-/* Idle motion — the tunnel keeps gently swaying even at rest,
+/* Idle motion, the tunnel keeps gently swaying even at rest,
    on top of the scroll-driven warp. */
 @keyframes tunnel-sway {
   0%, 100% { perspective-origin: 47% 45%; }
@@ -7561,7 +7561,7 @@ body.landing-dark {
 }
 body.landing-dark .hero--tunnel { animation: tunnel-sway 18s ease-in-out infinite; }
 
-/* Consistent dark nav — no white bar, no colour change on scroll */
+/* Consistent dark nav, no white bar, no colour change on scroll */
 body.landing-dark .gnav,
 html.nav-over-hero body.landing-dark .gnav {
   background: rgba(9,8,18,0.62);
@@ -7647,7 +7647,7 @@ body.landing-dark .foot {
 }
 
 /* ============================================================
-   TUNNEL DEPTH — dimmer, deeper back-layer words behind the
+   TUNNEL DEPTH, dimmer, deeper back-layer words behind the
    main wall words, so the tunnel reads denser (reference).
    ============================================================ */
 .tword--left-back {
@@ -7739,7 +7739,7 @@ body.landing-dark .cat__cta { border-bottom-color: rgba(255,255,255,0.55); }
 body.landing-dark .fw-stage__meta { border-top-color: rgba(255,255,255,0.10); }
 
 /* ============================================================
-   HOVER STORM — hover the hero: the big words vanish, the
+   HOVER STORM, hover the hero: the big words vanish, the
    component space-warp flies in slowly, and the centre copy
    cross-fades to the section-two message. (JS toggles
    .is-storming; also click-toggle for touch.)
@@ -7834,7 +7834,7 @@ body.landing-dark .fw-stage__meta { border-top-color: rgba(255,255,255,0.10); }
 }
 
 /* ============================================================
-   PINNED HERO SCROLL — the hero pins across a tall track and the
+   PINNED HERO SCROLL, the hero pins across a tall track and the
    whole storm is driven by scroll progress (--warp), replacing
    the hover version. Overrides earlier hero rules.
    ============================================================ */
@@ -7881,7 +7881,7 @@ body.landing-dark .fw-stage__meta { border-top-color: rgba(255,255,255,0.10); }
 
 /* ============================================================
    HERO REFINEMENT PASS
-   • one flat black canvas — no panel / vignette behind the text
+   • one flat black canvas, no panel / vignette behind the text
    • three-line centre heading with clean kerning + leading
    • symmetric, grouped word walls (text pulled from the file:
      Onboarding / Initially / During interaction / Over time)
@@ -7907,7 +7907,7 @@ body.landing-dark .fw-stage__meta { border-top-color: rgba(255,255,255,0.10); }
 }
 .hero__swap-sub { margin-top: 16px; }
 
-/* Slower warp — more scroll distance for the storm to play out */
+/* Slower warp, more scroll distance for the storm to play out */
 .hero-scroll { height: 460vh; }
 @media (max-width: 720px) { .hero-scroll { height: 340vh; } }
 
@@ -7981,7 +7981,7 @@ body.landing-dark .fw-stage__meta { border-top-color: rgba(255,255,255,0.10); }
 @media (max-width: 720px) { .hero-card { width: 236px; } }
 
 /* ============================================================
-   SIMPLE SCROLL-DRIVEN HERO — no pan, no star/trail warp.
+   SIMPLE SCROLL-DRIVEN HERO, no pan, no star/trail warp.
    At rest: static three-line heading + a blinking cursor.
    On scroll (very slow + light): words + heading fade out, the
    cards drift forward from the back, the second heading fades in.
@@ -7989,7 +7989,7 @@ body.landing-dark .fw-stage__meta { border-top-color: rgba(255,255,255,0.10); }
 body.landing-dark .hero--tunnel { animation: none; }   /* no idle pan/sway */
 .hero-scroll { height: 520vh; }                          /* slower */
 
-/* Words simply fade — no zoom / no pan */
+/* Words simply fade, no zoom / no pan */
 .hero__room {
   transform: none;
   opacity: calc(1 - var(--warp, 0) * 1.9);
@@ -8016,11 +8016,11 @@ body.landing-dark .hero--tunnel { animation: none; }   /* no idle pan/sway */
 @media (prefers-reduced-motion: reduce) { .hero__caret { animation: none; } }
 
 /* ============================================================
-   HERO PASS — smaller 3-line headings, bigger pitch-black cards
+   HERO PASS, smaller 3-line headings, bigger pitch-black cards
    with subtle radiant lighting, irregular (jittered) layout.
    ============================================================ */
 .hero--tunnel .hero__title {
-  font-size: clamp(24px, 3.6vw, 50px);   /* slightly lower — keeps 3 lines */
+  font-size: clamp(24px, 3.6vw, 50px);   /* slightly lower, keeps 3 lines */
   line-height: 1.02;
 }
 .hero__swap-title {
@@ -8055,7 +8055,7 @@ body.landing-dark .hero--tunnel { animation: none; }   /* no idle pan/sway */
 @media (max-width: 720px) { .hero-card { width: 250px; padding: 16px 16px 14px; } }
 
 /* ============================================================
-   SHARED CARD LOOK — white outline only, pitch-black surface,
+   SHARED CARD LOOK, white outline only, pitch-black surface,
    subtle top lighting. Applied to the hero moment cards and the
    Scenarios section cards so both read consistently.
    ============================================================ */
@@ -8144,7 +8144,7 @@ body.landing-dark #practices .practice::after {
 }
 
 /* ============================================================
-   SECOND SECTION (category previews) — big centered heading +
+   SECOND SECTION (category previews), big centered heading +
    description, four moments below, same black theme.
    ============================================================ */
 body.landing-dark .cats__intro {
@@ -8174,7 +8174,7 @@ body.landing-dark .cats__intro p {
 body.landing-dark #practices .practices__title { max-width: none; }
 
 /* ============================================================
-   SECOND SECTION — heading to 1–2 lines + force solid black
+   SECOND SECTION, heading to 1–2 lines + force solid black
    (covers the sticky canvas that was showing through as grey).
    ============================================================ */
 body.landing-dark .scene { background: #06050c; }
@@ -8191,18 +8191,18 @@ body.landing-dark .cats__intro h2 {
 }
 
 /* ══════════════════════════════════════════════════════════
-   WORDMARK — one treatment, every page
+   WORDMARK, one treatment, every page
 
    The mark used to be an <img> pointing at previous-logo.svg, and that
    file carries its own mid-grey fill. An <img> gives no way to reach
    inside it, so every page that used one rendered a grey wordmark while
-   the landing page — which had always inlined the SVG — rendered black.
+   the landing page, which had always inlined the SVG, rendered black.
    Inlining everywhere is what makes them agree: the letters read
    `--brand-word` and the UX keeps its own gradient stops.
 
    `filter: none` is !important on purpose. Two rules above lift the mark
-   with `brightness()` — one for the nav over the hero, one for the dark
-   body — and both were written for the grey <img>. Against the inline
+   with `brightness()`, one for the nav over the hero, one for the dark
+   body, and both were written for the grey <img>. Against the inline
    version they wash the UX gradient out instead.
    ══════════════════════════════════════════════════════════ */
 .brand__mark--inline {
@@ -8213,7 +8213,7 @@ body.landing-dark .cats__intro h2 {
   --brand-word: #0A0A0A;
 }
 /* Genuinely dark pages invert the letters. `:not(.landing-light)` keeps
-   index-v2 out of it — that page wears landing-dark as a structural hook
+   index-v2 out of it, that page wears landing-dark as a structural hook
    while rendering light. */
 body.landing-dark:not(.landing-light) .brand__mark--inline { --brand-word: #EEF0F4; }
 

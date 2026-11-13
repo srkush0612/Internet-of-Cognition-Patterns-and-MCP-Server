@@ -16,7 +16,7 @@ export const CONFLICT_VISIBILITY_ALTERNATIVES: ConflictVisibilityAlternative[] =
     name: "Conflict Network",
     description: "See who disagrees with whom at a glance.",
     overConvergence:
-      "Convergence Point shows when agents aligned — but with 5+ roles, a network map is clearer for spotting who disagrees with whom without reading every timeline lane.",
+      "Convergence Point shows when agents aligned, but with 5+ roles, a network map is clearer for spotting who disagrees with whom without reading every timeline lane.",
   },
   {
     id: "tree",
@@ -30,7 +30,7 @@ export const CONFLICT_VISIBILITY_ALTERNATIVES: ConflictVisibilityAlternative[] =
     name: "Timeline",
     description: "Follow the conflict as it unfolded over time.",
     overConvergence:
-      "Convergence Point is strongest at pinch points; the full timeline is better when sequence matters — who entered the debate when, and how positions shifted before resolution.",
+      "Convergence Point is strongest at pinch points; the full timeline is better when sequence matters, who entered the debate when, and how positions shifted before resolution.",
   },
 ];
 

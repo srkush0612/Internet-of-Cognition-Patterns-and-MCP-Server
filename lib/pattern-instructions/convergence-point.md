@@ -1,4 +1,4 @@
-# Convergence Point Pattern — Instructions & Rules
+# Convergence Point Pattern, Instructions & Rules
 
 ## Pattern Summary
 
@@ -487,10 +487,10 @@ Example: "GDPR audit report flagged 3 compliance gaps"
 ```
 Agents: 2 (logs team, code team)
 Disagreement: Logs team said trace was insufficient. Code team said trace was complete.
-Resolution: Conflict resolver sided with logs team — re-ran with extended trace.
+Resolution: Conflict resolver sided with logs team, re-ran with extended trace.
 Outcome: Re-traced, bug found in dependency version mismatch.
 Visualization: Clean 2-lane timeline, pinch at disagreement, merge at resolution.
-Source: Interview finding — "When log processing and code analysis disagree, users need 
+Source: Interview finding, "When log processing and code analysis disagree, users need 
 to see who won and why, not just the final trace output."
 ```
 
@@ -529,7 +529,7 @@ All messages to users should follow these principles:
 
 **DO:**
 - ✓ "Shows how conflict was resolved" (clear)
-- ✓ "You had policy vs. legal — this pattern shows which won and why" (uses their scenario)
+- ✓ "You had policy vs. legal, this pattern shows which won and why" (uses their scenario)
 - ✓ "Add the resolution (who decided?) to complete the story" (action-oriented)
 - ✓ "You have 1 agent, so Decision Ledger is cleaner" (honest redirect)
 - ✓ "Research shows users need to see..." (reference research findings)

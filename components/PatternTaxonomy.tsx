@@ -15,7 +15,7 @@ import {
  * The taxonomy's shared visual vocabulary, used by the gallery, the pattern
  * detail pages and the homepage so one pattern looks the same wherever it is
  * shown. Category reads as colour and icon; reasoning reads as a mark before
- * the label; evidence reads as four bars. Nothing here is decorative — each
+ * the label; evidence reads as four bars. Nothing here is decorative, each
  * carries a value that comes from lib/patterns.ts.
  */
 
@@ -76,8 +76,8 @@ export function CategoryLabel({
 }
 
 /**
- * IoC and non-IoC are told apart by the mark before the label — a turning
- * gradient dot against a still grey one — not by colour alone, so the
+ * IoC and non-IoC are told apart by the mark before the label, a turning
+ * gradient dot against a still grey one, not by colour alone, so the
  * distinction survives grayscale and colourblind readers.
  */
 export function ReasoningTag({ reasoning }: { reasoning: ReasoningMode }) {

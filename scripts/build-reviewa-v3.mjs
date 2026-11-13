@@ -74,6 +74,20 @@ try {
   }
   audit(stageOutput);
 
+  // Next exports each route twice. Reviewa has a 300-file upload limit, and
+  // navigation above already targets the .html copy of every V3 route.
+  function removeDuplicateIndexPages(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const routeDir = path.join(dir, entry.name);
+      removeDuplicateIndexPages(routeDir);
+      const indexPage = path.join(routeDir, "index.html");
+      const htmlPage = path.join(dir, `${entry.name}.html`);
+      if (fs.existsSync(indexPage) && fs.existsSync(htmlPage)) fs.rmSync(indexPage);
+    }
+  }
+  removeDuplicateIndexPages(stageOutput);
+
   fs.rmSync(output, { recursive: true, force: true });
   fs.cpSync(stageOutput, output, { recursive: true });
   console.log(`\n✓ V3-only Reviewa export ready in ${output} (${checked} HTML pages audited)`);

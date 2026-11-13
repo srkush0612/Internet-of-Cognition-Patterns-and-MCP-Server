@@ -1,4 +1,4 @@
-# Credential Boundary Pattern — Instructions & Rules
+# Credential Boundary Pattern, Instructions & Rules
 
 ## Pattern Summary
 
@@ -29,7 +29,7 @@ Shows:
 "Complex decisions need multiple perspectives. One person doesn't have all the context. We need to show why all these roles were at the table, not just that they were."
 
 **Typical scenario:**  
-A decision requires legal knowledge AND financial knowledge AND engineering knowledge. Drop any one, and the decision fails. Pattern shows the boundaries—what each role owned.
+A decision requires legal knowledge AND financial knowledge AND engineering knowledge. Drop any one, and the decision fails. Pattern shows the boundaries, what each role owned.
 
 **Problem this solves:**  
 "We make decisions with 5 people in the room but don't record why. Later, someone asks 'did we need finance?' and we can't explain the gap."
@@ -192,7 +192,7 @@ One person doesn't have all the context.'
 - "Product: defined use cases and requirements. Engineering: assessed technical architecture and implementation cost. Security: identified threat model and mitigations. Operations: planned rollout and monitoring."
 
 **Pattern:**  
-"[Role]: [specific contribution — what knowledge/authority]. [Role]: [different contribution]."
+"[Role]: [specific contribution, what knowledge/authority]. [Role]: [different contribution]."
 
 ---
 
@@ -287,7 +287,7 @@ User has created a good Credential Boundary instance if:
 - ✓ Someone can understand why THIS team composition was necessary
 
 **Practitioner quote:**  
-"I can see why all these roles were needed—each filled a gap."
+"I can see why all these roles were needed, each filled a gap."
 
 ---
 

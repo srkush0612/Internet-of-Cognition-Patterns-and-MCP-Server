@@ -187,11 +187,15 @@ export function StudioWorkspace({
   onWalkthroughStep,
   onWalkthroughExport,
   className,
+  catalogHref = "/v2/patterns",
+  prototypeHref = "/v2/agora-preview",
 }: {
   walkthroughStep?: number;
   onWalkthroughStep?: (step: number) => void;
   onWalkthroughExport?: (kind: "svg" | "markdown") => void;
   className?: string;
+  catalogHref?: string;
+  prototypeHref?: string | null;
 } = {}) {
   const [stage, setStage] = useState<DiscoverStage>("situations");
   const [catalogReturnStage, setCatalogReturnStage] = useState<Exclude<DiscoverStage, "catalog">>("situations");
@@ -453,7 +457,7 @@ export function StudioWorkspace({
       <div className="v2-workspace__top">
         <nav className="v2-workspace__location" aria-label="Studio navigation"><button type="button" onClick={returnToLanding}>Studio</button><span aria-hidden="true">/</span><strong>{pattern ? pattern.name : enteringWorkspace ? "Opening pattern" : "Your use case"}</strong></nav>
         <div className="v2-workspace__top-right">
-          <Link href="/v2/agora-preview" className="v2-workspace__library-trigger">Preview prototype</Link>
+          {prototypeHref && <Link href={prototypeHref} className="v2-workspace__library-trigger">Preview prototype</Link>}
           {pattern ? <button type="button" className="v2-workspace__library-trigger" aria-expanded={libraryOpen} aria-controls="v2-pattern-library" onClick={toggleLibrary}>{libraryOpen ? "Close library" : "Browse patterns"}</button> : null}
           {pattern && workspace ? <details className="v2-workspace__exports" ref={exportMenuRef}><summary data-walkthrough-export-trigger>Export</summary><div><button type="button" data-walkthrough-export="markdown" onClick={downloadPatternMarkdown}>Download pattern Markdown</button><button type="button" data-walkthrough-export="svg" onClick={downloadPatternSvg}>Download diagram SVG for Figma</button><button type="button" onClick={copyPatternMarkdown}>Copy pattern Markdown</button></div></details> : null}
         </div>
@@ -484,7 +488,7 @@ export function StudioWorkspace({
               <div className="v2-workspace__reference-head"><span>PATTERN UI</span><span>Explore the example and ask questions in the conversation</span></div>
               <Suspense fallback={<p className="v2-workspace__micro">Loading pattern view…</p>}><ChannelPreview key={pattern.id} pattern={pattern} compact /></Suspense>
             </div>
-            <div className="v2-workspace__canvas-foot"><Link href={`/v2/patterns/${pattern.id}`}>View catalog source</Link></div>
+            <div className="v2-workspace__canvas-foot"><Link href={`${catalogHref}/${pattern.id}`}>View catalog source</Link></div>
           </> : null}
         </section>
         <aside className="v2-workspace__conversation" aria-label="Pattern conversation">

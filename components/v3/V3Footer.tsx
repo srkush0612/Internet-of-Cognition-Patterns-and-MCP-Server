@@ -7,7 +7,7 @@ export function V3Footer() {
         <nav aria-label="Footer">
           <Link href="/v3/patterns">Patterns</Link>
           <Link href="/v3#how">What agents do</Link>
-          <Link href="/v3#studio">Studio</Link>
+          <Link href="/v3/studio">Studio</Link>
           <Link href="/v3/mcp-server">MCP server</Link>
           <Link href="/v3/methodology">How we built this</Link>
         </nav>

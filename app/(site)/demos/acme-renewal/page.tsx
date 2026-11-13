@@ -12,7 +12,7 @@ export default function AcmeRenewalDemoPage() {
           Acme Renewal
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Authority Gradient in the right context panel — grouped by agent,
+          Authority Gradient in the right context panel, grouped by agent,
           interactive on row click, alongside intent, reasoning, and guardrails.
         </p>
       </div>

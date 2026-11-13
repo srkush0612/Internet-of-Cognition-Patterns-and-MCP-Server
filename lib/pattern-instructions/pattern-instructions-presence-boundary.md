@@ -1,4 +1,4 @@
-# Presence Boundary Pattern — Instructions & Rules
+# Presence Boundary Pattern, Instructions & Rules
 
 ## Pattern Summary
 

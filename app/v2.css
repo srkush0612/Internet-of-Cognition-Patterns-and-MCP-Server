@@ -5,7 +5,7 @@
  * `outshift-theme.css`. The one new system is the six spec-slot accents below.
  *
  * TODO (context.md section 12): these six stand in for Open UI Kit's
- * accentA–accentF. The kit is not installed — it pulls MUI 7, emotion,
+ * accentA–accentF. The kit is not installed, it pulls MUI 7, emotion,
  * recharts and framer-motion, which is a dependency decision of its own and
  * would change v1 as well. When it is wired up, these six declarations are the
  * only place that has to change, and every accent pair needs a contrast check
@@ -21,10 +21,10 @@
  * their own. Scoped to .v2: the SDK artifacts only render inside v2, and
  * keeping the variables here keeps them out of v1's cascade entirely.
  *
- * Two shadcn names — `muted` and `accent` — already exist as v1 Tailwind
+ * Two shadcn names, `muted` and `accent`, already exist as v1 Tailwind
  * colours (text-muted, bg-accent). Those keep their v1 meaning; only the new
  * `-foreground` companions are added in tailwind.config.ts. A component that
- * uses `bg-muted`/`bg-accent` therefore picks up v1's values for now — the
+ * uses `bg-muted`/`bg-accent` therefore picks up v1's values for now, the
  * one rough edge the token restyle pass will resolve when v1 moves to a
  * legacy token set.
  */
@@ -62,7 +62,7 @@
   --v2-chip-tint: 9%;
 
   /* The participant language, one pair for the whole site: circles are
-     agents, squares are people. Both are drawn from the Outshift ramp — the
+     agents, squares are people. Both are drawn from the Outshift ramp, the
      blue is the accent's hover tone, the teal is the brand cyan darkened far
      enough to hold its own against it. */
   --v2-agent: var(--v2-slot-audience);
@@ -70,7 +70,7 @@
 
   /* The hero artwork on outshift.design is blown glass: colourless spheres
      and cubes on pale ice, strung together with glass rod. Almost all of the
-     colour in it is refraction — a faint violet or amber catch on an edge —
+     colour in it is refraction, a faint violet or amber catch on an edge -
      so these are near-white with the barest tint, weighted so the clear
      glass dominates and the glints stay occasional. */
   --v2-glass-1: #cfdcea;
@@ -333,8 +333,8 @@
 /* ---------------------------------------------------------- the hero wash */
 
 /* The reference artwork is colourless glass on pale ice. On white the glass
-   has nothing to read against, so the right-hand side — where the field
-   lives — cools into ice while the headline side stays clear. */
+   has nothing to read against, so the right-hand side, where the field
+   lives, cools into ice while the headline side stays clear. */
 .v2-hero {
   background-image:
     linear-gradient(
@@ -1267,7 +1267,7 @@ a.v2-row:hover {
  * The "How it looks" preview chrome is driven by the same open-ui (--sh-*)
  * tokens as the vendored SDK artifacts, so the frame, the fallback bubble and
  * the key/value list sit in the same design language as a live component. v1's
- * restored designs keep their own tokens — they are shared with v1 and not
+ * restored designs keep their own tokens, they are shared with v1 and not
  * touched here; only this v2-authored chrome moves.
  */
 .v2-preview-tabs {
@@ -2502,7 +2502,7 @@ a.v2-row:hover {
   }
 }
 
-/* Display type. The turn — the second line — drops to extralight and the
+/* Display type. The turn, the second line, drops to extralight and the
    muted ink, which is the Outshift lockup: a semibold word against an
    extralight one. Tracking stays at normal, as it is across the brand. */
 .v2-display {
@@ -4705,7 +4705,7 @@ a.v2-setup:hover::after,
 }
 
 /* Not-ready patterns: present but not yet openable. Dimmed, no hover lift,
-   no pointer — the "Coming soon" tag says why. */
+   no pointer, the "Coming soon" tag says why. */
 .v2-pcard--soon {
   opacity: 0.55;
   cursor: default;
@@ -4722,7 +4722,7 @@ a.v2-setup:hover::after,
 
 /* ===================================================== Studio simulator ===== */
 
-/* A removable response chip — the response bar and the "what you can do back"
+/* A removable response chip, the response bar and the "what you can do back"
    editor share it. Click removes; the × says so. Built from the slot-response
    colour so it reads as the same object as the sentence's response slot. */
 .v2-chip-removable {
@@ -4758,7 +4758,7 @@ a.v2-setup:hover::after,
   line-height: 1;
 }
 
-/* The cast badge next to "The run" — circles are agents, squares are people,
+/* The cast badge next to "The run", circles are agents, squares are people,
    the one place the participant language is drawn in Studio. */
 .v2-sim-cast {
   display: inline-flex;
@@ -4917,7 +4917,7 @@ a.v2-setup:hover::after,
 }
 
 @media (min-width: 1024px) {
-  /* chat · canvas · drawer · rail — drawer collapses to 0 so the canvas takes
+  /* chat · canvas · drawer · rail, drawer collapses to 0 so the canvas takes
      the full width; opening a tab expands the drawer and shrinks the canvas. */
   .v2-sim-stage {
     grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 0;
@@ -4993,7 +4993,7 @@ a.v2-setup:hover::after,
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  /* A fixed height so the conversation never grows or shrinks the pane —
+  /* A fixed height so the conversation never grows or shrinks the pane -
      messages scroll inside it. */
   height: 22rem;
   overflow-y: auto;
@@ -5084,7 +5084,7 @@ a.v2-setup:hover::after,
   overflow-x: auto;
 }
 
-/* The canvas is the only thing that scrolls — the tall pattern UI scrolls
+/* The canvas is the only thing that scrolls, the tall pattern UI scrolls
    inside it rather than growing the page and dragging chat/controls along. */
 .v2-sim-pane--canvas {
   max-height: calc(100vh - 7rem);
@@ -5711,7 +5711,7 @@ a.v2-setup:hover::after,
   gap: 1.25rem;
 }
 
-/* Results & simulator: full screen, an app workspace — no max-width, just a
+/* Results & simulator: full screen, an app workspace, no max-width, just a
    small gutter so it uses the whole width. */
 .v2-studio-screen {
   width: 100%;
@@ -5724,7 +5724,7 @@ a.v2-setup:hover::after,
   max-width: 64rem;
 }
 
-/* Chat and controls stay put — only the canvas scrolls (inside itself). */
+/* Chat and controls stay put, only the canvas scrolls (inside itself). */
 .v2-sim-pane--chat,
 .v2-sim-pane--sticky {
   position: sticky;
@@ -5814,7 +5814,7 @@ a.v2-setup:hover::after,
   color: var(--color-text-subtle);
 }
 
-/* Studio: situations screen — agent on the left, the list on the right */
+/* Studio: situations screen, agent on the left, the list on the right */
 .v2-results-stage {
   display: grid;
   gap: 1rem;
@@ -5895,7 +5895,7 @@ a.v2-setup:hover::after,
 
 /* ===================================================== Studio: blueprint skin */
 
-/* Faint graph-paper grid — the wireframe's background aesthetic, in our line
+/* Faint graph-paper grid, the wireframe's background aesthetic, in our line
    token. Drawn only where each surface needs it (the landing, and the canvas)
    so it never stacks on itself. */
 .v2-studio {
@@ -5917,7 +5917,7 @@ a.v2-setup:hover::after,
   background-size: 2.25rem 2.25rem;
 }
 
-/* Monospace, uppercase technical label — the type aesthetic of the wireframes. */
+/* Monospace, uppercase technical label, the type aesthetic of the wireframes. */
 .v2-techlabel {
   font-size: 0.72rem;
   font-weight: 600;
