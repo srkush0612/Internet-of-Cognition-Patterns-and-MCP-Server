@@ -14,6 +14,8 @@ export type ComponentMetadata = {
   backingStrength?: BackingStrength;
   participants?: string;
   evidence_count?: number;
+  disposition?: "keep" | "move" | "merge";
+  mergeTarget?: { slug: string; name: string };
 };
 
 export type ComponentDefinition = {
@@ -143,7 +145,7 @@ function tokenize(text: string): string[] {
     .map(stem);
 }
 
-/** Crude suffix stemmer — enough to fold plurals/gerunds onto a common root. */
+/** Crude suffix stemmer, enough to fold plurals/gerunds onto a common root. */
 function stem(word: string): string {
   if (word.length > 5 && word.endsWith("ing")) return word.slice(0, -3);
   if (word.length > 4 && word.endsWith("ed")) return word.slice(0, -2);
@@ -153,12 +155,15 @@ function stem(word: string): string {
   return word;
 }
 
-export function discoverComponents(query: string): ComponentMetadata[] {
+export function discoverComponents(
+  query: string,
+  components: Iterable<ComponentDefinition> = getPatternRegistry().values(),
+): ComponentMetadata[] {
   const normalizedQuery = query.trim().toLowerCase();
   const queryTokens = tokenize(normalizedQuery);
   const results: Array<ComponentMetadata & { _score?: number }> = [];
 
-  for (const component of getPatternRegistry().values()) {
+  for (const component of components) {
     const { metadata } = component;
     let score = 0;
 

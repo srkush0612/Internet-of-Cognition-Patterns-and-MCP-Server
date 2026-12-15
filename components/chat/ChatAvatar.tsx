@@ -14,7 +14,7 @@ type ChatAvatarProps = {
 const AVATAR_ICON_SIZE = 16;
 const AVATAR_ICON_STROKE = 2.25;
 
-/** Circular avatar for chat roles — lucide icons matching Tabler ti-user / ti-sparkles. */
+/** Circular avatar for chat roles, lucide icons matching Tabler ti-user / ti-sparkles. */
 export function ChatAvatar({ role, animated = false }: ChatAvatarProps) {
   const isUser = role === "user";
   const iconColor = isUser ? "#187adc" : "#7c3aed";

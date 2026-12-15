@@ -69,7 +69,7 @@ function buildServer(registry: RegistryModule): McpServer {
     {
       title: "Discover patterns",
       description:
-        "Keyword / natural-language search over the pattern catalogue. Returns ranked pattern metadata (slug, name, description, backing strength, evidence count).",
+        "Search the pattern knowledge base by keyword or natural language. Results include the slug, name, and description, plus disposition and merge target for reviewed entries where applicable.",
       inputSchema: {
         query: z.string().min(1).describe("What you're trying to do"),
       },
@@ -82,7 +82,7 @@ function buildServer(registry: RegistryModule): McpServer {
     {
       title: "Fetch pattern",
       description:
-        "Full definition for one pattern: metadata, state schema, handlers, and UI copy sections.",
+        "Fetch a pattern definition or reference guidance by slug. Reviewed entries include disposition and merge target where applicable. Reference guidance has no live handlers.",
       inputSchema: { slug: z.string().min(1).describe("Pattern slug") },
     },
     async ({ slug }) => {

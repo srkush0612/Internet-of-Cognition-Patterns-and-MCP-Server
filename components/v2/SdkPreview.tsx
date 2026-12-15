@@ -78,19 +78,19 @@ export function SdkPreview({ name }: { name: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image.src}
-          alt={`${image.label}, from the HAX SDK documentation`}
+          alt={`${image.label} preview`}
           className="w-full rounded-[10px] border border-line"
           loading="lazy"
         />
         <figcaption className="mt-2 text-xs leading-relaxed text-faint">
-          Preview from the HAX SDK docs.{" "}
+          Preview image.{" "}
           <a
             href={`https://outshift.design/sdk/${DOCS_SLUG[name]}`}
             target="_blank"
             rel="noreferrer"
             className="text-ink underline underline-offset-2"
           >
-            Open the {image.label} component
+            View the {image.label} example
           </a>
           .
         </figcaption>

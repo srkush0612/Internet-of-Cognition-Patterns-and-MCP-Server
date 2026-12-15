@@ -18,7 +18,7 @@ type Props = {
  * markers and "removed" callouts as an absolutely-positioned overlay on top,
  * located by matching each element's authored `domMatchText` against the
  * rendered DOM. This is the annotation-overlay path chosen because none of
- * the standalone components accept a suppressed-elements prop today — adding
+ * the standalone components accept a suppressed-elements prop today, adding
  * one would mean editing every pattern component individually, which the
  * brief rules out ("do not modify the pattern components").
  */

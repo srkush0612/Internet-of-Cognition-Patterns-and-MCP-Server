@@ -36,7 +36,7 @@ type Props = {
   onLoadScenario: (scenario: PlaygroundScenario) => void;
 };
 
-/** A slim, single-row toolbar — the saved list only takes space once opened. */
+/** A slim, single-row toolbar, the saved list only takes space once opened. */
 export function ScenarioBar({ current, onLoadScenario }: Props) {
   const [saved, setSaved] = useState<SavedScenario[]>([]);
   const [listOpen, setListOpen] = useState(false);

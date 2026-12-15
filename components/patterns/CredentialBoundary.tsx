@@ -22,7 +22,7 @@ export const CREDENTIAL_BOUNDARY_DATA: BoundarySplitData = {
   },
   outcome: {
     label: "Converged outcome",
-    text: "Flagged for manual review — neither agent could resolve the conflict alone, because neither could see the other's data.",
+    text: "Flagged for manual review, neither agent could resolve the conflict alone, because neither could see the other's data.",
   },
 };
 
@@ -48,7 +48,7 @@ const CREDENTIAL_INBOX_AGENTS = [
 ];
 
 const CREDENTIAL_INBOX_MESSAGE =
-  "I've flagged a structuring pattern and elevated the risk score to HIGH. I can't see the applicant's credit or income data — that's outside my access boundary. The Credit Agent is reasoning from the lending side. We need both perspectives before this loan can close.";
+  "I've flagged a structuring pattern and elevated the risk score to HIGH. I can't see the applicant's credit or income data, that's outside my access boundary. The Credit Agent is reasoning from the lending side. We need both perspectives before this loan can close.";
 
 export function CredentialBoundary({
   compact = false,

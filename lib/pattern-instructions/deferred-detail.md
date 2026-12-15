@@ -1,4 +1,4 @@
-# Deferred Detail Pattern — Instructions & Rules
+# Deferred Detail Pattern, Instructions & Rules
 
 ## Pattern Summary
 

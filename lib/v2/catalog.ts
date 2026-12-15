@@ -9,18 +9,18 @@ import type { Level, Mode, Pattern } from "./types";
  *
  * What is grounded and what is synthesis:
  *
- *   grounded    name, source, merged_from, evidence, level notes, triggers and
+ *   grounded    name, source, merged_from, evidence, participant-dimension notes, triggers and
  *               channels for the IOC entries, which come from the published
  *               pattern pages. Summaries for IOC entries are their published
  *               one-liners, trimmed.
- *   synthesis   primary and secondary modes, primary level, the spec sentence,
+ *   synthesis   primary and secondary modes, primary participant dimension, the spec sentence,
  *               audiences, and channels for the SDK entries. Section 9 of the
  *               document lists the specific calls that need validating, and
  *               `judgment-calls.ts` carries that list into the UI.
  *
- * `composes_with` and `conflicts_with` are empty everywhere. The document
- * defines the fields but supplies no values, and a composition graph invented
- * here would read as a finding. TODO: author these.
+ * `composes_with` and `conflicts_with` are design relationships, not source
+ * evidence. Review as Dialogue names its three adjacent patterns explicitly;
+ * the distinction and sequence are explained in its embedding guidance.
  */
 export const patterns: Pattern[] = [
   {
@@ -148,7 +148,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Inline Rationale",
     summary:
-      "Says why this particular output came out this way, where the output is, rather than in a separate trace.",
+      "Explains why a specific output or state change occurred, beside the result it explains.",
     mode: { primary: "explain" },
     level: {
       primary: "L1",
@@ -164,7 +164,7 @@ export const patterns: Pattern[] = [
     ],
     audience: ["operator"],
     channels: ["chat_ui", "shared_ui"],
-    spec: "When it delivers an output or a recommendation, the agent explains to the person using it in a single-agent setup, through chat, and expects them to evaluate the reasoning and verify its sources.",
+    spec: "When the agent delivers an output or a recommendation, it explains to the person using it in a single-agent setup, through chat, and expects them to evaluate the reasoning and verify its sources.",
     source: "sdk+ioc",
     merged_from: [
       "Inline Rationale (SDK)",
@@ -196,7 +196,7 @@ export const patterns: Pattern[] = [
     whatItSolves:
       "A person can understand an output at the moment they see it. The explanation sits beside the result or state change it accounts for, where it can inform the next decision.",
     interactionModel:
-      "Attached to a specific output or state change: a short title, the reasoning behind it, a confidence level, and a few labelled rationale lines. Two variants by what's being explained, why this output came out this way, and why the system changed state, each giving the reader a way to acknowledge it or open the fuller trace.",
+      "Attached to a specific output or state change: a short title, the reasoning behind it, a confidence level, and a few labeled rationale lines. Two variants by what's being explained, why this output came out this way, and why the system changed state, each giving the reader a way to acknowledge it or open the fuller trace.",
     interactionSteps: [
       { title: "Attach", description: "Place a rationale beside the output or state change it explains." },
       { title: "Explain", description: "Show a short reason, confidence, and labeled rationale lines." },
@@ -217,7 +217,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Structured Finding",
     summary:
-      "Delivers a conclusion as a structured object, claim, confidence and sources, rather than as prose.",
+      "Presents a conclusion as a claim with its confidence and supporting sources.",
     mode: { primary: "explain", secondary: "propose" },
     level: {
       primary: "L1",
@@ -282,7 +282,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Source Attribution",
     summary:
-      "Names what a claim rests on, so a reader, or a consuming agent, can check it rather than take it.",
+      "Shows what a claim is based on so a person or another agent can verify it.",
     mode: { primary: "explain" },
     level: {
       primary: "L1",
@@ -298,7 +298,7 @@ export const patterns: Pattern[] = [
       "A person verifies",
     ],
     audience: ["operator", "peer_agent"],
-    channels: ["chat_ui", "shared_ui", "agent_message"],
+    channels: ["chat_ui", "shared_ui"],
     spec: "When a claim rests on external data, the agent explains to the person operating it in a single-agent setup, through chat, and expects them to evaluate the claim and verify its sources.",
     source: "sdk",
     merged_from: ["Source Attribution (SDK)"],
@@ -369,26 +369,43 @@ export const patterns: Pattern[] = [
   },
   {
     id: "certainty-boundary",
+    contentReady: true,
     name: "Certainty Boundary",
     summary:
-      "Separates deterministic, API-driven work from dynamic generation, because practitioners tie the second to hallucination risk.",
-    mode: { primary: "declare" },
+      "Shows which workflow steps follow fixed rules and which rely on agent judgment or generated content.",
+    mode: { primary: "declare", secondary: "signal" },
     level: {
       primary: "L1",
-      notes: { L1: "Fixed steps and generative steps are marked apart." },
+      notes: {
+        L1: "The operator sees the execution type and review point for each step in one agent's workflow.",
+        L2: "Peer agents receive step types and review gates with the workflow they consume.",
+        L3: "The operator sees which steps belong to each agent and where a generated handoff needs review.",
+        L4: "The team sees the same step boundaries and who owns each review gate.",
+      },
     },
     triggers: [
-      "A workflow is configured",
-      "A generative step needs review",
+      "A workflow is configured or changed",
+      "A run reaches a judgment or generation step",
+      "A step's method or review requirement changes during a run",
     ],
-    audience: ["operator"],
-    channels: ["settings_panel"],
-    spec: "When a workflow is configured, the agent declares to the person operating it in a single-agent setup, through the settings panel, and expects them to calibrate their trust step by step and set its scope.",
+    audience: ["operator", "peer_agent", "team"],
+    channels: ["settings_panel", "state_signal"],
+    responses: ["inspect a step", "review generated work", "revise the workflow"],
+    spec: "When a workflow is configured or a step's method changes, the agent declares to the person operating it in a single-agent setup, through the settings panel, and expects them to inspect the step boundary or revise the workflow.",
     source: "ioc",
     merged_from: ["Certainty Boundary (IOC)"],
     evidence: "thin",
+    whatItSolves:
+      "An operator can see where a workflow follows a repeatable path and where an agent must interpret or generate. That makes review points explicit before a generated result is used downstream.",
+    interactionModel:
+      "The workflow labels each step by how it runs: a fixed API call, an agent-selected path, or generated content. It shows the input and output at each transition and identifies any review gate. As configuration or execution changes the path, the boundary updates. The operator inspects the affected step and reviews generated work at the gate before it continues.",
+    interactionSteps: [
+      { title: "Map the path", description: "Mark each step as fixed, agent-selected, or generated, in the order it runs." },
+      { title: "Show the transition", description: "Identify the input, output, and review gate where the workflow moves into generated work." },
+      { title: "Update the boundary", description: "When a step changes method or reaches review, show the new path before downstream work continues." },
+    ],
     implementation: { status: "none" },
-    composes_with: [],
+    composes_with: ["capability-manifest", "authority-gradient", "structured-finding"],
     conflicts_with: [],
     v1_slugs: ["certainty-boundary"],
   },
@@ -397,7 +414,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Details Dashboard",
     summary:
-      "One place to read the state of a single entity or process while work is going on around it.",
+      "Keeps the state of one entity or process visible while related work continues.",
     mode: { primary: "signal" },
     level: {
       primary: "L1",
@@ -480,13 +497,13 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Credential Boundary",
     summary:
-      "Multi-agent value is strongest where no single agent can legally, technically or organizationally hold all the access a task needs.",
+      "Divides access across agents when a task needs data or permissions that no single agent should hold.",
     mode: { primary: "coordinate", secondary: "declare" },
     level: {
-      primary: "L2",
+      primary: "L3",
       notes: {
         L2: "Peer agents reason within separate access scopes and exchange conclusions through a broker.",
-        L3: "The person grants access or resolves a gap the partitioned agents leave open.",
+        L3: "The operator sets scoped access before work, reviews the combined conclusions, and resolves any remaining gap without pooling restricted data.",
       },
     },
     triggers: [
@@ -494,25 +511,25 @@ export const patterns: Pattern[] = [
       "Partial conclusions conflict",
     ],
     audience: ["peer_agent", "operator"],
-    channels: ["shared_ui", "chat_ui", "shared_record"],
-    spec: "When a task needs data no single agent may hold, the agent coordinates with its peer agents in a multi-agent system with no person in the loop, through a shared record, and expects them to act jointly without pooling access.",
+    channels: ["shared_ui", "chat_ui"],
+    spec: "When a task needs data no single agent may hold, the agent coordinates with its peer agents and the operator in a multi-agent system with one person in the loop, through a shared UI, and expects the operator to set scoped access and resolve any gaps without pooling access.",
     source: "ioc",
     merged_from: ["Credential Boundary (IOC)"],
     evidence: "strong",
     whatItSolves:
       "Agents can complete work that spans restricted data while each stays within its own access. They coordinate on conclusions without pooling the underlying data or expanding any one agent's permissions.",
     interactionModel:
-      "Agents are partitioned by scope and reason in parallel, each on only the data it may hold. They coordinate through a policy broker that passes conclusions, never raw data, so no agent sees another's restricted inputs. A person steps in only to grant access or resolve what the partition leaves open.",
+      "The operator sets separate access scopes before work begins. Agents reason in parallel on only the data they may hold and coordinate through a policy broker that passes conclusions, never raw data. The operator reviews the combined conclusions and resolves any remaining gap without pooling restricted inputs.",
     interactionSteps: [
-      { title: "Partition", description: "Give each agent only the data and tools within its permitted scope." },
+      { title: "Set scopes", description: "The operator assigns each agent only the data and tools within its permitted scope." },
       { title: "Coordinate", description: "Pass conclusions through a policy broker without sharing restricted inputs." },
-      { title: "Resolve gaps", description: "Ask a person to grant access or settle what the partition leaves open." },
+      { title: "Review gaps", description: "The operator reviews the combined conclusions and resolves any open gap without pooling access." },
     ],
     whereItEmbeds:
-      "Runs between agents that must stay separated, a shared record or broker surface, surfaced to a person only to grant access or settle a gap. Pairs with Shared Cognitive State, which holds the common picture the partitioned agents still need.",
+      "Runs between agents that must stay separated, in a shared workspace the operator uses to set scopes and review conclusions. A policy broker passes permitted conclusions between agents. Pairs with Shared Cognitive State, which holds the common picture the partitioned agents still need.",
     example:
-      "A fraud agent (AML scope) and a credit agent (lending scope) coordinate via a policy broker; neither holds the other's raw data.",
-    factChips: ["Agents only", "Partitioned by scope", "Coordinate via broker"],
+      "The operator gives a fraud agent an AML scope and a credit agent a lending scope. They coordinate through a policy broker; the operator reviews their combined conclusions without either agent receiving the other's raw data.",
+    factChips: ["Operator sets scopes", "Partitioned access", "Conclusions via broker"],
     implementation: { status: "none" },
     composes_with: ["shared-cognitive-state"],
     conflicts_with: [],
@@ -523,13 +540,13 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Convergence Point",
     summary:
-      "Practitioners expect a clear account of how several agents converged on an adopted answer, not just what was decided.",
+      "Shows how several agents reached an answer so a person can review the evidence and resolve any remaining disagreement.",
     mode: { primary: "resolve", secondary: "explain" },
     level: {
-      primary: "L2",
+      primary: "L3",
       notes: {
         L2: "Peer agents weigh conflicting answers and adopt one or flag an impasse.",
-        L3: "The person reviews how the answer was reached and can settle an impasse.",
+        L3: "The operator reviews how the agents weighed evidence, accepts or reopens the adopted answer, and settles an impasse.",
       },
     },
     triggers: [
@@ -538,25 +555,25 @@ export const patterns: Pattern[] = [
       "An impasse is escalated",
     ],
     audience: ["peer_agent", "operator"],
-    channels: ["shared_ui", "chat_ui", "shared_record"],
-    spec: "When sub-agents reach conflicting answers, the agent resolves with its peer agents in a multi-agent system with no person in the loop, through a shared record, and expects an adopted answer or a flagged impasse.",
+    channels: ["shared_ui", "chat_ui"],
+    spec: "When sub-agents reach conflicting answers, the agent resolves with its peer agents and the operator in a multi-agent system with one person in the loop, through a shared UI, and expects the operator to review the adopted answer or settle an impasse.",
     source: "ioc",
     merged_from: ["Convergence Point (IOC)"],
     evidence: "moderate",
     whatItSolves:
       "Agents and people can see how a shared answer was reached, including the evidence weighed and any unresolved conflict. That account makes the adopted answer possible to examine or overturn.",
     interactionModel:
-      "The conflicting agents are shown together, their sources scored, and one answer is adopted with its reasoning attached, or, when nothing can be adopted, the conflict is flagged as an impasse. A person reviewing it sees how convergence happened and can settle an impasse.",
+      "The conflicting agents are shown together and their sources are scored. The resolver adopts an answer with its reasoning attached, or flags an impasse when nothing can be adopted. The operator reviews the evidence and reasoning, accepts or reopens the adopted answer, or settles the impasse.",
     interactionSteps: [
       { title: "Surface conflict", description: "Show the agents' differing answers and the sources behind each." },
       { title: "Weigh", description: "Compare the evidence and attach reasoning to the candidate answer." },
-      { title: "Conclude", description: "Adopt an answer or flag an impasse for a person to settle." },
+      { title: "Review the result", description: "The operator accepts or reopens the adopted answer, or settles a flagged impasse." },
     ],
     whereItEmbeds:
-      "Runs where sub-agents disagree and an answer has to be chosen, a shared record between agents, surfaced to a person when the impasse needs settling. Sits downstream of Assumption Surface, which explains why they differ before anything is adopted.",
+      "Runs where sub-agents disagree and an answer has to be chosen, in a shared workspace the operator uses to review the evidence and decision. Sits downstream of Assumption Surface, which explains why they differ before anything is adopted.",
     example:
-      "A panel: agent A (logs) versus agent B (code). The conflict resolver scores the sources, \"Adopted: rollback\", or \"Impasse: root cause unsettled\".",
-    factChips: ["Agents only", "Adopt or flag impasse", "Reasoning attached"],
+      "A panel compares agent A's logs with agent B's code findings. The resolver scores the sources and recommends rollback; the operator reviews the reasoning and accepts it or reopens the conflict.",
+    factChips: ["Operator reviews", "Adopt or flag impasse", "Reasoning attached"],
     implementation: { status: "none" },
     composes_with: ["assumption-surface", "pre-action-handshake"],
     conflicts_with: [],
@@ -564,21 +581,61 @@ export const patterns: Pattern[] = [
   },
   {
     id: "pre-action-handshake",
+    contentReady: true,
     name: "Pre-Action Handshake",
     summary:
-      "Lets the agent explain what it noticed and what it thinks it means before it acts.",
+      "The agent presents a proposed action or available actions and waits for a person to choose and authorize what happens next.",
     mode: { primary: "propose", secondary: "explain" },
     level: {
-      primary: "L3",
-      notes: { L3: "Noticed, means, plan, stated before acting." },
+      primary: "L1",
+      notes: {
+        L1: "The person reviews one agent's proposal or chooses an available action before authorizing it.",
+        L3: "The operator reviews actions informed by several agents, with the proposing agent responsible for the handoff.",
+      },
     },
-    triggers: ["The agent detects a signal", "Before an irreversible step"],
+    triggers: [
+      "The agent detects a signal that may require consequential action",
+      "Several available actions need a person to choose what happens next",
+      "Immediately before an irreversible or externally visible step",
+      "New evidence materially changes the interpretation or proposed action while awaiting a response",
+    ],
     audience: ["operator"],
     channels: ["chat_ui"],
-    spec: "When it detects a signal and before any irreversible step, the agent proposes to the operator in a multi-agent system with one person in the loop, through chat, and expects consent, a correction, a decline, or a deferral.",
+    spec: "When a proposed action or a choice of available actions needs authorization, the agent proposes to the operator in a single-agent setup, through chat, and expects consent to the chosen action, a correction, a decline, or a deferral.",
+    responses: ["consent", "correct", "decline", "defer"],
     source: "ioc",
     merged_from: ["Signal-to-Intent Handshake (IOC), renamed"],
+    variant_axis: "number of available actions",
+    variants: [
+      {
+        id: "confirm-action",
+        label: "Confirm an action",
+        original: "Signal-to-Intent Handshake",
+        source: "ioc",
+        default: true,
+      },
+      {
+        id: "choose-action",
+        label: "Choose an action",
+        original: "Pre-Action Handshake",
+        source: "ioc",
+      },
+    ],
     evidence: "moderate",
+    whatItSolves:
+      "A person can control what happens next before the agent changes an external system. The context, available actions, and consequences stay visible together so they can make an informed choice and authorize only the action they intend.",
+    interactionModel:
+      "The agent presents its observation, interpretation, and either one proposed action or a list of available actions, with affected resources and consequences. The person reviews the proposal or selects an action, then explicitly authorizes it, corrects the plan, declines, or defers. Selecting an option alone does not authorize execution. The agent records the response and performs only the authorized action; a correction or material change to the proposal requires a fresh decision. An irreversible action may require stronger confirmation, such as typing the affected resource name, before authorization is accepted.",
+    interactionSteps: [
+      { title: "Present the actions", description: "Explain the context and show one proposal or the available actions, with their consequences." },
+      { title: "Choose and authorize", description: "Let the person review or select an action, then authorize it, correct the plan, decline, or defer." },
+      { title: "Apply the decision", description: "Perform only the authorized action; keep declined or deferred work stopped and ask again if the proposal changes." },
+    ],
+    whereItEmbeds:
+      "In the conversation where the agent asks what to do next. The proposal or action list stays attached to the context and consequences, and a changed proposal returns to the same decision point.",
+    example:
+      "The Reliability agent sees checkout-api errors rise after release 2.18.5. It proposes rolling back to 2.18.4, or offers rollback, restart, and continued monitoring with their consequences. The operator selects an action and authorizes it, corrects the plan to inspect the canary cohort first, declines, or defers. The preview records the decision locally without changing production.",
+    factChips: ["Confirm or choose an action", "Explicit authorization", "Consent · correct · decline · defer"],
     implementation: { status: "none" },
     composes_with: [],
     conflicts_with: [],
@@ -589,7 +646,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Assumption Surface",
     summary:
-      "Shows why agents reached different conclusions: what each could see, what it filled in, what it concluded.",
+      "Shows what each agent observed, assumed, and concluded so a person can understand why their answers differ.",
     // Mode corrected from the context.md synthesis (Resolve/Explain) to match
     // the vetted v1 page: Assumption Surface explains *why* agents differ and
     // has no approve/reject, adoption belongs to Convergence Point, which it
@@ -631,7 +688,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Decision Record",
     summary:
-      "The agent states why it chose an action at the moment it commits, so the reasoning survives without anyone reconstructing it later.",
+      "Records why the agent chose an action as it commits, so people can review the reason later.",
     mode: { primary: "commit", secondary: "propose" },
     level: {
       primary: "L3",
@@ -661,6 +718,7 @@ export const patterns: Pattern[] = [
         original: "Proposed Commits",
         source: "ioc",
         rendering: "proposed-commits",
+        default: true,
       },
       {
         id: "sealed-read-only",
@@ -668,7 +726,6 @@ export const patterns: Pattern[] = [
         original: "Decision Ledger",
         source: "ioc",
         rendering: "decision-ledger",
-        default: true,
       },
     ],
     evidence: "moderate",
@@ -684,7 +741,7 @@ export const patterns: Pattern[] = [
     whereItEmbeds:
       "The approval step of a change record, not a separate audit tool. The record is written where the decision is already being made, which is the only place the rationale exists. Compliance export reads the sealed records and reformats them; it never asks anyone to supply reasoning after the fact.",
     example:
-      "The agent proposes firmware 4.12 on edge-router-7 under CHG-2231, stating that 4.11 has an open memory leak affecting svc-payments. The operator amends the reason: the upgrade is going ahead now because the rollback window closes at month end. Commit stores the agent's reason, the operator's revision, and the policy version that permitted an unattended push.",
+      "For CHG-2231, the agent proposes restarting svc-payments because memory has climbed for six hours and is near its limit. The operator can commit with that reason, add context the agent could not know, or decline with a reason; the choice seals the record.",
     factChips: ["Captured at commit", "Agent drafts, operator amends", "Sealed once written", "Export reads, never asks"],
     implementation: { status: "none" },
     composes_with: [],
@@ -693,23 +750,45 @@ export const patterns: Pattern[] = [
   },
   {
     id: "review-as-dialogue",
+    contentReady: true,
     name: "Review as Dialogue",
     summary:
-      "Turns approval into a learning and steering moment, not just a yes/no gate.",
+      "Turns feedback on an agent’s draft into a focused exchange that guides its next revision.",
     mode: { primary: "propose" },
-    level: { primary: "L3", notes: { L3: "A rejection becomes steering." } },
+    level: {
+      primary: "L3",
+      notes: {
+        L3: "The operator judges whether the Research agent's proposal and the Marketing agent's draft fit the campaign, then steers the revision; Marketing carries that decision into the next draft.",
+      },
+    },
     triggers: [
-      "A person reviews a draft or an output",
-      "A person rejects or redirects",
+      "An agent presents a draft or output for review",
+      "The reviewer declines or redirects it and gives a reason",
+      "The agent returns with a revision or needs one clarification before revising",
     ],
     audience: ["operator"],
     channels: ["chat_ui"],
-    spec: "When a person reviews a draft or an output, the agent proposes to the operator in a multi-agent system with one person in the loop, through chat, and expects consent, a correction, a decline, or a deferral.",
+    responses: ["consent", "correct", "decline", "defer"],
+    spec: "When an agent presents a draft or output for review, the agent proposes to the operator in a multi-agent system with one person in the loop, through chat, and expects consent, a correction, a decline, or a deferral.",
     source: "ioc",
     merged_from: ["Review as Dialogue (IOC)"],
     evidence: "moderate",
     implementation: { status: "none" },
-    composes_with: [],
+    whatItSolves:
+      "A reviewer can apply context the agents may not know, such as which audience or priority matters for this work. A reasoned response lets the responsible agent clarify, revise, and return the draft for another decision.",
+    interactionModel:
+      "A contributing agent may propose a direction, and the responsible agent presents a draft with the decision it needs from the operator. The operator applies contextual judgment about audience, priorities, or fit, then can consent, correct the draft directly, decline with a reason, or defer. When feedback is incomplete, the responsible agent asks one focused clarification; it then revises the draft and makes the changes visible for another review. Each response applies to the current version, so a new revision returns to pending review rather than inheriting an earlier approval.",
+    interactionSteps: [
+      { title: "Present the proposal", description: "Show the contributing agent's recommendation, the current draft, and the contextual decision reserved for the operator." },
+      { title: "Steer with feedback", description: "Consent, correct, decline with a reason, or defer; ask one focused question when the feedback needs clarification." },
+      { title: "Return for review", description: "Show the revision and what changed, then wait for a fresh decision on that version." },
+    ],
+    whereItEmbeds:
+      "In the agent’s conversation beside the draft under review. Co-editing Surface owns direct edits and comments inside a shared artifact; Review as Dialogue handles a review turn and the agent’s response. If the draft becomes a consequential action, Pre-Action Handshake holds that action for a fresh decision; Decision Record can preserve the rationale when the action is committed.",
+    example:
+      "The Research agent recommends leading with a quick setup promise for new trial users, based on survey synthesis. The Marketing agent uses it in a launch email draft. Before scheduling or sending, the operator must judge whether the audience and lead promise fit the campaign. The operator says the draft still reads as aimed at existing customers. Marketing asks whether to emphasize setup time or product value; the operator chooses setup time. Marketing returns a revised draft, marks the audience and opening paragraph as changed, and waits for a fresh decision.",
+    factChips: ["Feedback carries a reason", "Clarify, then revise", "Each version needs review"],
+    composes_with: ["co-editing-surface", "pre-action-handshake", "decision-record"],
     conflicts_with: [],
     v1_slugs: ["review-as-dialogue"],
   },
@@ -718,7 +797,7 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Memory Commitment Review",
     summary:
-      "When an agent updates its belief mid-session, prior reasoning becomes stale. A person chooses whether to accept the change, restore the old belief, or keep it out of long-term memory.",
+      "When an agent changes its position during a session, a person can keep the new belief, restore the earlier one, or leave it out of long-term memory.",
     mode: { primary: "commit" },
     level: {
       primary: "L3",
@@ -805,16 +884,22 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Co-Editing Surface",
     summary:
-      "One artifact that a person and one or more agents both edit, with variants by content type rather than six separate patterns.",
+      "A person and multiple agents revise the same document in a shared workspace.",
     mode: { primary: "coordinate" },
-    level: { primary: "L3", notes: { L3: "The person and agents revise the same artifact in a shared surface." } },
+    level: { primary: "L3", notes: {
+      L3: "The operator and several agents work from the same document, with each change attributed to its author.",
+      L4: "Several people or teams and their agents revise the shared document, with changes attributed across the group.",
+    } },
     triggers: [
-      "An agent produces an editable artifact",
-      "A person revises agent output",
+      "An agent creates an editable document for the operator and other agents",
+      "The person changes the document in place",
+      "The person comments on a specific part of the document",
+      "Another agent revises the document after the person's contribution",
+      "A participant returns to the current document",
     ],
     audience: ["operator"],
-    channels: ["shared_ui"],
-    spec: "When it produces an editable artifact, the agent coordinates with the operator in a multi-agent system with one person in the loop, through a shared UI, and expects them to act jointly on it.",
+    channels: ["shared_ui", "chat_ui"],
+    spec: "When a shared document is created or revised, the agent coordinates with the operator in a multi-agent system with one person in the loop, through a shared UI, and expects them to edit or comment on its parts before another agent continues.",
     source: "sdk",
     merged_from: [
       "Co-Editing Interface (SDK)",
@@ -823,59 +908,24 @@ export const patterns: Pattern[] = [
       "Form Builder (SDK)",
       "Mindmap (SDK)",
       "Charts / Data Visualizer (SDK)",
-    ],
-    variant_axis: "content type",
-    // Two of the six the merge map lists have no artifact upstream: there is
-    // no co-editing-interface and no rich-text-editor in hax/artifacts, so
-    // the generic and text variants do not exist and are not listed. The
-    // directory names below are the real ones, "form", not "form-builder".
-    variants: [
-      {
-        id: "code",
-        label: "Code",
-        original: "Code Editor",
-        source: "sdk",
-        sdk_component: "code-editor",
-      },
-      {
-        id: "form",
-        label: "Form",
-        original: "Form Builder",
-        source: "sdk",
-        sdk_component: "form",
-        default: true,
-      },
-      {
-        id: "mindmap",
-        label: "Mindmap",
-        original: "Mindmap",
-        source: "sdk",
-        sdk_component: "mindmap",
-      },
-      {
-        id: "chart",
-        label: "Chart",
-        original: "Data Visualizer",
-        source: "sdk",
-        sdk_component: "data-visualizer",
-      },
+      "Shared Vision (source catalog), conversation and changes alongside the shared artifact",
     ],
     evidence: "not_rated",
     whatItSolves:
-      "A person and an agent can revise the same artifact in place. The work stays in one shared surface instead of passing copied versions back and forth.",
+      "Keep the work in one document so the operator can revise an agent's draft or comment on a specific part before another agent continues. Everyone sees the current text, its comments, and who contributed to each change.",
     interactionModel:
-      "One artifact that a person and one or more agents edit, the surface shaped to the content type: a code editor, a form, a mindmap, or a chart. The agent drafts, the person revises in place, and both act on the same object rather than trading versions.",
+      "An agent drafts a document in the shared workspace or attaches it to a conversation. The operator edits its text or attaches a comment to a named part. Another agent reads those contributions, adds a section to the same document, and preserves the operator's edits and comments. The conversation can remain beside the artifact; visible changes and attribution help participants follow who changed what as work continues.",
     interactionSteps: [
-      { title: "Draft", description: "The agent creates an editable artifact in the surface suited to its content." },
-      { title: "Revise", description: "The person changes the same code, form, mindmap, or chart in place." },
-      { title: "Continue", description: "Both work from the updated artifact rather than exchanging separate versions." },
+      { title: "Draft", description: "One agent writes the first version of a shared document." },
+      { title: "Revise or comment", description: "The operator edits text or comments on a specific document part." },
+      { title: "Continue", description: "Another agent adds to the document while keeping the operator's edits and comments attached." },
     ],
     whereItEmbeds:
-      "In a shared UI wherever an agent's output is meant to be worked on rather than just read, a code panel, a form to confirm, a mindmap to arrange, a chart to adjust.",
+      "In a shared document workspace or as an editable document attached to an agent reply.",
     example:
-      "After triage proposes a restart, a form opens to confirm it: pick the service (payments-svc), acknowledge the plan, and log a reason for the team, the agent drafted it, the person completes it in place.",
-    factChips: ["One artifact, both edit", "Shaped to the content", "Code · form · mindmap · chart"],
-    implementation: { sdk_component: "form", status: "shipping" },
+      "The Incident agent drafts a restart-plan document for payments-svc. The operator changes the proposed action and comments on what to watch. The Reliability agent adds an impact assessment to that same document while preserving the edit and comment.",
+    factChips: ["One shared document", "Comments on specific parts", "Agent continues from contributions"],
+    implementation: { status: "sketched" },
     composes_with: [],
     conflicts_with: [],
     v1_slugs: [],
@@ -884,16 +934,23 @@ export const patterns: Pattern[] = [
     id: "concurrent-workspace-awareness",
     name: "Concurrent Workspace Awareness",
     summary:
-      "Helps agents read live human edits as feedback, override, or unrelated work.",
+      "Helps agents distinguish a person’s feedback or override from unrelated edits in a shared workspace.",
+    whatItSolves:
+      "In a shared workspace, an edit can look like a signal to an agent even when it was made for another reason. Marking feedback and overrides explicitly helps the agent respond to the change the person intended.",
     mode: { primary: "coordinate" },
     level: { primary: "L3", notes: { L3: "The agent interprets live human edits." } },
     triggers: ["A person edits while the agent drafts"],
     audience: ["operator"],
     channels: ["shared_ui"],
-    spec: "When a person edits while it is drafting, the agent coordinates with the operator in a multi-agent system with one person in the loop, through a shared UI, and expects them to act jointly on the same artifact.",
+    spec: "When a person edits while the agent is drafting, the agent coordinates with the operator in a multi-agent system with one person in the loop, through a shared UI, and expects them to act jointly on the same artifact.",
     source: "ioc",
     merged_from: ["Concurrent Workspace Awareness (IOC)"],
     evidence: "none",
+    interactionSteps: [
+      { title: "Classify the change", description: "Distinguish feedback and overrides from edits that are unrelated to the agent's current work." },
+      { title: "Show its meaning", description: "Make the inferred intent visible and let the person confirm or correct it." },
+      { title: "Continue with context", description: "Use the confirmed direction to continue, or leave unrelated edits untouched." },
+    ],
     implementation: { status: "none" },
     composes_with: [],
     conflicts_with: [],
@@ -918,7 +975,7 @@ export const patterns: Pattern[] = [
       "The risk level of an area changes",
     ],
     audience: ["operator", "team"],
-    channels: ["settings_panel", "chat_ui", "state_signal"],
+    channels: ["settings_panel", "chat_ui"],
     responses: ["set the level", "adjust the level", "decide at the boundary"],
     spec: "When work is being set up or the agent reaches its authority boundary, the agent declares to the operator in a multi-agent system with one person in the loop, through the settings panel, and expects them to set or adjust the autonomy level for that workflow area.",
     source: "ioc",
@@ -948,19 +1005,19 @@ export const patterns: Pattern[] = [
     contentReady: true,
     name: "Lineage View",
     summary:
-      "Shows what claims, artifacts and decisions depend on a given agent output.",
+      "Shows what claims, artifacts, and decisions depend on a given agent output.",
     mode: { primary: "explain" },
     level: {
       primary: "L4",
       notes: {
         L2: "Peer agents can trace which outputs they cite before passing a dependent result onward.",
-        L3: "An operator can inspect dependencies across agents and hold a change that relies on a disputed output.",
-        L4: "The incident and service teams see the shared blast radius and can coordinate review of dependent decisions.",
+        L3: "A sales lead can inspect work across agents and hold a promotion that relies on a disputed count.",
+        L4: "Sales, fulfillment, and marketing teams see what relies on the same count and can coordinate review before the sale launches.",
       },
     },
     triggers: [
       "An upstream output is disputed or goes stale",
-      "Before signing off a dependent change",
+      "Before approving work that relies on the output",
     ],
     audience: ["team"],
     channels: ["shared_ui"],
@@ -969,15 +1026,15 @@ export const patterns: Pattern[] = [
     whatItSolves:
       "Teams can see which claims, artifacts, and decisions rely on a disputed or stale agent output, so they can check the source and coordinate review before dependent work proceeds.",
     interactionModel:
-      "The shared incident workspace places the questioned output at the root and draws dependent claims, artifacts, and decisions with their citation links. When the root is disputed or stale, its state and timestamp are shown; the view counts affected teams and decisions so reviewers can trace each dependency and reassess downstream work.",
+      "The shared incident workspace highlights the disputed or stale source with its claim, the evidence challenging it, its author, and last verification time. It lists all affected decisions and artifacts with their producing agents and whether they rely on the source directly or through another item. Selecting an item reveals its full dependency path and the review needed before that work proceeds. The summary counts affected items, decisions, and teams.",
     interactionSteps: [
-      { title: "Flag the source", description: "Mark the upstream output as disputed or stale and show when it was last verified." },
-      { title: "Trace reliance", description: "Follow citation links from the source to dependent plans, tickets, and team decisions." },
-      { title: "Assess the impact", description: "Count affected teams and decisions so they can verify the source and reassess dependent work." },
+      { title: "Explain the dispute", description: "Show the reported count, the conflicting recount, and when each was known." },
+      { title: "Review affected work", description: "List every dependent item with its agent and direct or indirect reliance." },
+      { title: "Trace a path", description: "Select an item to see how it depends on the source and what needs review." },
     ],
     example:
-      "In the INC-2231 incident workspace, the Triage agent's RCA summary for edge-router-7 is under dispute. The Remediation agent's rollback plan leads to a change ticket from the Change agent; a Comms agent's status page draft also cites the RCA. Three teams still rely on the summary.",
-    factChips: ["Citation graph", "Disputed source", "Cross-team blast radius"],
+      "In the SALE-104 workspace, the Inventory agent reports 120 Trail Bottles available for a weekend sale. A warehouse recount finds only 12 saleable units even though no stock moved, putting that count under dispute. The Sales agent's promotion decision and the Fulfillment agent's 100-unit allocation both use the count directly. The Marketing agent's launch email draft follows the promotion decision. Three teams need to review their work before the sale launches.",
+    factChips: ["Dependency paths", "Disputed source", "Cross-team impact"],
     source: "ioc",
     merged_from: ["Dependency and Lineage View (IOC), renamed"],
     evidence: "strong",
@@ -990,22 +1047,29 @@ export const patterns: Pattern[] = [
     id: "shared-cognitive-state",
     name: "Shared Cognitive State",
     summary:
-      "A common view of goals, assumptions, conflicts and open questions across humans and agents.",
+      "Keeps goals, assumptions, conflicts, and open questions visible to people and agents working together.",
+    whatItSolves:
+      "When people and agents work together, goals, assumptions, conflicts, and open questions can drift apart. A shared state gives everyone one place to check the current understanding and update it as the work changes.",
     mode: { primary: "coordinate", secondary: "resolve" },
     level: {
       primary: "L4",
-      notes: { L4: "Negotiated goals, assumptions and conflicts." },
+      notes: { L4: "Negotiated goals, assumptions, and conflicts." },
     },
     triggers: [
       "Work spans teams or org boundaries",
       "A conflict is flagged before execution",
     ],
     audience: ["team"],
-    channels: ["shared_ui"],
-    spec: "When work spans teams or org boundaries, the agent coordinates with the teams involved in a multi-agent system shared by several teams, through a shared UI, and expects them to act jointly on shared goals, assumptions and conflicts.",
+    channels: ["shared_ui", "chat_ui"],
+    spec: "When work spans teams or org boundaries, the agent coordinates with the teams involved in a multi-agent system shared by several teams, through a shared UI, and expects them to act jointly on shared goals, assumptions, and conflicts.",
     source: "ioc",
     merged_from: ["Shared Cognitive State (IOC)"],
     evidence: "moderate",
+    interactionSteps: [
+      { title: "Make the shared state visible", description: "Keep current goals, assumptions, conflicts, and open questions together." },
+      { title: "Surface a change", description: "Flag new evidence or disagreement before it affects execution." },
+      { title: "Reconcile and update", description: "Let the teams resolve the conflict and update the shared understanding." },
+    ],
     implementation: { status: "none" },
     composes_with: [],
     conflicts_with: [],
@@ -1014,32 +1078,32 @@ export const patterns: Pattern[] = [
   {
     id: "workshop-card",
     contentReady: true,
-    name: "Workshop Card",
+    name: "Group Coordination",
     summary:
-      "Coordinates a group around a scheduled session: who is attending, and where each of them stands.",
+      "An agent gathers input, reconciles constraints, and proposes a shared plan for a group to review.",
     mode: { primary: "coordinate" },
-    level: { primary: "L4", notes: { L4: "The group sees the session details, attendees, and confirmation status together." } },
-    triggers: ["An agent schedules or coordinates a group"],
+    level: { primary: "L1", notes: { L1: "An organizer reviews one agent’s proposed plan and confirms it.", L2: "A coordinating agent gathers input from peer agents and reconciles their constraints.", L3: "An organizer reviews a plan informed by multiple agents and participants.", L4: "People and agents share responses and review the evolving plan together." } },
+    triggers: ["A person asks an agent to coordinate a group", "A participant responds or reports a conflict", "The organizer confirms or changes the plan"],
     audience: ["team"],
-    channels: ["chat_ui", "shared_ui"],
-    spec: "When it schedules or coordinates a group, the agent coordinates with the teams involved in a multi-agent system shared by several teams, through chat, and expects them to act jointly.",
+    channels: ["chat_ui"],
+    spec: "When a person asks to coordinate a group, the agent coordinates with the organizer in a single-agent setup, through chat, by gathering responses and proposing a plan, and expects the organizer to review and confirm it.",
     source: "sdk",
     merged_from: ["Workshop Card (SDK)"],
     evidence: "not_rated",
     whatItSolves:
-      "A group can see the session details, who is attending, and its confirmation state together. Everyone reads the same current plan instead of piecing it together from invites and messages.",
+      "An organizer can bring a group to an agreed plan without manually reconciling every response and constraint.",
     interactionModel:
-      "A card for one scheduled session: its type, time, duration and location, the attendee list with a count, and a confirmation status. It coordinates a group, everyone reads the same card and sees where the others are.",
+      "The agent gathers participant responses and relevant constraints, identifies conflicts, and proposes a workable plan with its reasoning. As responses change, it updates the proposal. The organizer reviews an alternative and confirms the final plan.",
     interactionSteps: [
-      { title: "Schedule", description: "Show the session type, time, duration, and location." },
-      { title: "Gather", description: "List attendees and their count on the same shared card." },
-      { title: "Confirm", description: "Update the session status so the group can see where it stands." },
+      { title: "Gather responses", description: "Collect participants’ input and constraints for the shared plan." },
+      { title: "Reconcile constraints", description: "Identify conflicts and propose a workable alternative with a reason." },
+      { title: "Review and confirm", description: "Let the organizer choose a proposal and confirm the final plan." },
     ],
     whereItEmbeds:
-      "In chat where the group is already talking, and in a shared UI for a session several people or teams need to track. It opens when an agent schedules or coordinates a group.",
+      "In the organizer’s conversation, with the current proposal and participant responses together.",
     example:
-      "Incident retro for INC-2231: a 45-minute postmortem on Oct 7 at 10:00 in the war room, with the on-call engineer, service owner, and SRE lead among four attendees, status confirmed.",
-    factChips: ["One session, one card", "Who's coming, where each stands", "Read by the whole group"],
+      "An operations agent finds a conflict in an incident review, proposes a time when all four participants are available, and asks the organizer to confirm it.",
+    factChips: ["Responses gathered", "Constraints reconciled", "Organizer confirms"],
     implementation: { sdk_component: "workshop-card", status: "shipping" },
     composes_with: [],
     conflicts_with: [],
@@ -1047,11 +1111,7 @@ export const patterns: Pattern[] = [
   },
 ];
 
-/**
- * Content-type variants of Co-Editing Surface. The document is explicit that
- * these are one pattern with variants, each pointing at its SDK component,
- * rather than six peers.
- */
+/** SDK entries that originally informed the Co-Editing Surface synthesis. */
 export const CO_EDITING_VARIANTS: Array<{ label: string; component: string }> = [
   { label: "Generic", component: "Co-Editing Interface" },
   { label: "Text", component: "Rich Text Editor" },

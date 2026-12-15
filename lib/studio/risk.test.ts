@@ -46,7 +46,7 @@ describe("isAtRisk", () => {
     expect(isAtRisk(situation, baseScenario)).toBe(false);
   });
 
-  it("the hardest combination — unattended and irreversible — is the intended worst case", () => {
+  it("the hardest combination, unattended and irreversible, is the intended worst case", () => {
     const situation: Situation = {
       ...baseSituation,
       riskRule: { attendances: ["unattended"], irreversibilities: ["yes"] },

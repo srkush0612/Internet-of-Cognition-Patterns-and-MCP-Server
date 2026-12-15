@@ -49,7 +49,7 @@ pulling heavy editor/graph/chart runtimes into the bundle.
 
 ## Styling
 
-Component styles resolve through the shadcn-style Tailwind tokens
+Component styles resolve through the Tailwind utility tokens
 (`bg-card`, `text-muted-foreground`, …) that the bridge in `app/v2.css` and
 `tailwind.config.ts` maps onto the Outshift palette. The component files
 themselves carry no hard-coded colours to change.

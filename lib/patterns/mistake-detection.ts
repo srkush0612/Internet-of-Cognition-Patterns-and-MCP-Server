@@ -63,7 +63,7 @@ function detectDecisionLedgerMistakes(workspace: Record<string, unknown>): strin
 
   if (reasoning.length > 0 && reasoning.length < 15) {
     suggestions.push(
-      "Reasoning is sparse. Add context — constraints, trade-offs, or evidence that made this option win.",
+      "Reasoning is sparse. Add context, constraints, trade-offs, or evidence that made this option win.",
     );
   }
 
@@ -83,7 +83,7 @@ function detectAssumptionSurfaceMistakes(workspace: Record<string, unknown>): st
 
   if (assumptions && assumptions.length < 25) {
     suggestions.push(
-      "Add what each agent assumed about the world — constraints, scale, risk, timeline. Example: 'Team A assumed load stays low. Team B assumed 10x growth.'",
+      "Add what each agent assumed about the world, constraints, scale, risk, timeline. Example: 'Team A assumed load stays low. Team B assumed 10x growth.'",
     );
   }
 
@@ -125,7 +125,7 @@ function detectCredentialBoundaryMistakes(workspace: Record<string, unknown>): s
 
   if (roles && /\b(everyone|all teams|multiple teams)\b/i.test(roles) && roles.length < 40) {
     suggestions.push(
-      "Be specific about each role's contribution — what knowledge or authority did each bring?",
+      "Be specific about each role's contribution, what knowledge or authority did each bring?",
     );
   }
 

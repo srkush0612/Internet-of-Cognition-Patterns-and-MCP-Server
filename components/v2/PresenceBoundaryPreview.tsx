@@ -23,7 +23,7 @@ const trackStates = ["Idle", "Observing", "Working", "Waiting", "Acting"];
 export function PresenceBoundaryPreview({ surface }: { surface: Channel }) {
   const [selected, setSelected] = useState<AgentId>("rollback");
   const [statuses, setStatuses] = useState(initialStatuses);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
   const id = surface === "chat_ui" ? "rollback" : selected;
   const agent = agents[id];
   const status = statuses[id];

@@ -4,6 +4,7 @@ import { useId, useState, type CSSProperties } from "react";
 import {
   ATTRIBUTION_CHIP_HINT,
   ATTRIBUTION_LABEL,
+  INITIAL_OPEN_RECORD,
   SEEDED_SEALED_RECORDS,
   SERVICE_NAME,
   type LedgerAttribution,
@@ -238,6 +239,126 @@ function DecisionLedgerSpine({
   );
 }
 
+function ProposedCommitsSpine() {
+  const contextId = useId();
+  const declineReasonId = useId();
+  const [operatorContext, setOperatorContext] = useState("");
+  const [declineReason, setDeclineReason] = useState("");
+  const [sealedRecord, setSealedRecord] = useState<SealedLedgerRecord | null>(null);
+  const [validationMessage, setValidationMessage] = useState("");
+
+  function seal(outcome: "agent-decision" | "operator-added-context" | "operator-declined") {
+    if (outcome === "operator-declined" && !declineReason.trim()) {
+      setValidationMessage("Add a reason before declining this action.");
+      return;
+    }
+
+    setValidationMessage("");
+    setSealedRecord({
+      id: "preview-decision",
+      action: INITIAL_OPEN_RECORD.action,
+      changeRef: INITIAL_OPEN_RECORD.changeRef,
+      attribution: outcome,
+      agentReason: INITIAL_OPEN_RECORD.agentReason,
+      operatorContext: outcome === "operator-added-context" ? operatorContext.trim() : undefined,
+      declineReason: outcome === "operator-declined" ? declineReason.trim() : undefined,
+      alternatives: INITIAL_OPEN_RECORD.alternatives,
+      inputs: INITIAL_OPEN_RECORD.inputs,
+      policyVersion: INITIAL_OPEN_RECORD.policyVersion,
+      sealedAgo: "just now",
+    });
+  }
+
+  if (sealedRecord) {
+    return (
+      <div className="decision-ledger__stack" aria-live="polite">
+        <div className="decision-ledger__threshold" role="separator">
+          <span className="decision-ledger__threshold-label">
+            {sealedRecord.attribution === "operator-declined" ? "Declined and sealed" : "Committed and sealed"}
+          </span>
+        </div>
+        <SealedRecordCard record={sealedRecord} recedeIndex={0} totalSealed={1} />
+        <p className="decision-ledger__preview-note">This preview records the choice locally; it does not execute the change.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="decision-ledger">
+      <div className="decision-ledger__spine" aria-hidden />
+      <div className="decision-ledger__stack">
+        <article className="decision-ledger__open">
+          <header className="decision-ledger__open-head">
+            <span className="decision-ledger__status">Awaiting decision</span>
+            <h4 className="decision-ledger__action">{INITIAL_OPEN_RECORD.action}</h4>
+            <span className="decision-ledger__ref">{INITIAL_OPEN_RECORD.changeRef}</span>
+          </header>
+
+          <ReasonBlock kind="agent" label="Agent reason" text={INITIAL_OPEN_RECORD.agentReason} />
+
+          <section className="decision-ledger__section">
+            <h5 className="decision-ledger__section-label">Alternatives considered</h5>
+            <ul className="decision-ledger__alt-list decision-ledger__alt-list--open">
+              {INITIAL_OPEN_RECORD.alternatives.map((alternative) => (
+                <li key={alternative.text}>{alternative.text}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="decision-ledger__section">
+            <h5 className="decision-ledger__section-label">Inputs behind the choice</h5>
+            <ul className="decision-ledger__input-list">
+              {INITIAL_OPEN_RECORD.inputs.map((input) => <li key={input}>{input}</li>)}
+            </ul>
+          </section>
+
+          <label className="decision-ledger__field-label" htmlFor={contextId}>
+            Your context <span className="decision-ledger__optional">(optional)</span>
+          </label>
+          <textarea
+            className="decision-ledger__textarea"
+            id={contextId}
+            value={operatorContext}
+            onChange={(event) => setOperatorContext(event.target.value)}
+            placeholder="Add information the agent could not know…"
+          />
+          <p className="decision-ledger__field-note">The agent reason and your context are stored together.</p>
+
+          <label className="decision-ledger__field-label" htmlFor={declineReasonId}>
+            Reason for declining
+          </label>
+          <textarea
+            className="decision-ledger__textarea"
+            id={declineReasonId}
+            value={declineReason}
+            onChange={(event) => setDeclineReason(event.target.value)}
+            placeholder="Explain why this action should not proceed…"
+          />
+          {validationMessage ? <p className="decision-ledger__validation" role="alert">{validationMessage}</p> : null}
+
+          <footer className="decision-ledger__open-footer">
+            <span className="decision-ledger__policy">{INITIAL_OPEN_RECORD.policyVersion}</span>
+            <div className="decision-ledger__open-actions">
+              <button type="button" className="decision-ledger__btn" onClick={() => seal("operator-declined")}>
+                Decline
+              </button>
+              {operatorContext.trim() ? (
+                <button type="button" className="decision-ledger__btn decision-ledger__btn--secondary" onClick={() => seal("operator-added-context")}>
+                  Add context &amp; commit
+                </button>
+              ) : null}
+              <button type="button" className="decision-ledger__btn decision-ledger__btn--primary" onClick={() => seal("agent-decision")}>
+                Commit as written
+              </button>
+            </div>
+          </footer>
+        </article>
+        <p className="decision-ledger__preview-note">Preview actions update this example only; they do not execute the change.</p>
+      </div>
+    </div>
+  );
+}
+
 export function DecisionLedger({
   compact: _compact,
   live,
@@ -278,17 +399,60 @@ export function DecisionLedgerInContext({
   live?: PatternLivePreviewInput;
 }) {
   const workspace = live ? asDecisionLedger(live.workspace) : null;
-  const title = workspace?.decision?.trim() || "Restart svc-payments";
+  const liveRecord =
+    workspace && hasUserScenario("decision-ledger", live!.workspace)
+      ? decisionLedgerLiveRecord(workspace)
+      : null;
+  const record = liveRecord ?? SEEDED_SEALED_RECORDS[0];
+  const status = record.attribution === "operator-declined"
+    ? "Declined · sealed"
+    : "Committed · sealed";
 
   return (
     <PatternChangeShell
-      changeRef="YOUR-CASE"
+      changeRef={record.changeRef}
       service={SERVICE_NAME}
-      title={title}
-      status="Awaiting approval"
+      title={record.action}
+      status={status}
       stepLabel="Decision history"
     >
       <DecisionLedgerSpine showExport={false} live={live} />
+    </PatternChangeShell>
+  );
+}
+
+export function ProposedCommits({
+  compact: _compact,
+}: {
+  compact?: boolean;
+}) {
+  return (
+    <div className="decision-ledger-wide">
+      <PatternComponentCard
+        patternKey="ProposedCommits"
+        title="Action awaiting decision"
+        contextLabel="Network ops · svc-payments"
+        icon={<LockIcon size={18} />}
+        showLabelBar
+        footerLeft="Preview · choices are local"
+        footerRight="Awaiting decision"
+      >
+        <ProposedCommitsSpine />
+      </PatternComponentCard>
+    </div>
+  );
+}
+
+export function ProposedCommitsInContext() {
+  return (
+    <PatternChangeShell
+      changeRef={INITIAL_OPEN_RECORD.changeRef}
+      service={SERVICE_NAME}
+      title={INITIAL_OPEN_RECORD.action}
+      status="Awaiting approval"
+      stepLabel="Review proposed action"
+    >
+      <ProposedCommitsSpine />
     </PatternChangeShell>
   );
 }

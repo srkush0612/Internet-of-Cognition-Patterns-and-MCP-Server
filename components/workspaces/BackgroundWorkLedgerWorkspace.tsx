@@ -38,7 +38,7 @@ function StatusUpdatesField({
             className="rounded-lg border border-line bg-hover/40 px-3 py-2 text-sm text-muted"
           >
             <span className="font-mono text-xs text-subtle">
-              {update.timestamp || "—"}
+              {update.timestamp || "-"}
             </span>
             <p className="mt-0.5 text-ink">{update.text}</p>
           </div>

@@ -197,7 +197,7 @@ export function ConvergencePointEditPanel({
           <textarea
             id={`${baseId}-description`}
             className="cp-edit-panel__textarea"
-            placeholder="Describe the scenario — agents, disagreement, how it was resolved…"
+            placeholder="Describe the scenario, agents, disagreement, how it was resolved…"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
           />

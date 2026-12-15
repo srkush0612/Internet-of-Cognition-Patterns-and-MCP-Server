@@ -4,7 +4,7 @@
  * Kept separate from server/mcp-server.ts on purpose: scenarios aren't part
  * of the agent-facing MCP tool surface (discover/fetch/instantiate/...),
  * they're Studio's own state. Same in-memory-only shape as that file's
- * `instances`/`installations` maps — resets on dev-server restart, same
+ * `instances`/`installations` maps, resets on dev-server restart, same
  * documented limitation, no new persistence model introduced.
  */
 import "server-only";
@@ -15,7 +15,7 @@ import type { Scenario } from "@/lib/studio/types";
 
 /**
  * Next's dev server lazily compiles each route on first request, and doing
- * so can re-execute already-loaded server modules' top-level code — which
+ * so can re-execute already-loaded server modules' top-level code, which
  * would silently reset a plain `new Map()` the first time a new Studio route
  * is hit. Backing it with `globalThis` (the standard fix for this class of
  * dev-mode issue) makes it survive that; only a real process restart clears

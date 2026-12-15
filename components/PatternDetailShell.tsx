@@ -9,7 +9,6 @@ import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import {
   BackingSignal,
   CategoryLabel,
-  HeroOrbs,
   ReasoningTag,
 } from "@/components/PatternTaxonomy";
 import {
@@ -209,7 +208,8 @@ export function PatternDetailShell({
   slug: string;
   themed?: boolean;
 }) {
-  const [activeSection, setActiveSection] = useState<PatternSectionId>("about");
+  const [activeSection, setActiveSection] = useState<PatternSectionId>("preview");
+  const [activePreview, setActivePreview] = useState<"standalone" | "inbox">("standalone");
   const isScrollingRef = useRef(false);
   const sectionVisibilityRef = useRef<Map<string, IntersectionObserverEntry>>(
     new Map(),
@@ -232,7 +232,7 @@ export function PatternDetailShell({
 
   const sectionNav = (
     <nav
-      className="flex flex-wrap gap-x-6 gap-y-1 sm:gap-x-8"
+      className="pattern-section-nav"
       aria-label="Section navigation"
     >
       {PATTERN_SECTIONS.map((section) => (
@@ -297,14 +297,22 @@ export function PatternDetailShell({
   }, []);
 
   const factChips = getFactChips(pattern);
+  const hasCustomStandalone = Boolean(PATTERN_STANDALONE[pattern.slug]);
+  const hasCustomInbox = Boolean(PATTERN_INBOX[pattern.slug]);
+  const hasHandAuthoredAboutCopy = ["presence-boundary", "credential-boundary"].includes(pattern.slug);
+  const reviewFlags = [
+    !pattern.whatItSolves && !hasHandAuthoredAboutCopy ? "What it solves copy needs review" : null,
+    !pattern.interactionModel && !hasHandAuthoredAboutCopy ? "Interaction description needs review" : null,
+    !hasCustomStandalone || !hasCustomInbox ? "One or more experience previews use a generic example" : null,
+    !pattern.pairsWith ? "Related-pattern link is not mapped" : null,
+    isEvidencePending(pattern) ? "Research evidence is pending" : null,
+  ].filter((flag): flag is string => Boolean(flag));
 
   return (
     <div className="min-h-screen bg-bg">
       {/* Same hero surface as the gallery, so a pattern page reads as the
           gallery card opened up rather than a different site. */}
       <header className={themed ? undefined : "osh-hero"}>
-        {themed ? null : <HeroOrbs />}
-
         <div className="osh-container pt-8 sm:pt-10">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <Breadcrumb
@@ -368,8 +376,19 @@ export function PatternDetailShell({
             ))}
           </aside>
 
+          <section id="preview" className="pattern-section">
+            <h2 className="pattern-section__heading">Live preview</h2>
+            <div className="pattern-experience-tabs" role="tablist" aria-label="Preview experience">
+              <button id="pattern-tab-standalone" type="button" role="tab" aria-controls="pattern-preview-panel" aria-selected={activePreview === "standalone"} onClick={() => setActivePreview("standalone")}>Standalone</button>
+              <button id="pattern-tab-context" type="button" role="tab" aria-controls="pattern-preview-panel" aria-selected={activePreview === "inbox"} onClick={() => setActivePreview("inbox")}>In context</button>
+            </div>
+            <div id="pattern-preview-panel" className="pattern-section__centered" role="tabpanel" aria-labelledby={activePreview === "standalone" ? "pattern-tab-standalone" : "pattern-tab-context"}>
+              {activePreview === "standalone" ? <ComponentPreview pattern={pattern} /> : <InboxDemo pattern={pattern} />}
+            </div>
+          </section>
+
           <section id="about" className="pattern-section">
-            <h2 className="pattern-section__heading">About this component</h2>
+            <h2 className="pattern-section__heading">Description</h2>
             <p className="callout">{pattern.explanation}</p>
             {pattern.slug === "presence-boundary" ? (
               <>
@@ -420,7 +439,7 @@ export function PatternDetailShell({
                   Multi-agent systems are often pitched as more capable than a
                   single agent, but that case is easy to argue against: why not
                   just build one really good agent? The honest answer is usually
-                  you could — except in environments where access itself is
+                  you could, except in environments where access itself is
                   partitioned, legally, technically, or organizationally, and no
                   single agent, however capable, is permitted to hold both sides.
                   Credential Boundary makes that partition the reason multiple
@@ -493,26 +512,21 @@ export function PatternDetailShell({
             )}
           </section>
 
-          <section id="standalone" className="pattern-section">
-            <h2 className="pattern-section__heading">Standalone</h2>
-            <div className="pattern-section__centered">
-              <ComponentPreview pattern={pattern} />
-            </div>
-          </section>
-
-          <section id="inbox" className="pattern-section">
-            <h2 className="pattern-section__heading">In context</h2>
-            <div className="pattern-section__centered">
-              <InboxDemo pattern={pattern} />
-            </div>
-          </section>
-
           <section id="evidence" className="pattern-section">
             <h2 className="pattern-section__heading">Evidence</h2>
             <EvidenceSection pattern={pattern} />
           </section>
 
-          <PairsWithFooter pattern={pattern} themed={themed} />
+          <section id="related" className="pattern-section">
+            <h2 className="pattern-section__heading">Related patterns</h2>
+            <PairsWithFooter pattern={pattern} themed={themed} />
+            {reviewFlags.length ? (
+              <aside className="pattern-review" aria-label="Content review needed">
+                <strong>Review needed</strong>
+                <ul>{reviewFlags.map((flag) => <li key={flag}>{flag}</li>)}</ul>
+              </aside>
+            ) : <p className="pattern-section__text">No further review items identified.</p>}
+          </section>
 
           <div className="mt-12 border-t border-line pt-8">
             <PatternPager slug={slug} themed={themed} />

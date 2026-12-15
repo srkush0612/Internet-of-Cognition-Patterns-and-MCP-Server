@@ -157,7 +157,7 @@ export function SpecSentence({
 /** The exact authored sentence, with its six behavior slots picked out. */
 export function AuthoredSpec({ pattern }: { pattern: Pattern }) {
   const parts = pattern.spec.match(
-    /^When (.*?), the agent (\w+) (to|with) (.*?) in (.*?), through (.*?), and expects (.*)\.$/,
+    /^When (.*?), the agent (\w+) (to|with|from) (.*?) in (.*?), through (.*?), and expects (.*)\.$/,
   );
   if (!parts) return <p className="v2-spec">{pattern.spec}</p>;
 
@@ -196,7 +196,9 @@ export function PatternCard({ pattern }: { pattern: Pattern }) {
     <>
       <div className="flex items-start justify-between gap-2">
         <p className="v2-pcard__name">{pattern.name}</p>
-        {pattern.contentReady ? (
+        {pattern.id === "details-dashboard" || pattern.id === "certainty-boundary" ? (
+          <span className="v2-tag v2-tag--review">Review pending</span>
+        ) : pattern.contentReady ? (
           <span className="v2-tag v2-tag--ready">Ready</span>
         ) : (
           <span className="v2-tag v2-tag--soon">Coming soon</span>

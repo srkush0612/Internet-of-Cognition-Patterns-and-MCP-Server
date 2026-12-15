@@ -1,4 +1,4 @@
-# Assumption Surface Pattern — Instructions & Rules
+# Assumption Surface Pattern, Instructions & Rules
 
 ## Pattern Summary
 
@@ -26,7 +26,7 @@ Shows:
 **From 14 practitioner interviews, we found:**
 
 **Core need (direct quote):**  
-"Disagreements often aren't about the decision itself—they're about different beliefs about the world. One person assumes load will increase. Another assumes it won't. That's where the real disagreement lives."
+"Disagreements often aren't about the decision itself, they're about different beliefs about the world. One person assumes load will increase. Another assumes it won't. That's where the real disagreement lives."
 
 **Typical scenario:**  
 Team A and Team B disagree. On surface: A wants X, B wants Y. But dig deeper: A assumes constraint C exists, B assumes it doesn't. Different world models = different positions.
@@ -124,7 +124,7 @@ Why this pattern?
 • Reveals hidden logic behind conflicting views
 
 Research shows this is needed when:  
-'Disagreements often aren't about the decision itself—
+'Disagreements often aren't about the decision itself-
 they're about different beliefs about the world.'
 
 [Try this] [Learn more]
@@ -280,7 +280,7 @@ User has created a good Assumption Surface instance if:
 - ✓ Someone can read it and understand the ROOT CAUSE of conflict
 
 **Practitioner quote:**  
-"I can see why they disagreed—they were looking at different data."
+"I can see why they disagreed, they were looking at different data."
 
 ---
 
@@ -323,7 +323,7 @@ Learning:
 - Current metrics are not predictors. Growth projections matter more than 
   historical trends in high-growth environments.
 
-Research finding: "Disagreements often aren't about the decision itself—
+Research finding: "Disagreements often aren't about the decision itself-
 they're about different beliefs about the world."
 ```
 
@@ -342,7 +342,7 @@ Disagreement:
 Assumption evidence:
 - Billing: historical data showed 2-3 sync errors per month, all recoverable
 - Legal: pattern analysis showed charges were symmetric (same card, same amount, 
-  hour apart) — typical fraud signature
+  hour apart), typical fraud signature
 
 Validated assumptions:
 - Legal was correct: fraud investigation revealed compromised payment processor, 
@@ -397,7 +397,7 @@ Research finding: "Disagreements stem from different beliefs about the world."
 ## System Message Guidelines
 
 **DO:**
-- ✓ "Shows why agents disagreed—different assumptions" (clear)
+- ✓ "Shows why agents disagreed, different assumptions" (clear)
 - ✓ "What did each agent believe about the situation?"
 - ✓ "Dig deeper: not just positions, but the assumptions beneath"
 - ✓ "Research shows disagreements are often about hidden beliefs"

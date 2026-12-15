@@ -21,7 +21,7 @@ import type {
 /**
  * The only place Studio content is read from. Every list here ships empty
  * until a content team fills in content/studio/*.json (see the README
- * there) — nothing in this module fabricates a value when a file is empty.
+ * there), nothing in this module fabricates a value when a file is empty.
  *
  * There is no worked-example content here on purpose: the canvas embeds each
  * pattern's own live component (components/patterns/pattern-registry.tsx)

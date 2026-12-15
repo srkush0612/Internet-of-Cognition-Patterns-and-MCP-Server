@@ -10,7 +10,7 @@ type DraftParameterSummaryProps = {
   patternSlug: string;
   parameters: Record<string, unknown>;
   debounceMs?: number;
-  /** Bumps when instance is saved — flushes debounce immediately. */
+  /** Bumps when instance is saved, flushes debounce immediately. */
   revision?: string;
 };
 

@@ -1,6 +1,6 @@
 import type { Pattern } from "@/lib/patterns";
 
-/** Patterns with reference designs — shown first as Ready. */
+/** Patterns with reference designs, shown first as Ready. */
 export const PATTERN_READY_SLUGS = [
   "assumption-surface",
   "authority-gradient",
@@ -34,7 +34,7 @@ export function getPatternReadyCompanionTags(slug: string): readonly string[] {
   );
 }
 
-/** Homepage grid — curated snapshot, not the full ready catalog. */
+/** Homepage grid, curated snapshot, not the full ready catalog. */
 export const HOMEPAGE_PATTERN_SNAPSHOT = [
   "authority-gradient",
   "memory-commitment-review",

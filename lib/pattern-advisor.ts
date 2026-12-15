@@ -51,7 +51,7 @@ export function toChatRecommendation(
 
 export function buildAiResponse(recommendations: ChatRecommendation[]): string {
   if (recommendations.length === 0) {
-    return "I couldn't find a strong pattern match for that yet. Try describing the problem in more detail — for example, tracking decisions, surfacing assumptions, or resolving agent disagreement.";
+    return "I couldn't find a strong pattern match for that yet. Try describing the problem in more detail, for example, tracking decisions, surfacing assumptions, or resolving agent disagreement.";
   }
 
   const top = recommendations[0];

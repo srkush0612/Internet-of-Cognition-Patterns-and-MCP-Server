@@ -11,11 +11,18 @@
 # next.js
 /.next/
 /.next-reviewa/
+/.next-reviewa-v3/
+/.next-studio/
+/.next-v3/
 /.next.broken-localhost/
 /out/
 
 # production
 /build
+
+# generated slide-deck artifacts (not part of the app; regenerated as needed)
+/.presentation-build/
+/presentations/
 
 # misc
 .DS_Store
@@ -26,7 +33,7 @@ npm-debug.log*
 .env
 .env*.local
 
-# Private research / Dovetail pipeline — never commit (lives outside this repo)
+# Private research / Dovetail pipeline, never commit (lives outside this repo)
 analyze_transcripts.py
 agent.py
 __init__.py

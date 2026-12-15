@@ -1,11 +1,11 @@
 import type { Scenario, Situation } from "@/lib/studio/types";
 
 /**
- * Deterministic table lookup — no inference. At-risk is derived from the
+ * Deterministic table lookup, no inference. At-risk is derived from the
  * scenario's attendance + irreversibility answers only ("nobody watching
- * plus nothing reversible is the hardest combination" — the intake
+ * plus nothing reversible is the hardest combination", the intake
  * screen's own framing). Whether the chosen pattern should also factor in
- * is an open question (flagged, not resolved here) — this function only
+ * is an open question (flagged, not resolved here), this function only
  * ever reads `situation.riskRule` and the two scenario fields.
  */
 export function isAtRisk(situation: Situation, scenario: Scenario): boolean {

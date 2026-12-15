@@ -37,12 +37,12 @@ const EXPECTED_MODE_COUNTS: Record<Mode, number> = {
   commit: 2,
 };
 
-/** Section 7 counts, with Capability Manifest moved to One agent to match its SDK definition. */
+/** Reviewed counts by simplest applicable participant setting. */
 const EXPECTED_LEVEL_COUNTS: Record<Level, number> = {
-  L1: 9,
-  L2: 2,
-  L3: 9,
-  L4: 3,
+  L1: 11,
+  L2: 0,
+  L3: 10,
+  L4: 2,
 };
 
 const EVIDENCE_VALUES: Evidence[] = [
@@ -119,7 +119,7 @@ describe("v2 catalog", () => {
     }
   });
 
-  it("matches the per-level counts stated in section 7", () => {
+  it("matches the reviewed per-level counts", () => {
     for (const level of LEVEL_ORDER) {
       const count = patterns.filter((p) => p.level.primary === level).length;
       expect(count, `primary level ${level}`).toBe(EXPECTED_LEVEL_COUNTS[level]);
@@ -144,10 +144,10 @@ describe("v2 catalog", () => {
     }
   });
 
-  it("gives SDK-sourced patterns a component and IOC-only patterns none", () => {
+  it("gives SDK-sourced patterns a component when an upstream component renders their preview", () => {
     for (const pattern of patterns) {
       const hasComponent = Boolean(pattern.implementation?.sdk_component);
-      expect(hasComponent, pattern.id).toBe(pattern.source !== "ioc");
+      expect(hasComponent, pattern.id).toBe(pattern.source !== "ioc" && pattern.id !== "co-editing-surface");
     }
   });
 
@@ -166,9 +166,10 @@ describe("v2 catalog", () => {
     expect(claimed.sort()).toEqual(v1Patterns.map((p) => p.slug).sort());
   });
 
-  it("keeps the six Co-Editing components as variants of one pattern", () => {
+  it("preserves the SDK source entries and Shared Vision behind Co-Editing Surface", () => {
     const coEditing = patterns.find((p) => p.id === "co-editing-surface");
-    expect(coEditing?.merged_from).toHaveLength(CO_EDITING_VARIANTS.length);
+    expect(coEditing?.merged_from?.filter((source) => source.endsWith("(SDK)"))).toHaveLength(CO_EDITING_VARIANTS.length);
+    expect(coEditing?.merged_from?.some((source) => source.startsWith("Shared Vision (source catalog)"))).toBe(true);
   });
 });
 
@@ -355,9 +356,9 @@ describe("merged pattern variants", () => {
   it("gives every merged pattern an axis and exactly one default", () => {
     expect(merged.map((p) => p.id).sort()).toEqual([
       "activity-record",
-      "co-editing-surface",
       "decision-record",
       "inline-rationale",
+      "pre-action-handshake",
       "structured-finding",
     ]);
     for (const pattern of merged) {
@@ -375,8 +376,12 @@ describe("merged pattern variants", () => {
     }
   });
 
-  it("points every ioc variant at a real v1 slug and sdk variants at a component", () => {
+  it("points variants at v1 renderings, SDK components, or the authored handshake preview", () => {
     for (const pattern of merged) {
+      if (pattern.id === "pre-action-handshake") {
+        expect(pattern.variants?.map((variant) => variant.id)).toEqual(["confirm-action", "choose-action"]);
+        continue;
+      }
       for (const variant of pattern.variants!) {
         if (variant.source === "ioc") {
           expect(variant.rendering, `${pattern.id}/${variant.id}`).toBeTruthy();
@@ -421,9 +426,6 @@ describe("the Phase 4 stub list", () => {
     for (const stub of NO_DESIGN_YET) {
       expect(ids, stub.id).toContain(stub.id);
       const pattern = patterns.find((p) => p.id === stub.id)!;
-      // Decision Record is on the list for its missing *open* state, so it
-      // is allowed to have a drawn design; the rest must have none.
-      if (stub.id === "decision-record") continue;
       for (const slug of pattern.v1_slugs) {
         expect(registry.includes(`"${slug}":`), `${slug} is drawn`).toBe(false);
       }

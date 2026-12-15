@@ -15,7 +15,7 @@ type Props = {
 };
 
 /**
- * A second, independent, view-only preview for side-by-side comparison — its
+ * A second, independent, view-only preview for side-by-side comparison, its
  * own pattern + preset, no Config/Code/Ask. Comparing two things is the job
  * here, not a second full editing surface.
  */

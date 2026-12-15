@@ -112,7 +112,7 @@ function LedgerBody({
           {statusEntries.map((entry, index) => (
             <li key={`${entry.timestamp}-${index}`} className="work-ledger__entry">
               <span className="work-ledger__time">
-                {formatPreviewDate(entry.timestamp) ?? entry.timestamp ?? "—"}
+                {formatPreviewDate(entry.timestamp) ?? entry.timestamp ?? "-"}
               </span>
               <span className="work-ledger__kind work-ledger__kind--acted">Update</span>
               <div className="work-ledger__entry-body">

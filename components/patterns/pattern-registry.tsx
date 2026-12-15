@@ -21,7 +21,12 @@ import { DeferredDetail, DeferredDetailInContext } from "./DeferredDetail";
 import { PatternChangeShell } from "./PatternChangeShell";
 import { ConvergencePoint, ConvergencePointInContext } from "./ConvergencePoint";
 import { AssumptionSurface } from "./AssumptionSurface";
-import { DecisionLedger, DecisionLedgerInContext } from "./DecisionLedger";
+import {
+  DecisionLedger,
+  DecisionLedgerInContext,
+  ProposedCommits,
+  ProposedCommitsInContext,
+} from "./DecisionLedger";
 import {
   MemoryCommitmentReview,
   MemoryCommitmentInContext,
@@ -51,6 +56,7 @@ export const PATTERN_STANDALONE: Partial<
   "deferred-detail": DeferredDetail,
   "convergence-point": ConvergencePoint,
   "decision-ledger": DecisionLedger,
+  "proposed-commits": ProposedCommits,
   "memory-commitment-review": MemoryCommitmentReview,
 };
 
@@ -64,6 +70,7 @@ export const PATTERN_INBOX: Partial<Record<string, ComponentType<PatternPreviewP
   "deferred-detail": DeferredDetailInContext,
   "convergence-point": ConvergencePointInContext,
   "decision-ledger": DecisionLedgerInContext,
+  "proposed-commits": ProposedCommitsInContext,
   "memory-commitment-review": MemoryCommitmentInContext,
 };
 

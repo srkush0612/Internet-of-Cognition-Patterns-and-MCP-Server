@@ -1,4 +1,4 @@
-/** Re-export — drawer lives in `components/edit/` with InstanceEditDrawer wiring. */
+/** Re-export, drawer lives in `components/edit/` with InstanceEditDrawer wiring. */
 export {
   EditPanelDrawer,
   type EditPanelDrawerProps,

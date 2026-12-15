@@ -1,4 +1,4 @@
-/* Outshift design tokens — aligned with outshift-design-next-main */
+/* Outshift design tokens, aligned with outshift-design-next-main */
 
 :root {
   font-feature-settings: "liga" 1, "calt" 1;
@@ -250,7 +250,7 @@
     color: var(--color-text-subtle);
   }
 
-  /* Edit Panel — uses Outshift cyan accent + success green for saved state */
+  /* Edit Panel, uses Outshift cyan accent + success green for saved state */
   .edit-panel {
     --edit-accent: var(--color-accent);
     --edit-accent-hover: var(--color-accent-hover);

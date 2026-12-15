@@ -54,7 +54,7 @@
   font-weight: 500;
 }
 
-/* Scenario bar — a slim, chrome-light toolbar, not a boxed panel: saving and
+/* Scenario bar, a slim, chrome-light toolbar, not a boxed panel: saving and
    sharing are secondary actions and shouldn't compete visually with the
    preview/editor below. */
 
@@ -167,7 +167,7 @@
   font-size: 0.8rem;
 }
 
-/* Preset chips — nested inside the preview panel's head, since they act on
+/* Preset chips, nested inside the preview panel's head, since they act on
    what's being previewed rather than standing on their own. */
 
 .chip-row {

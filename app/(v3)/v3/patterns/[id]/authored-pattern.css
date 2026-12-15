@@ -1,0 +1,69 @@
+.v3-v2-detail {
+  flex: 1;
+  min-width: 0;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-evidence: #6366f1;
+  --sh-primary: #6366f1;
+  --sh-primary-foreground: #ffffff;
+  --sh-ring: #6366f1;
+  --v2-primary: #6366f1;
+  --v2-primary-hover: #4f46e5;
+  --v2-on-primary: #ffffff;
+  --v2-glint-violet: #c4b5fd;
+  --v2-glint-cyan: #ddd6fe;
+}
+
+.v3-v2-detail .v2-pattern-page,
+.v3-v2-detail .v2-pattern-jump__inner {
+  width: min(100% - 3rem, 1200px);
+  max-width: 1200px;
+  padding-inline: 0;
+}
+.v3-v2-detail .v2-pattern-page { padding-inline: 0; }
+.v3-v2-detail .v2-pattern-hero__inner {
+  width: min(100% - 3rem, 1200px);
+  max-width: 1200px;
+  padding-inline: 0;
+}
+
+.v3-v2-detail .v2-pattern-jump {
+  top: 4.75rem;
+}
+
+.v3-v2-detail .v2-pattern-page > section[id] {
+  scroll-margin-top: 9.25rem;
+}
+
+.v3-authored-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* A quieter shared frame gives each example room to read as a real surface. */
+.v3-authored-preview .v2-preview {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sh-background) 75%, transparent);
+}
+.v3-authored-preview {
+  --sh-background: var(--color-bg);
+  --sh-foreground: var(--color-text);
+  --sh-card: var(--color-surface);
+  --sh-card-foreground: var(--color-text);
+  --sh-popover: var(--color-surface);
+  --sh-popover-foreground: var(--color-text);
+  --sh-primary: var(--color-accent);
+  --sh-primary-foreground: var(--color-text);
+  --sh-secondary: var(--color-hover);
+  --sh-secondary-foreground: var(--color-text);
+  --sh-muted: var(--color-hover);
+  --sh-muted-foreground: var(--color-text-muted);
+  --sh-accent-foreground: var(--color-text);
+  --sh-destructive: var(--color-danger);
+  --sh-success: var(--color-success);
+  --sh-warning: var(--color-warning);
+  --sh-border: var(--color-border);
+  --sh-input: var(--color-border-medium);
+  --sh-ring: var(--color-accent);
+}

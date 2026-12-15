@@ -1,8 +1,8 @@
 export const PATTERN_SECTIONS = [
-  { id: "about", label: "About this component" },
-  { id: "standalone", label: "Standalone" },
-  { id: "inbox", label: "In context" },
+  { id: "preview", label: "Live preview" },
+  { id: "about", label: "Description" },
   { id: "evidence", label: "Evidence" },
+  { id: "related", label: "Related patterns" },
 ] as const;
 
 export type PatternSectionId = (typeof PATTERN_SECTIONS)[number]["id"];

@@ -1785,7 +1785,7 @@
   border-bottom: none;
 }
 
-/* Authority Gradient — panel variant (stacked cards for narrow context panel) */
+/* Authority Gradient, panel variant (stacked cards for narrow context panel) */
 
 .authority--panel {
   display: flex;
@@ -3369,6 +3369,14 @@
   position: relative;
 }
 
+.decision-ledger__open {
+  padding: 0.75rem 0.875rem 0.6875rem 0.625rem;
+  margin-left: 0.625rem;
+  border: 1px solid var(--pattern-border);
+  border-radius: 10px;
+  background: var(--pattern-surface);
+}
+
 .decision-ledger__sealed {
   padding: 0.75rem 0.875rem 0.6875rem 0.625rem;
   margin-left: 0.625rem;
@@ -3512,6 +3520,20 @@
   font-size: 0.6875rem;
   line-height: 1.4;
   color: var(--pattern-text-muted);
+}
+
+.decision-ledger__validation {
+  margin: 0.5rem 0 0;
+  color: var(--pattern-boundary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.decision-ledger__preview-note {
+  margin: 0;
+  color: var(--pattern-text-muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
 .decision-ledger__disclosure-wrap {

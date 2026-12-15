@@ -28,7 +28,7 @@ describe("antiPatternsForRemoval", () => {
     expect(antiPatternsForRemoval("el-required-1", antiPatterns)).toEqual([antiPatterns[0]]);
   });
 
-  it("returns an empty array — not a fabricated one — when no content exists for the element", () => {
+  it("returns an empty array, not a fabricated one, when no content exists for the element", () => {
     expect(antiPatternsForRemoval("el-required-2", antiPatterns)).toEqual([]);
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp } from "lucide-react";
 import { AcmeRenewalRightPanel } from "./AcmeRenewalRightPanel";
 import { MemoryCommitmentCommitGate } from "@/components/patterns/MemoryCommitmentReview";
 import { CHAT_MESSAGES } from "./acme-renewal-data";
@@ -156,6 +157,18 @@ export function AcmeRenewalDemo({
   demoFocus = "authority-gradient",
 }: AcmeRenewalDemoProps) {
   const commitRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [draft, setDraft] = useState("");
+  const [sentMessages, setSentMessages] = useState<string[]>([]);
+
+  function sendMessage(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const message = draft.trim();
+    if (!message) return;
+    setSentMessages((current) => [...current, message]);
+    setDraft("");
+    window.requestAnimationFrame(() => messagesEndRef.current?.scrollIntoView({ block: "nearest" }));
+  }
 
   useEffect(() => {
     if (demoFocus !== "memory-commitment") return;
@@ -231,16 +244,23 @@ export function AcmeRenewalDemo({
               }
               return <AgentMessage key={message.id} message={message} />;
             })}
+            {sentMessages.map((message, index) => <article className="acme-renewal__person-message" key={`${index}-${message}`}><span>You</span><p>{message}</p></article>)}
+            <div ref={messagesEndRef} />
           </div>
 
           <footer className="acme-renewal__compose">
+            <form className="acme-renewal__compose-form" onSubmit={sendMessage}>
             <input
               type="text"
-              readOnly
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
               className="acme-renewal__compose-input"
               placeholder="Message the Acme Renewal space…"
               aria-label="Message the Acme Renewal space"
             />
+            <button type="submit" aria-label="Send message" disabled={!draft.trim()}><ArrowUp size={15} aria-hidden="true" /></button>
+            </form>
+            <span className="acme-renewal__compose-note">Messages stay in this preview.</span>
           </footer>
         </main>
 

@@ -341,7 +341,7 @@ export function PatternAdvisor({ initialPrompt }: { initialPrompt?: string }) {
         ...prev,
         {
           role: "assistant",
-          content: `Switched to ${patternName}. Your scenario data carries over where fields match — click Customise to update the rest.`,
+          content: `Switched to ${patternName}. Your scenario data carries over where fields match, click Customise to update the rest.`,
         },
       ]);
       showToast(`Switched to ${patternName}`);
@@ -458,7 +458,7 @@ export function PatternAdvisor({ initialPrompt }: { initialPrompt?: string }) {
           {
             role: "assistant",
             content: showAfterSave
-              ? "Your instance is saved. With 5+ agents, pick a view below — the diagram opens in the preview panel on the right."
+              ? "Your instance is saved. With 5+ agents, pick a view below, the diagram opens in the preview panel on the right."
               : suggestions.length > 0
                 ? "Your instance is saved. Here are other patterns that might fit this scenario."
                 : "✓ Instance saved. Your changes are reflected in the preview.",

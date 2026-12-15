@@ -58,7 +58,7 @@ export function PatternPlayground() {
   const searchParams = useSearchParams();
   const shared = useMemo(
     () => sharedScenarioFromUrl(searchParams.get("scenario")),
-    // Only ever read on first render — later edits shouldn't keep re-hydrating from the URL.
+    // Only ever read on first render, later edits shouldn't keep re-hydrating from the URL.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );

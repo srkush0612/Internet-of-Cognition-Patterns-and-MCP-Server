@@ -141,7 +141,7 @@ function SegControl<T extends string>({
 /**
  * The matrix is the filter. Row labels filter a category, column headers
  * filter a reasoning mode, a cell filters the intersection, and a cell with
- * no patterns is inert — an empty cell is a finding, not a dead control.
+ * no patterns is inert, an empty cell is a finding, not a dead control.
  */
 function Matrix({
   categoryFilters,

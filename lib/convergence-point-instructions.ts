@@ -59,7 +59,7 @@ export const CONVERGENCE_EXTRACTION_QUESTIONS: ExtractionQuestion[] = [
   {
     field: "agentRoster",
     question:
-      "How many agents are involved? (Need at least 2 for conflict visualization — e.g., policy, legal, compliance)",
+      "How many agents are involved? (Need at least 2 for conflict visualization, e.g., policy, legal, compliance)",
   },
   {
     field: "disagreementDimension",
@@ -74,7 +74,7 @@ export const CONVERGENCE_EXTRACTION_QUESTIONS: ExtractionQuestion[] = [
   {
     field: "outcome",
     question:
-      "What was the final outcome? Be specific — not 'approved' but what was actually done.",
+      "What was the final outcome? Be specific, not 'approved' but what was actually done.",
   },
 ];
 
@@ -100,7 +100,7 @@ export const CONVERGENCE_MISTAKE_SUGGESTIONS = {
   tooManyAgents:
     "You have 5+ agents! Timeline can get crowded. Try Conflict Network (who disagrees with whom) or Decision Tree (how branches narrow to resolution).",
   wrongPattern:
-    "This sounds like collaboration without disagreement. Convergence Point is for conflicts that needed resolution. Try Credential Boundary or Deferred Detail instead — or tell me what each side wanted.",
+    "This sounds like collaboration without disagreement. Convergence Point is for conflicts that needed resolution. Try Credential Boundary or Deferred Detail instead, or tell me what each side wanted.",
 } as const;
 
 export const CONVERGENCE_AGENT_THRESHOLD = 5;

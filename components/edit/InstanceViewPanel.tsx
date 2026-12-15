@@ -9,12 +9,12 @@ type InstanceViewPanelProps = {
 
 function formatValue(value: unknown, type: string): string {
   if (type === "string-list" && Array.isArray(value)) {
-    return value.length > 0 ? value.join(", ") : "—";
+    return value.length > 0 ? value.join(", ") : "-";
   }
   if (typeof value === "string" && value.trim()) {
     return value;
   }
-  return "—";
+  return "-";
 }
 
 export function InstanceViewPanel({ draft }: InstanceViewPanelProps) {
@@ -78,7 +78,7 @@ export function InstanceViewPanel({ draft }: InstanceViewPanelProps) {
             {contextEntries.map(([key, value]) => (
               <div key={key} className="flex justify-between gap-4 text-sm">
                 <dt className="text-muted">{key}</dt>
-                <dd className="font-medium text-ink">{value || "—"}</dd>
+                <dd className="font-medium text-ink">{value || "-"}</dd>
               </div>
             ))}
           </dl>

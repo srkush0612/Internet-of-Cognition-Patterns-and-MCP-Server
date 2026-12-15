@@ -1,4 +1,4 @@
-/** Animated gradient + orbs — shared by homepage hero and advisor landing. */
+/** Animated gradient + orbs, shared by homepage hero and advisor landing. */
 export function HeroBackground() {
   return (
     <>

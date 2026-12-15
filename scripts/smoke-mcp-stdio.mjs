@@ -23,7 +23,7 @@ await client.connect(transport);
 const parse = (res) => JSON.parse(res.content[0].text);
 let failures = 0;
 const check = (label, cond, detail = "") => {
-  console.log(`${cond ? "PASS" : "FAIL"}  ${label}${detail ? ` — ${detail}` : ""}`);
+  console.log(`${cond ? "PASS" : "FAIL"}  ${label}${detail ? `, ${detail}` : ""}`);
   if (!cond) failures += 1;
 };
 

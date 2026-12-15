@@ -1,0 +1,40 @@
+/* Shared visual language for the authored examples, scoped to V3 previews. */
+.v3-authored-preview {
+  --preview-accent: var(--color-evidence);
+  --preview-wash: color-mix(in srgb, var(--preview-accent) 10%, var(--sh-card));
+}
+.v3-authored-preview .v2-preview {
+  border-color: color-mix(in srgb, var(--preview-accent) 15%, var(--sh-border));
+  background: radial-gradient(ellipse at 8% 3%, color-mix(in srgb, var(--preview-accent) 13%, transparent), transparent 45%), radial-gradient(ellipse at 98% 90%, color-mix(in srgb, var(--preview-accent) 7%, transparent), transparent 42%), var(--sh-secondary);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sh-background) 85%, transparent);
+}
+.v3-authored-preview .v2-preview__frame,
+.v3-authored-preview :is(.v3-chain-preview, .v3-structured-preview, .v3-suggestions-preview) {
+  border-color: color-mix(in srgb, var(--preview-accent) 15%, var(--sh-border));
+  border-radius: max(var(--radius-face), 12px);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--sh-foreground) 9%, transparent), 0 2px 8px color-mix(in srgb, var(--sh-foreground) 4%, transparent);
+}
+.v3-authored-preview :is(.v3-chain-header, .v3-structured-header, .v3-suggestions-header) {
+  background: linear-gradient(105deg, var(--preview-wash), var(--sh-card) 65%);
+  border-bottom-color: color-mix(in srgb, var(--preview-accent) 12%, var(--sh-border));
+}
+.v3-authored-preview :is(.v3-chain-avatar, .v3-structured-avatar, .v3-suggestions-avatar) {
+  color: var(--sh-card);
+  background: linear-gradient(145deg, var(--preview-accent), color-mix(in srgb, var(--preview-accent) 65%, var(--sh-card)));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--preview-accent) 20%, transparent);
+}
+.v3-authored-preview :is(.v3-suggestions-options button, .v3-structured-questionnaire, .v3-structured-card, .v3-chain-workspace) {
+  border-color: color-mix(in srgb, var(--preview-accent) 16%, var(--sh-border));
+}
+.v3-authored-preview :is(.v3-suggestions-options button:hover, .v3-suggestions-views button[aria-pressed="true"], .v3-structured-views button[aria-pressed="true"]) {
+  background: var(--preview-wash);
+  border-color: color-mix(in srgb, var(--preview-accent) 30%, var(--sh-border));
+}
+.v3-authored-preview :is(.v3-suggestions-composer > div, .v3-chain-composer > div) {
+  border-color: color-mix(in srgb, var(--preview-accent) 20%, var(--sh-border));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--preview-accent) 7%, transparent);
+}
+.v3-authored-preview .v2-code { border: 1px solid color-mix(in srgb, var(--preview-accent) 20%, var(--sh-border)); border-radius: 12px; box-shadow: 0 12px 28px color-mix(in srgb, var(--sh-foreground) 8%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .v3-authored-preview :is(.v3-suggestions-options button, .v3-structured-views button, .v3-suggestions-views button) { transition: background-color 160ms ease, border-color 160ms ease; }
+}

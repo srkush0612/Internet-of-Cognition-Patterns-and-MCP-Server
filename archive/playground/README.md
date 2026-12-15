@@ -11,18 +11,18 @@ customize this one pattern's UI," not "what does my multi-agent system need."
 
 Studio answers a different, larger question: given a description of the work being handed to agents, which
 of the fixed research-backed *encounters* between people and agents does it create, which patterns answer
-each one, and what did the team decide and why. That's a different shape of tool — an assessment and
-decision record across the whole pattern library, not a single-pattern editor — so its UI was built fresh
+each one, and what did the team decide and why. That's a different shape of tool, an assessment and
+decision record across the whole pattern library, not a single-pattern editor, so its UI was built fresh
 rather than adapting Playground's Config/Code/Ask tabs.
 
 ## What's here
 
-The full, working Playground implementation — components, the pure logic modules (NL interpreter, presets,
+The full, working Playground implementation, components, the pure logic modules (NL interpreter, presets,
 scenario codec, code serializer), and their tests. Nothing was deleted. The route `/playground` still
 renders it, with an archived-notice banner linking to `/studio`.
 
 ## What's untouched
 
 `server/mcp-server.ts`, `server/mcp-stdio.ts`, and the existing `/api/instances` and `/api/patterns/*`
-routes were not part of Playground specifically — they're the shared pattern/instance registry, and Studio
+routes were not part of Playground specifically, they're the shared pattern/instance registry, and Studio
 uses that same MCP surface (plus its own scenario store) rather than anything Playground-specific.
