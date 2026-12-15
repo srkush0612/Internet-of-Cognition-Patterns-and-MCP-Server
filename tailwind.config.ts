@@ -29,7 +29,7 @@ const config: Config = {
         ioc: "var(--color-ioc)",
         evidence: "var(--color-evidence)",
         page: "#F3F4F6",
-        // HAX SDK bridge: shadcn-style token names the vendored artifacts use.
+        // HAX SDK bridge: token names used by the vendored artifacts.
         // Additive only, `muted`/`accent` above keep their v1 meaning; these
         // supply the names v1 lacks, each routed to an --sh-* var (app/v2.css).
         background: "var(--sh-background)",

@@ -11,7 +11,7 @@ export function V3Footer() {
           <Link href="/v3/mcp-server">MCP server</Link>
           <Link href="/v3/methodology">How we built this</Link>
         </nav>
-        <span>HAX, by Outshift</span>
+        <span>HAX</span>
       </div>
     </footer>
   );

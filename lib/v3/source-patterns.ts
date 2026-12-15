@@ -59,7 +59,14 @@ export function getSourcePatternForV3Id(v3Id: string): SourcePattern | undefined
   return BY_SOURCE_ID.get(sourceId);
 }
 
+export function getSourcePattern(sourceId: string): SourcePattern | undefined {
+  return BY_SOURCE_ID.get(sourceId);
+}
+
 export function getV3IdForSourcePattern(sourceId: string): string | undefined {
+  if (sourceId === "update-notice" || sourceId === "modes") return undefined;
+  if (sourceId === "madlibs") return "nx-structured-input";
+  if (sourceId === "suggested-prompts") return "nx-suggestions";
   if (!BY_SOURCE_ID.has(sourceId)) return undefined;
   if (NEW_AGENTIC_SOURCE_IDS.has(sourceId)) return sourceId;
   return V3_ID_OVERRIDES.get(sourceId) ?? `nx-${sourceId}`;

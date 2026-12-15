@@ -14,6 +14,8 @@ export type ComponentMetadata = {
   backingStrength?: BackingStrength;
   participants?: string;
   evidence_count?: number;
+  disposition?: "keep" | "move" | "merge";
+  mergeTarget?: { slug: string; name: string };
 };
 
 export type ComponentDefinition = {
@@ -153,12 +155,15 @@ function stem(word: string): string {
   return word;
 }
 
-export function discoverComponents(query: string): ComponentMetadata[] {
+export function discoverComponents(
+  query: string,
+  components: Iterable<ComponentDefinition> = getPatternRegistry().values(),
+): ComponentMetadata[] {
   const normalizedQuery = query.trim().toLowerCase();
   const queryTokens = tokenize(normalizedQuery);
   const results: Array<ComponentMetadata & { _score?: number }> = [];
 
-  for (const component of getPatternRegistry().values()) {
+  for (const component of components) {
     const { metadata } = component;
     let score = 0;
 

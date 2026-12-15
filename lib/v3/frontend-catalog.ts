@@ -1,0 +1,56 @@
+import { getV3Patterns } from "./catalog";
+
+// Standalone patterns from the pattern-review-with-reasons workbook.
+// Use current route IDs for entries that were renamed during review.
+const FRONTEND_PATTERN_IDS = new Set([
+  "presence-boundary",
+  "activity-record",
+  "inline-rationale",
+  "structured-finding",
+  "source-attribution",
+  "deferred-detail",
+  "certainty-boundary",
+  "details-dashboard",
+  "capability-manifest",
+  "credential-boundary",
+  "convergence-point",
+  "pre-action-handshake",
+  "assumption-surface",
+  "decision-record",
+  "review-as-dialogue",
+  "memory-commitment-review",
+  "disclosure-gradient",
+  "co-editing-surface",
+  "concurrent-workspace-awareness",
+  "authority-gradient",
+  "lineage-view",
+  "shared-cognitive-state",
+  "workshop-card",
+  "stream-of-thought",
+  "task-creation",
+  "task-assignment",
+  "priority-ranking",
+  "subtask-generation",
+  "follow-up",
+  "agent-memory",
+  "nx-consent",
+  "nx-proactive-suggestions",
+  "nx-action-plan",
+  "nx-chained-action",
+  "nx-structured-input",
+  "nx-inpainting",
+  "nx-branches",
+  "nx-searching-filtering",
+  "nx-autocomplete",
+  "nx-suggestions",
+  "nx-prompt-enhancer",
+  "nx-preview-output",
+  "nx-variations",
+  "nx-expand",
+  "nx-sample-response",
+  "nx-model-management",
+]);
+
+export function getV3FrontendPatterns() {
+  return getV3Patterns().filter(({ id }) => FRONTEND_PATTERN_IDS.has(id));
+}

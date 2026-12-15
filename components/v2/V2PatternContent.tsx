@@ -6,10 +6,12 @@ import { ChannelPreview } from "@/components/v2/ChannelPreview";
 import { PatternSectionNav } from "@/components/v2/PatternSectionNav";
 import { AuthoredSpec } from "@/components/v2/primitives";
 import { getV2Pattern } from "@/lib/v2/catalog";
-import { LEVEL_LABEL, LEVEL_ORDER } from "@/lib/v2/levels";
+import type { Pattern } from "@/lib/v2/types";
+import { CHANNEL_LABEL, LEVEL_LABEL, LEVEL_ORDER } from "@/lib/v2/levels";
 import { MODE_LABEL, getMode } from "@/lib/v2/modes";
-import { getHaxPrinciple, getPatternPrinciples } from "@/lib/v2/principles";
 import { SPEC_SLOT_LABEL, SPEC_SLOT_MEANING, SPEC_SLOT_ORDER, SPEC_SLOT_VAR } from "@/lib/v2/spec";
+import { getHaxPrinciple, getPatternPrinciples, type PatternPrinciples } from "@/lib/v2/principles";
+import { patterns as allPatterns } from "@/lib/v2/catalog";
 
 function FactRow({
   title,
@@ -26,102 +28,66 @@ function FactRow({
   );
 }
 
-function PrinciplesCallout({ patternId }: { patternId: string }) {
-  const assignment = getPatternPrinciples(patternId);
-  const connections = [assignment.primary, ...(assignment.secondary ? [assignment.secondary] : [])];
-
-  return (
-    <aside className="v2-pattern-principles" aria-label="Principles at work">
-      <div className="v2-pattern-principles__heading">
-        <span>Guiding principles</span>
-        <h3>Principles at work</h3>
-      </div>
-      <div className="v2-pattern-principles__list">
-        {connections.map(({ id, why }, index) => (
-          <div className="v2-pattern-principles__row" key={id}>
-            <span>{index === 0 ? "Primary" : "Also supports"}</span>
-            <div>
-              <Link href={`/v3/principles/${id}`}>{getHaxPrinciple(id).name} <span aria-hidden="true">↗</span></Link>
-              <p>{why}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </aside>
-  );
-}
-
-/** Shared, verified pattern page content used by both the V2 and V3 routes. */
-export function V2PatternContent({
-  id,
-  catalogHref = "/v2/patterns",
-  preview,
-}: {
-  id: string;
-  catalogHref?: string;
-  preview?: React.ReactNode;
-}) {
+/** Resolves a pattern from the V2 catalog for existing routes. */
+export function V2PatternContent({ id, catalogHref, interactionNavLabel, previewFirst }: { id: string; catalogHref?: string; interactionNavLabel?: string; previewFirst?: boolean }) {
   const pattern = getV2Pattern(id);
   if (!pattern) notFound();
+  return <PatternPageContent pattern={pattern} catalogHref={catalogHref} interactionNavLabel={interactionNavLabel} previewFirst={previewFirst} />;
+}
 
-  // Not-ready patterns are listed but not yet openable. Reaching one by direct
-  // URL shows a coming-soon state, not the half-finished full page.
-  if (!pattern.contentReady) {
-    return (
-      <main>
-        <header className="osh-hero">
-          <div className="osh-container py-9 sm:py-11">
-            <nav className="text-sm text-muted" aria-label="Breadcrumb">
-              <Link
-                href={catalogHref}
-                className="underline-offset-2 hover:underline"
-              >
-                Catalog
-              </Link>
-              <span className="px-2 text-faint">/</span>
-              <span className="text-subtle">{pattern.name}</span>
-            </nav>
-
-            <div className="mt-5">
-              <span className="v2-tag v2-tag--soon">Coming soon</span>
-            </div>
-            <h1 className="mt-3 text-3xl font-semibold text-ink sm:text-4xl">
-              {pattern.name}
-            </h1>
-            <p className="v2-lede mt-3">{pattern.summary}</p>
-          </div>
-        </header>
-
-        <div className="osh-container py-10 sm:py-12">
-          <div className="osh-card p-6 sm:p-7">
-            <h2 className="text-base font-semibold text-ink">
-              This pattern is still being written
-            </h2>
-            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-subtle">
-              It is in the catalog, but its behaviour spec and design are not
-              ready to show yet. Check back soon.
-            </p>
-            <PrinciplesCallout patternId={pattern.id} />
-            <Link
-              href={catalogHref}
-              className="v2-btn v2-btn--secondary mt-5"
-            >
-              Back to the catalog
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
+/** Shared layout for authored pattern pages. */
+export function PatternPageContent({
+  pattern,
+  catalogHref = "/v2/patterns",
+  preview,
+  modeDescription,
+  principles,
+  previewFirst = false,
+  relatedContent,
+  interactionNavLabel = "Interaction",
+  extraSections = [],
+}: {
+  pattern: Pattern;
+  catalogHref?: string;
+  preview?: React.ReactNode;
+  modeDescription?: string;
+  principles?: PatternPrinciples;
+  previewFirst?: boolean;
+  relatedContent?: React.ReactNode;
+  interactionNavLabel?: string;
+  extraSections?: { id: string; title: string; content: React.ReactNode }[];
+}) {
   const mode = getMode(pattern.mode.primary);
   const responses = pattern.responses ?? mode.responses;
+  const patternPrinciples = principles ?? getPatternPrinciples(pattern.id);
+  const principleConnections = [patternPrinciples.primary, patternPrinciples.secondary]
+    .filter((connection): connection is NonNullable<typeof connection> => Boolean(connection))
+    .map((connection) => ({ ...connection, principle: getHaxPrinciple(connection.id) }));
+  const relatedPatterns = allPatterns.flatMap((candidate) => {
+    if (candidate.id === pattern.id) return [];
+    const outgoing = pattern.composes_with.includes(candidate.id)
+      ? "Composes with"
+      : pattern.conflicts_with.includes(candidate.id)
+        ? "Conflicts with"
+        : null;
+    const incoming = candidate.composes_with.includes(pattern.id)
+      ? "Composes with"
+      : candidate.conflicts_with.includes(pattern.id)
+        ? "Conflicts with"
+        : null;
+    const relationship = outgoing ?? incoming;
+    return relationship ? [{ pattern: candidate, relationship }] : [];
+  });
   const sectionNav = [
-    ...(pattern.whatItSolves ? [{ id: "overview", label: "Overview" }] : []),
-    ...(pattern.interactionModel || pattern.interactionSteps?.length ? [{ id: "interaction", label: "Interaction" }] : []),
+    ...(previewFirst ? [{ id: "preview", label: "How it looks" }] : []),
+    { id: "overview", label: "What it solves" },
+    { id: "interaction", label: interactionNavLabel },
     { id: "dimensions", label: "Who is involved" },
     { id: "behavior-spec", label: "Behavior spec" },
-    { id: "preview", label: "How it looks" },
+    ...(!previewFirst ? [{ id: "preview", label: "How it looks" }] : []),
+    { id: "principles", label: "Guiding principles" },
+    { id: "related-patterns", label: "Related patterns" },
+    ...extraSections.map(({ id, title }) => ({ id, label: title })),
   ];
 
   return (
@@ -134,23 +100,17 @@ export function V2PatternContent({
               href={catalogHref}
               className="underline-offset-2 hover:underline"
             >
-              Catalog
+              Pattern library
             </Link>
             <span className="px-2 text-faint">/</span>
             <span className="text-subtle">{pattern.name}</span>
           </nav>
 
-          <div className="v2-pattern-hero__grid">
+          <div className="v2-pattern-hero__grid v2-pattern-hero__grid--manifest">
             <div className="v2-pattern-hero__copy">
               <p className="v2-pattern-hero__eyebrow">Interaction pattern</p>
-              <h1>{pattern.name}</h1>
+              <h1 className="v3-pattern-page-title">{pattern.name}</h1>
               <p className="v2-pattern-hero__summary">{pattern.summary}</p>
-            </div>
-            <div className="v2-pattern-hero__art" aria-hidden="true">
-              <span className="v2-pattern-hero__orb v2-pattern-hero__orb--one" />
-              <span className="v2-pattern-hero__orb v2-pattern-hero__orb--two" />
-              <span className="v2-pattern-hero__glass" />
-              <span className="v2-pattern-hero__spark" />
             </div>
           </div>
         </div>
@@ -159,42 +119,44 @@ export function V2PatternContent({
       <PatternSectionNav items={sectionNav} />
 
       <div className="osh-container v2-pattern-page">
-        {pattern.whatItSolves ? (
-          <section
-            id="overview"
-            className="v2-pattern-prose v2-pattern-prose--outcome"
-          >
-            <h2>What it solves</h2>
+        {previewFirst && <section id="preview" className="v2-pattern-preview"><h2 className="v3-pattern-section-title">How it looks</h2><div className="v2-pattern-preview__body"><Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>{preview ?? <ChannelPreview pattern={pattern} />}</Suspense></div></section>}
+        <section
+          id="overview"
+          className="v2-pattern-prose v2-pattern-prose--outcome"
+        >
+          <h2 className="v3-pattern-section-title">What it solves</h2>
+          {pattern.whatItSolves ? (
             <p>{pattern.whatItSolves}</p>
-            <PrinciplesCallout patternId={pattern.id} />
-          </section>
-        ) : null}
+          ) : (
+            <p className="v2-pattern-review-inline">Reader-facing description needs review.</p>
+          )}
+        </section>
 
-        {pattern.interactionModel || pattern.interactionSteps?.length ? (
-          <section
-            id="interaction"
-            className={pattern.interactionSteps?.length ? "v2-pattern-interaction" : "v2-pattern-prose"}
-          >
-            <h2>How the interaction works</h2>
-            {pattern.interactionSteps?.length ? (
-              <ol className="v2-pattern-interaction__steps">
-                {pattern.interactionSteps.map((step, index) => (
-                  <li key={step.title}>
-                    <span className="v2-pattern-interaction__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p>{pattern.interactionModel}</p>
-            )}
-          </section>
-        ) : null}
+        <section
+          id="interaction"
+          className={pattern.interactionSteps?.length ? "v2-pattern-interaction" : "v2-pattern-prose"}
+        >
+          <h2 className="v3-pattern-section-title">How the interaction works</h2>
+          {pattern.interactionSteps?.length ? (
+            <ol className="v2-pattern-interaction__steps">
+              {pattern.interactionSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="v2-pattern-interaction__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          ) : pattern.interactionModel ? (
+            <p>{pattern.interactionModel}</p>
+          ) : (
+            <p className="v2-pattern-review-inline">Interaction sequence needs review.</p>
+          )}
+        </section>
 
         <section id="dimensions" className="v2-pattern-levels">
           <div className="v2-pattern-section-head">
-            <h2>Who is involved</h2>
+            <h2 className="v3-pattern-section-title">Who is involved</h2>
             <p>Where the pattern applies as agents and people take part.</p>
           </div>
           <ul className="v2-pattern-levels__grid">
@@ -230,7 +192,7 @@ export function V2PatternContent({
         </section>
 
         <section id="behavior-spec" className="v2-pattern-spec">
-          <h2>Behavior spec</h2>
+          <h2 className="v3-pattern-section-title">Behavior spec</h2>
           <AuthoredSpec pattern={pattern} />
           <details className="v2-pattern-spec__details">
             <summary>See triggers, actions, and spec parts</summary>
@@ -251,7 +213,9 @@ export function V2PatternContent({
                 </ul>
               </FactRow>
               <FactRow title="What the agent does">
-                {pattern.id === "disclosure-gradient" ? (
+                {modeDescription ? (
+                  <p>{modeDescription}</p>
+                ) : pattern.id === "disclosure-gradient" ? (
                   <p><b>Signals</b> the outcome first, then <b>explains</b> the rationale, agent handoffs, and full event trace as the operator asks for more. If the result or status changes during the incident, the summary updates while the deeper layers remain available for review.</p>
                 ) : pattern.id === "activity-record" ? (
                   <p>The agent signals observable progress by recording tool calls, assumptions, actions, results, and unresolved questions in time order. It explains shifts in its interpretation through the assumptions and outcomes it records; the live view stays brief while the completed record holds more detail.</p>
@@ -260,7 +224,7 @@ export function V2PatternContent({
                 ) : pattern.id === "capability-manifest" ? (
                   <p>The agent declares its capabilities and limits, then signals changes to its connection or availability.</p>
                 ) : pattern.id === "pre-action-handshake" ? (
-                  <p><b>Proposes</b> the next consequential action and <b>explains</b> the observation and interpretation behind it. It holds the action until a response arrives; a correction or new evidence updates the handoff and requires a fresh decision.</p>
+                  <p><b>Proposes</b> one action or a choice of available actions and <b>explains</b> the context and consequences. It holds the action until a response arrives; a correction or new evidence updates the handoff and requires a fresh decision.</p>
                 ) : pattern.id === "deferred-detail" ? (
                   <p>The agent signals what each phase can decide, what remains open and why, and which new evidence makes the next decision possible. It updates the gate and owner when responsibility moves to another phase.</p>
                 ) : pattern.id === "lineage-view" ? (
@@ -285,7 +249,7 @@ export function V2PatternContent({
                 ) : pattern.id === "capability-manifest" ? (
                   <p>Check what is available, seek approval for a pending capability, or adjust the agent&apos;s access in settings.</p>
                 ) : pattern.id === "pre-action-handshake" ? (
-                  <p>Consent to the proposal, correct the agent&apos;s interpretation or plan, decline the action, or defer it while gathering more evidence.</p>
+                  <p>Review the proposal or select an available action, then authorize it, correct the plan, decline, or defer. Selecting an option alone does not authorize it. The preview records these decisions locally without performing production actions.</p>
                 ) : pattern.id === "deferred-detail" ? (
                   <p>See why a decision is still open, inspect the evidence that unlocks it, and decide whether the next phase can begin.</p>
                 ) : pattern.id === "lineage-view" ? (
@@ -302,52 +266,91 @@ export function V2PatternContent({
                   </div>
                 )}
               </FactRow>
-              {pattern.id === "review-as-dialogue" ? (
-                <FactRow title="Adjacent patterns">
-                  <ul>
-                    <li><b>Co-editing Surface:</b> edits and comments live in the shared artifact; this pattern handles the review turn and resulting revision.</li>
-                    <li><b>Pre-Action Handshake:</b> holds a consequential action until a decision; use it when a reviewed draft is about to trigger that action.</li>
-                    <li><b>Decision Record:</b> preserves the rationale when an action is committed; it does not run the feedback loop.</li>
-                  </ul>
-                </FactRow>
-              ) : null}
             </div>
           </details>
         </section>
 
-        <section id="preview" className="v2-pattern-preview">
-          <h2>How it looks</h2>
-          <p className="v2-pattern-preview__intro">
-            {pattern.id === "activity-record"
-              ? "Follow the same incident history in the agent conversation or the shared run view. The controls in this example expand entries and let you answer its open question."
-              : pattern.id === "presence-boundary"
-              ? "Explore the same boundary in a conversation, an operations workspace, and an agent-readable signal."
-              : pattern.id === "capability-manifest"
-              ? "Explore the manifest in setup, conversation, and an agent-readable signal."
-              : pattern.id === "pre-action-handshake"
-                ? "Review the Reliability agent’s incident evidence and proposed rollback in its conversation. Try each response to see how the pending handoff changes."
-              : pattern.id === "deferred-detail"
-                ? "Follow one capacity decision through evaluation, pilot, and rollout. Select a phase to see what was known, what had to wait, and which evidence unlocked the next gate."
-              : pattern.id === "authority-gradient"
-                ? "Set autonomy by workflow in Settings, then see the operator decision when a boundary is reached in Chat."
-                : pattern.id === "disclosure-gradient"
-                  ? "Follow the same Payments API incident in the agent’s chat turn or its shared incident workspace. Open each layer to reveal more of the result’s rationale and history."
-              : pattern.id === "lineage-view"
-                ? "See why a warehouse recount challenges the Inventory agent’s stock count, then review the sale decisions and draft that rely on it. Select an item to trace its path."
-              : pattern.id === "co-editing-surface"
-                ? "Edit or comment on the Incident agent’s restart-plan document in the conversation or shared workspace. Then ask the Reliability agent to continue."
-              : pattern.id === "certainty-boundary"
-                ? "Inspect the same workflow as a settings map or structured state signal. Select a step to see how it runs and where review happens."
-              : pattern.id === "review-as-dialogue"
-                ? "Review the Marketing agent’s launch email. Decline with a reason, answer its clarification, and inspect the revised draft; the controls simulate this conversation locally."
-              : "Explore the exchange in each place it can appear."}
-          </p>
+        {!previewFirst && <section id="preview" className="v2-pattern-preview">
+          <h2 className="v3-pattern-section-title">How it looks</h2>
           <div className="v2-pattern-preview__body">
             <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
               {preview ?? <ChannelPreview pattern={pattern} />}
             </Suspense>
           </div>
+        </section>}
+
+        <section id="principles" className="v2-pattern-prose">
+          <h2 className="v3-pattern-section-title">Guiding principles</h2>
+          {catalogHref.startsWith("/v3/") ? (
+            <div className="v3-pattern-principles">
+              {principleConnections.map(({ id, why, principle }, index) => (
+                <div className="v3-pattern-principles__row" key={id}>
+                  <span className="v3-pattern-principles__relation">{index === 0 ? "Primary" : "Also supports"}</span>
+                  <div>
+                    <Link href={`/v3/principles/${id}`}>{principle.name} <span aria-hidden="true">↗</span></Link>
+                    <p>{why}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="v2-pattern-principles v2-pattern-principles--compact">
+              <div className="v2-pattern-principles__heading">
+                <span>Pattern fit</span>
+                <h3>What this pattern supports</h3>
+              </div>
+              <div className="v2-pattern-principles__list">
+                {principleConnections.map(({ id, why, principle }, index) => (
+                  <div className="v2-pattern-principles__row" key={id}>
+                    <span>{index === 0 ? "Primary" : "Supporting"}</span>
+                    <div>
+                      <strong>{principle.name}</strong>
+                      <p>{why}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
+
+        <section id="related-patterns" className="v2-pattern-prose">
+          <h2 className="v3-pattern-section-title">Related patterns</h2>
+          {relatedContent ?? (relatedPatterns.length ? (
+            catalogHref.startsWith("/v3/") ? (
+              <div className="v3-pattern-related">
+                {relatedPatterns.map(({ pattern: related, relationship }) => (
+                  <Link key={related.id} href={`${catalogHref}/${related.id}`}>
+                    {related.name}<span aria-hidden="true"> ↗</span>
+                    <small>{relationship} · {related.summary}</small>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="v2-pattern-related">
+                <ul>
+                  {relatedPatterns.map(({ pattern: related, relationship }) => (
+                    <li key={related.id}>
+                      <Link href={`${catalogHref}/${related.id}`}>
+                        {related.name} <span>{relationship}</span>
+                        <p>{related.summary}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          ) : (
+            <p>No directly linked patterns are documented yet.</p>
+          ))}
+        </section>
+
+        {extraSections.map(({ id, title, content }) => (
+          <section key={id} id={id} className="v2-pattern-prose">
+            <h2 className="v3-pattern-section-title">{title}</h2>
+            {content}
+          </section>
+        ))}
       </div>
     </main>
   );

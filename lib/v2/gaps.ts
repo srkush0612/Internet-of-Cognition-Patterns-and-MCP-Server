@@ -156,10 +156,6 @@ export const NO_DESIGN_YET: Array<{ id: string; note: string }> = [
     id: "concurrent-workspace-awareness",
     note: "A research pattern with no reference design.",
   },
-  {
-    id: "decision-record",
-    note: "Proposed Commits, the open state, was never drawn, only the sealed one was.",
-  },
 ];
 
 export function modeGapLabel(mode: Mode): string {

@@ -2,9 +2,8 @@
 
 /**
  * Authored, pattern-specific previews for the seven new agentic patterns.
- * Each depicts the pattern in context and uses only the `--p-*` theme tokens
- * from `.v3-preview[data-theme="..."]`, so the shadcn / Material toggle on
- * the pattern detail page switches every preview under one mechanism.
+ * Each depicts the pattern in context and uses the shared `--p-*` preview
+ * tokens defined by the HAX surface styles.
  *
  * Previews here are illustrative, not real UI. Copy, agents, and situations
  * echo the authored example on each pattern's detail page so the two agree.

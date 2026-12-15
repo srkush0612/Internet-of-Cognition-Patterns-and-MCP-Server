@@ -1,0 +1,90 @@
+.bc-stage {
+  padding: clamp(.65rem, 3vw, 1.5rem);
+  border: 1px solid var(--sh-border);
+  border-radius: .9rem;
+  background: color-mix(in srgb, var(--sh-primary) 5%, var(--sh-background));
+  color: var(--sh-foreground);
+  font-size: .875rem;
+  line-height: 1.55;
+  container-type: inline-size;
+}
+.bc-app { overflow: hidden; border: 1px solid var(--sh-border); border-radius: .75rem; background: var(--sh-card); }
+.bc-header, .bc-viewer-head { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding: .75rem 1rem; border-bottom: 1px solid var(--sh-border); background: var(--sh-card); }
+.bc-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid color-mix(in srgb, var(--sh-primary) 24%, var(--sh-border));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sh-primary) 12%, var(--sh-card));
+}
+.bc-stage small, .bc-count, .bc-stage legend, .bc-paper dt { color: var(--sh-muted-foreground); font-size: .75rem; }
+.bc-stage small { display: block; }
+.bc-count { margin-inline-start: auto; }
+.bc-workspace { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+.bc-thread { display: grid; gap: 1rem; padding: 1rem; }
+.bc-reply { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .6rem; }
+.bc-reply p { margin: .25rem 0 .7rem; }
+.bc-viewer { min-width: 0; border-inline-start: 1px solid var(--sh-border); background: var(--sh-secondary); }
+.bc-paper { margin: .85rem; padding: .85rem; border: 1px solid var(--sh-border); border-radius: .55rem; background: var(--sh-card); }
+.bc-paper h3 { margin: .9rem 0 .45rem; font-size: 1rem; }
+.bc-paper p { margin: .5rem 0 0; }
+.bc-paper dl { margin: 0; }
+.bc-paper dl > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .4rem; padding: .3rem 0; border-bottom: 1px solid var(--sh-border); }
+.bc-paper dd { margin: 0; font-weight: 600; }
+.bc-options { display: grid; min-width: 0; gap: .4rem; padding: 0; border: 0; margin: .7rem 0 0; }
+.bc-options legend { margin-bottom: .35rem; }
+.bc-stage button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--sh-border);
+  border-radius: .45rem;
+  background: var(--sh-card);
+  color: var(--sh-foreground);
+  font: inherit;
+  font-size: .75rem;
+  text-align: start;
+  cursor: pointer;
+}
+.bc-stage button:focus-visible, .bc-stage textarea:focus-visible { outline: 2px solid var(--sh-ring); outline-offset: 2px; }
+.bc-stage button:disabled { opacity: .5; cursor: default; }
+.bc-options button { display: grid; gap: .1rem; }
+.bc-options button:hover { border-color: var(--sh-primary); }
+.bc-rules { padding: .75rem; border: 1px solid var(--sh-border); border-radius: .55rem; background: color-mix(in srgb, var(--sh-primary) 7%, var(--sh-card)); }
+.bc-rules ul { padding-inline-start: 1.15rem; margin: .45rem 0 .75rem; overflow-wrap: anywhere; }
+.bc-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.bc-stage .bc-primary { background: var(--sh-primary); color: var(--sh-primary-foreground); border-color: var(--sh-primary); }
+.bc-rules form { margin-top: .5rem; }
+.bc-rules textarea { display: block; width: 100%; margin: .3rem 0 .45rem; padding: .5rem; border: 1px solid var(--sh-border); border-radius: .35rem; background: var(--sh-card); color: var(--sh-foreground); font: inherit; font-size: 1rem; }
+.bc-stage .bc-mobile { display: none; }
+@container (max-width: 35rem) {
+  .bc-workspace { grid-template-columns: 1fr; }
+  .bc-viewer { display: none; border-inline-start: 0; }
+  .bc-stage .bc-mobile { display: inline-flex; }
+  .bc-app[data-sample-open="true"] .bc-viewer { display: block; }
+  .bc-app[data-sample-open="true"] .bc-thread { display: none; }
+}
+.bc-stage .bc-link {
+  padding-inline: .25rem;
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.bc-queue { max-block-size: 24rem; overflow: auto; }
+.bc-queue:focus-visible { outline: 2px solid var(--sh-ring); outline-offset: -2px; }
+.bc-queue table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .75rem; }
+.bc-queue th, .bc-queue td {
+  padding: .55rem .6rem;
+  border-bottom: 1px solid var(--sh-border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.bc-queue th:first-child { width: 48%; }
+.bc-queue thead th { position: sticky; top: 0; background: var(--sh-card); }
+.bc-queue tbody th { font-weight: 600; }

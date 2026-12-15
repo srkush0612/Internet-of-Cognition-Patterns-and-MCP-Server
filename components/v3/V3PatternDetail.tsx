@@ -1,74 +1,87 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import {
-  AUDIENCE_LABEL,
-  CHANNEL_LABEL,
-  LEVEL_LABEL,
-  LEVEL_ORDER,
-  LEVEL_SHAPE,
-} from "@/lib/v2/levels";
+import { LEVEL_LABEL, LEVEL_ORDER } from "@/lib/v2/levels";
 import type { Pattern } from "@/lib/v2/types";
+import { AuthoredSpec } from "@/components/v2/primitives";
+import { SPEC_SLOT_LABEL, SPEC_SLOT_MEANING, SPEC_SLOT_ORDER, SPEC_SLOT_VAR } from "@/lib/v2/spec";
+import { MODE_LABEL, getMode } from "@/lib/v2/modes";
+import { Check } from "lucide-react";
 import { getHaxPrinciple } from "@/lib/v2/principles";
 import type { PatternPrinciples } from "@/lib/v2/principles";
-import {
-  NUCLEUX_CLUSTER_LABEL,
-  NUCLEUX_STAGE_LABEL,
-  type NucleuxCluster,
-  type NucleuxStage,
-} from "@/lib/v3/catalog";
 import { getNewAgenticPreview } from "./NewAgenticPreviews";
+import { PatternSectionNav } from "@/components/v2/PatternSectionNav";
+import { V3AuthoredPatternPreview } from "@/components/v3/V3AuthoredPatternPreview";
+import { PATTERN_REMOVAL_PROPOSALS } from "@/lib/v3/removal-proposals";
 
-type Theme = "shadcn" | "material";
 
 type Props = {
   pattern: Pattern;
-  stage: NucleuxStage;
-  cluster: NucleuxCluster;
   principles?: PatternPrinciples;
+  relatedPatterns?: { id: string; name: string; summary: string }[];
 };
 
-export function V3PatternDetail({ pattern, stage, cluster, principles }: Props) {
-  const [theme, setTheme] = useState<Theme>("shadcn");
+export function V3PatternDetail({ pattern, principles, relatedPatterns = [] }: Props) {
+  const reviewFlags = [
+    pattern.contentReady === false ? "Pattern content needs review" : null,
+    !pattern.whatItSolves ? "Reader-facing description needs review" : null,
+    !pattern.interactionSteps || pattern.interactionSteps.length !== 3 ? "Interaction sequence needs review" : null,
+    !getNewAgenticPreview(pattern.id) && !["nx-inpainting", "nx-branches", "nx-searching-filtering", "nx-autocomplete", "nx-prompt-enhancer", "nx-preview-output", "nx-variations", "nx-transform"].includes(pattern.id) ? "Pattern-specific preview needs review" : null,
+    !principles ? "Guiding-principle mapping needs review" : null,
+    relatedPatterns.length === 0 ? "Related-pattern links need review" : null,
+  ].filter((flag): flag is string => Boolean(flag));
   return (
     <div className="v3-pattern-detail">
-      <Hero pattern={pattern} stage={stage} cluster={cluster} />
-      {pattern.whatItSolves && (
-        <Section id="what" title="What it solves">
-          <p className="v3-pattern-detail__lede">{pattern.whatItSolves}</p>
-        </Section>
-      )}
-      {pattern.interactionSteps && pattern.interactionSteps.length > 0 && (
-        <Section id="interaction" title="How the interaction works">
-          <ol className="v3-pattern-detail__steps">
+      <Hero pattern={pattern} />
+      <PatternSectionNav items={[
+        { id: "pattern-preview", label: "How it looks" },
+        { id: "pattern-what", label: "What it solves" },
+        { id: "pattern-interaction", label: "How the interaction works" },
+        { id: "pattern-who", label: "Who is involved" },
+        { id: "pattern-spec", label: "Behavior spec" },
+        { id: "pattern-principles", label: "Guiding principles" },
+        { id: "pattern-related", label: "Related patterns" },
+      ]} />
+      <Section id="preview" title="How it looks">
+        {PATTERN_REMOVAL_PROPOSALS[pattern.id] && <aside className="v3-pattern-review" aria-label="Removal status"><strong className="v3-pattern-card__badge v3-pattern-card__badge--merge">To remove</strong><span>{PATTERN_REMOVAL_PROPOSALS[pattern.id]}</span></aside>}
+        <V3AuthoredPatternPreview pattern={pattern} />
+      </Section>
+      <Section id="what" title="What it solves">
+        <p className={pattern.whatItSolves ? "v3-pattern-detail__lede" : "v3-pattern-detail__note"}>
+          {pattern.whatItSolves || "Reader-facing description needs review."}
+        </p>
+      </Section>
+      <Section id="interaction" title="How the interaction works">
+        {pattern.interactionSteps && pattern.interactionSteps.length > 0 ? (
+          <ol className="v2-pattern-interaction__steps v3-pattern-detail__steps">
             {pattern.interactionSteps.map((step, index) => (
               <li key={step.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span className="v2-pattern-interaction__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </li>
             ))}
           </ol>
-        </Section>
-      )}
+        ) : <p className="v3-pattern-detail__note">Interaction sequence needs review.</p>}
+      </Section>
       <Section id="who" title="Who is involved">
         <DimensionTable pattern={pattern} />
       </Section>
       <Section id="spec" title="Behavior spec">
         <BehaviorSpec pattern={pattern} />
       </Section>
-      {principles && (
-        <Section id="principles" title="Principles at work">
+      <Section id="principles" title="Guiding principles">
+        {principles ? (
           <PrinciplesCallout principles={principles} />
-        </Section>
-      )}
-      <Section id="preview" title="How it looks">
-        <ThemedPreview
-          pattern={pattern}
-          theme={theme}
-          onChange={setTheme}
-        />
+        ) : <p className="v3-pattern-detail__note">Guiding-principle mapping needs review.</p>}
+      </Section>
+      <Section id="related" title="Related patterns">
+        {relatedPatterns.length ? (
+          <div className="v3-pattern-related">
+            {relatedPatterns.map((related) => <Link key={related.id} href={`/v3/patterns/${related.id}`}>{related.name}<span aria-hidden="true"> ↗</span><small>{related.summary}</small></Link>)}
+          </div>
+        ) : <p className="v3-pattern-detail__note">Related-pattern links need review.</p>}
+        {reviewFlags.length > 0 && <aside className="v3-pattern-review"><strong>Review needed</strong><ul>{reviewFlags.map((flag) => <li key={flag}>{flag}</li>)}</ul></aside>}
       </Section>
     </div>
   );
@@ -76,31 +89,15 @@ export function V3PatternDetail({ pattern, stage, cluster, principles }: Props) 
 
 function Hero({
   pattern,
-  stage,
-  cluster,
 }: {
   pattern: Pattern;
-  stage: NucleuxStage;
-  cluster: NucleuxCluster;
 }) {
   return (
     <header className="v3-pattern-detail__hero">
-      <div className="v3-pattern-detail__crumb">
-        <Link href="/v3/patterns">Pattern library</Link>
-        <span aria-hidden="true">·</span>
-        <span>{NUCLEUX_STAGE_LABEL[stage]}</span>
-        <span aria-hidden="true">·</span>
-        <span>{NUCLEUX_CLUSTER_LABEL[cluster]}</span>
-      </div>
-      <h1>{pattern.name}</h1>
+      <div className="v3-pattern-detail__crumb"><Link href="/v3/patterns">Pattern library</Link><span aria-hidden="true">/</span><span>{pattern.name}</span></div>
+      <p className="v3-pattern-detail__eyebrow">Interaction pattern</p>
+      <h1 className="v3-pattern-page-title">{pattern.name}</h1>
       <p className="v3-pattern-detail__summary">{pattern.summary}</p>
-      {pattern.factChips && pattern.factChips.length > 0 && (
-        <ul className="v3-pattern-detail__chips">
-          {pattern.factChips.map((chip) => (
-            <li key={chip}>{chip}</li>
-          ))}
-        </ul>
-      )}
     </header>
   );
 }
@@ -120,7 +117,7 @@ function Section({
       id={`pattern-${id}`}
       aria-labelledby={`pattern-${id}-title`}
     >
-      <h2 id={`pattern-${id}-title`}>{title}</h2>
+      <h2 className="v3-pattern-section-title" id={`pattern-${id}-title`}>{title}</h2>
       {children}
     </section>
   );
@@ -128,103 +125,88 @@ function Section({
 
 function DimensionTable({ pattern }: { pattern: Pattern }) {
   return (
-    <div className="v3-dimension-table" role="table">
+    <ul className="v2-pattern-levels__grid v3-pattern-dimension-table">
       {LEVEL_ORDER.map((level) => {
         const note = pattern.level.notes[level];
         const isPrimary = pattern.level.primary === level;
-        const shape = LEVEL_SHAPE[level];
         return (
-          <div
+          <li
             key={level}
             className="v3-dimension-table__row"
             data-active={note ? "true" : "false"}
             data-primary={isPrimary ? "true" : "false"}
-            role="row"
+            data-applies={note ? "true" : "false"}
           >
-            <div className="v3-dimension-table__label" role="cell">
-              <div className="v3-dimension-table__shape" aria-hidden="true">
-                {Array.from({ length: shape.agents }).map((_, i) => (
-                  <i key={`a${i}`} className="v3-agent" />
-                ))}
-                {Array.from({ length: shape.people }).map((_, i) => (
-                  <i key={`p${i}`} className="v3-person" />
-                ))}
-              </div>
-              <div>
-                <strong>{LEVEL_LABEL[level]}</strong>
-                {isPrimary && <span className="v3-dimension-table__tag">Primary</span>}
-              </div>
+            <span className="v2-pattern-levels__check" aria-hidden="true">
+              {note ? <Check size={16} strokeWidth={2.5} /> : null}
+            </span>
+            <div>
+              <h3>{LEVEL_LABEL[level]}{isPrimary ? <span> · primary setting</span> : null}</h3>
+              {note ? <span className="sr-only">Applies. </span> : null}
+              <p>{note || "Does not apply here."}</p>
             </div>
-            <div className="v3-dimension-table__note" role="cell">
-              {note ? <p>{note}</p> : <p className="v3-dimension-table__empty">Not applicable.</p>}
-            </div>
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
 
 function BehaviorSpec({ pattern }: { pattern: Pattern }) {
   return (
-    <div className="v3-pattern-spec">
-      <p className="v3-pattern-spec__sentence">{pattern.spec}</p>
-      <dl className="v3-pattern-spec__facts">
-        {pattern.triggers.length > 0 && (
-          <SpecFact label="When">
-            <ul>
-              {pattern.triggers.map((trigger) => (
-                <li key={trigger}>{trigger}</li>
-              ))}
-            </ul>
-          </SpecFact>
-        )}
-        <SpecFact label="Mode">
-          <p>
-            {pattern.mode.primary}
-            {pattern.mode.secondary ? ` · also ${pattern.mode.secondary}` : ""}
-          </p>
-        </SpecFact>
-        <SpecFact label="Audience">
-          <p>
-            {pattern.audience.map((item) => AUDIENCE_LABEL[item]).join(", ")}
-          </p>
-        </SpecFact>
-        <SpecFact label="Channels">
-          <p>
-            {pattern.channels.map((item) => CHANNEL_LABEL[item]).join(", ")}
-          </p>
-        </SpecFact>
-        {pattern.responses && pattern.responses.length > 0 && (
-          <SpecFact label="Responses">
-            <ul className="v3-pattern-spec__responses">
-              {pattern.responses.map((reply) => (
-                <li key={reply}>{reply}</li>
-              ))}
-            </ul>
-          </SpecFact>
-        )}
-      </dl>
+    <div className="v2 v2-pattern-spec v3-authored-pattern-spec">
+      <AuthoredSpec pattern={pattern} />
+      <details className="v2-pattern-spec__details">
+        <summary>See triggers, actions, and spec parts</summary>
+        <ul className="v2-pattern-slot-legend" aria-label="Behavior spec parts">
+          {SPEC_SLOT_ORDER.map((slot) => (
+            <li key={slot} style={{ borderColor: `var(${SPEC_SLOT_VAR[slot]})` }}>
+              <strong style={{ color: `var(${SPEC_SLOT_VAR[slot]})` }}>{SPEC_SLOT_LABEL[slot]}</strong>
+              <span>{SPEC_SLOT_MEANING[slot]}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="v2-pattern-facts">
+          <FactRow title="When it happens">
+            <ul>{pattern.triggers.map((trigger) => <li key={trigger}>{trigger}</li>)}</ul>
+          </FactRow>
+          <FactRow title="What the agent does">
+            <p><strong>{MODE_LABEL[pattern.mode.primary]}</strong> — {agentActionDescription(pattern)}</p>
+            {pattern.mode.secondary && <p><strong>Also {MODE_LABEL[pattern.mode.secondary].toLowerCase()}:</strong> {getMode(pattern.mode.secondary).definition}</p>}
+          </FactRow>
+          <FactRow title="What the receiver can do">
+            <ul>{(pattern.responses ?? getMode(pattern.mode.primary).responses).map((reply) => <li key={reply}>{reply}</li>)}</ul>
+          </FactRow>
+        </div>
+      </details>
     </div>
   );
 }
 
-function SpecFact({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function FactRow({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="v3-pattern-spec__fact">
-      <dt>{label}</dt>
-      <dd>{children}</dd>
+    <div className="v2-pattern-fact">
+      <h3>{title}</h3>
+      <div>{children}</div>
     </div>
   );
 }
 
-function PrinciplesCallout({ principles }: { principles: PatternPrinciples }) {
+function agentActionDescription(pattern: Pattern): string {
+  const specific: Record<string, string> = {
+    "nx-transform": "Proposes a new format based on existing content and leaves the person to review and refine it.",
+    "nx-variations": "Offers versions of the same output and can generate another on request, leaving the person to compare, choose, and edit one.",
+    "nx-preview-output": "Proposes a sample of the requested output, then waits for a decision before generating the rest.",
+    "nx-inpainting": "Proposes a change to the selected content and identifies the affected area. A specialist contributor is named when involved.",
+    "nx-branches": "Proposes approaches and develops the selected path while keeping its assumptions and outputs separate.",
+    "nx-searching-filtering": "Proposes explicit criteria inferred from the search and passes them with the results when another agent uses them.",
+    "nx-autocomplete": "Proposes a continuation based on the person’s input and available context, leaving it to the person to accept or ignore.",
+    "nx-prompt-enhancer": "Proposes a revised request and identifies its additions, leaving it to the person to decide what to send.",
+  };
+  return specific[pattern.id] ?? getMode(pattern.mode.primary).definition;
+}
+
+export function PrinciplesCallout({ principles }: { principles: PatternPrinciples }) {
   const items = [
     { ...principles.primary, relation: "Primary" as const },
     ...(principles.secondary ? [{ ...principles.secondary, relation: "Also supports" as const }] : []),
@@ -245,89 +227,6 @@ function PrinciplesCallout({ principles }: { principles: PatternPrinciples }) {
           </div>
         );
       })}
-    </div>
-  );
-}
-
-function ThemedPreview({
-  pattern,
-  theme,
-  onChange,
-}: {
-  pattern: Pattern;
-  theme: Theme;
-  onChange: (theme: Theme) => void;
-}) {
-  const authored = getNewAgenticPreview(pattern.id) !== null;
-  return (
-    <div className="v3-themed-preview">
-      <div className="v3-theme-toggle" role="radiogroup" aria-label="Preview theme">
-        <button
-          type="button"
-          role="radio"
-          aria-checked={theme === "shadcn"}
-          onClick={() => onChange("shadcn")}
-        >
-          shadcn
-        </button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked={theme === "material"}
-          onClick={() => onChange("material")}
-        >
-          Material
-        </button>
-      </div>
-      <div className="v3-preview" data-theme={theme}>
-        <PreviewFrame pattern={pattern} />
-      </div>
-      {!authored && (
-        <p className="v3-pattern-detail__note">
-          A generic preview rendered in two theme systems. A pattern-specific preview,
-          with the authored UI for this exchange, is coming next.
-        </p>
-      )}
-    </div>
-  );
-}
-
-function PreviewFrame({ pattern }: { pattern: Pattern }) {
-  const AuthoredPreview = getNewAgenticPreview(pattern.id);
-  if (AuthoredPreview) {
-    return (
-      <div className="v3-preview__authored">
-        <AuthoredPreview />
-      </div>
-    );
-  }
-  return (
-    <div className="v3-preview__frame">
-      <div className="v3-preview__bar">
-        <span className="v3-preview__avatar">A</span>
-        <strong>{pattern.name}</strong>
-        <span className="v3-preview__status">active</span>
-      </div>
-      <div className="v3-preview__body">
-        {pattern.example && (
-          <div className="v3-preview__scene">
-            <p className="v3-preview__kicker">Example moment</p>
-            <p>{pattern.example}</p>
-          </div>
-        )}
-        {pattern.responses && pattern.responses.length > 0 && (
-          <div className="v3-preview__responses">
-            <p className="v3-preview__kicker">What the receiver can do</p>
-            <div>
-              {pattern.responses.map((reply, index) => (
-                <button type="button" key={reply} data-primary={index === 0}>
-                  {reply}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
     </div>
   );
 }

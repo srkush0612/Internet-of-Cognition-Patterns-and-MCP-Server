@@ -11,12 +11,12 @@ import {
   buildComponentFromPattern,
   deepMerge,
   discoverComponents as discoverFromCore,
-  fetchComponent as fetchFromCore,
   getPatternRegistry,
   type ComponentDefinition,
   type ComponentMetadata,
 } from "@/lib/pattern-registry-core";
 import { patterns } from "@/lib/patterns";
+import { fetchKnowledgeRecord, mcpKnowledgeRecords } from "./mcp-knowledge-base";
 
 export type { ComponentDefinition, ComponentMetadata } from "@/lib/pattern-registry-core";
 
@@ -41,6 +41,19 @@ interface ComponentInstanceInternal {
 export type { ComponentInstanceInternal as ComponentInstance };
 
 const componentRegistry = getPatternRegistry();
+const discoveryRegistry = new Map(componentRegistry);
+for (const [slug, entry] of mcpKnowledgeRecords) {
+  const component = componentRegistry.get(slug);
+  discoveryRegistry.set(slug, component ? {
+    ...component,
+    metadata: {
+      ...component.metadata,
+      name: entry.metadata.name,
+      disposition: entry.metadata.disposition,
+      triggers: [...new Set([...component.metadata.triggers, ...entry.metadata.triggers])],
+    },
+  } : entry);
+}
 const instances: Map<string, ComponentInstanceInternal> = new Map();
 const installations: Map<string, Installation[]> = new Map();
 
@@ -61,11 +74,11 @@ export function discoverComponents(
   query: string,
   _context?: Record<string, unknown>,
 ): ComponentMetadata[] {
-  return discoverFromCore(query);
+  return discoverFromCore(query, discoveryRegistry.values());
 }
 
 export function fetchComponent(slug: string): ComponentDefinition | null {
-  return fetchFromCore(slug);
+  return discoveryRegistry.get(slug) ?? fetchKnowledgeRecord(slug) ?? null;
 }
 
 export function instantiateComponent(

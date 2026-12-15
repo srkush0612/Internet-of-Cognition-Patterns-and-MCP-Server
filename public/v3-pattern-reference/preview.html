@@ -14,7 +14,16 @@
       .section-block { padding: 0; border: 0; }
       .section-block__head { display: none; }
       #sec-example .example { min-height: 300px; border-radius: 14px; }
+      /* Keep the original pattern-specific content, with the same ambient
+         surface and depth as the interactive previews in the library. */
+      #sec-example .example {
+        background: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, #6366f1 12%, transparent), transparent 48%), radial-gradient(ellipse at 90% 100%, color-mix(in srgb, #8b9ef3 10%, transparent), transparent 45%), var(--ink-50);
+        border-color: color-mix(in srgb, #6366f1 14%, var(--border));
+      }
+      #sec-example .example::before { color: #514dc1; border-color: color-mix(in srgb, #6366f1 22%, var(--border)); background: color-mix(in srgb, #6366f1 7%, var(--surface)); }
+      .incx__stage-inner .tshell { border-radius: 14px; box-shadow: 0 16px 36px rgba(38, 35, 68, .10), 0 2px 8px rgba(38, 35, 68, .05); }
       #sec-placements .incx { padding: 2px 0 4px; }
+      html[data-template]:not([data-template=""]) .incx__controls { display: none !important; }
       html[data-view="live"] #sec-placements,
       html[data-view="context"] #sec-example { display: none !important; }
       @media (max-width: 680px) {
@@ -26,6 +35,8 @@
     <script>
       document.documentElement.dataset.view =
         new URLSearchParams(location.search).get("view") === "context" ? "context" : "live";
+      document.documentElement.dataset.template =
+        new URLSearchParams(location.search).get("template") || "";
     </script>
   </head>
   <body>

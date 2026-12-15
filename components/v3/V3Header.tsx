@@ -18,7 +18,7 @@ export function V3Header() {
     <header className="v3-hax-header">
       <div className="v3-container v3-hax-header__row">
         <Link href="/v3" className="v3-hax-mark" onClick={() => setOpen(false)} aria-label="HAX home">
-          <strong>HAX</strong><span>by Outshift Design</span>
+          <strong>HAX</strong>
         </Link>
 
         <nav className="v3-hax-header__links" aria-label="Main navigation">

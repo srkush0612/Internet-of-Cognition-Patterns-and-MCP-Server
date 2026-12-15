@@ -43,6 +43,9 @@ try {
 
   fs.writeFileSync(path.join(stageOutput, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/v3.html"><title>HAX</title><script>location.replace('/v3.html'+location.search+location.hash)</script></head><body><a href="/v3.html">Open HAX</a></body></html>`);
 
+  // Keep existing links to the merged pattern useful in the static preview.
+  fs.writeFileSync(path.join(stageOutput, "v3/patterns/nx-suggested-prompts.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/v3/patterns/nx-suggestions.html"><title>Suggestions | HAX</title><script>location.replace('/v3/patterns/nx-suggestions.html'+location.search+location.hash)</script></head><body><a href="/v3/patterns/nx-suggestions.html">Open Suggestions</a></body></html>`);
+
   // Reviewa serves HTML pages but not Next's client-side RSC payloads. A
   // capture-phase click handler makes internal V3 links load their HTML pages.
   const navigationScript = `<script id="reviewa-v3-navigation">(function(){document.addEventListener('click',function(event){if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!(event.target instanceof Element))return;var link=event.target.closest('a[href]');if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;var url=new URL(link.href,location.href);if(url.origin!==location.origin||!/^\\/v3(?:\\/|$)/.test(url.pathname))return;if(!url.pathname.endsWith('.html'))url.pathname=url.pathname.replace(/\\/$/,'')+'.html';event.preventDefault();event.stopImmediatePropagation();location.assign(url.href)},true)})();</script>`;

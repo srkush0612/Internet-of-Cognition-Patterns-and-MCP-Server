@@ -157,7 +157,7 @@ export function SpecSentence({
 /** The exact authored sentence, with its six behavior slots picked out. */
 export function AuthoredSpec({ pattern }: { pattern: Pattern }) {
   const parts = pattern.spec.match(
-    /^When (.*?), the agent (\w+) (to|with) (.*?) in (.*?), through (.*?), and expects (.*)\.$/,
+    /^When (.*?), the agent (\w+) (to|with|from) (.*?) in (.*?), through (.*?), and expects (.*)\.$/,
   );
   if (!parts) return <p className="v2-spec">{pattern.spec}</p>;
 

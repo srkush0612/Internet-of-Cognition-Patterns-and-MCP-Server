@@ -1,6 +1,30 @@
 .v3-v2-detail {
   flex: 1;
   min-width: 0;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-evidence: #6366f1;
+  --sh-primary: #6366f1;
+  --sh-primary-foreground: #ffffff;
+  --sh-ring: #6366f1;
+  --v2-primary: #6366f1;
+  --v2-primary-hover: #4f46e5;
+  --v2-on-primary: #ffffff;
+  --v2-glint-violet: #c4b5fd;
+  --v2-glint-cyan: #ddd6fe;
+}
+
+.v3-v2-detail .v2-pattern-page,
+.v3-v2-detail .v2-pattern-jump__inner {
+  width: min(100% - 3rem, 1200px);
+  max-width: 1200px;
+  padding-inline: 0;
+}
+.v3-v2-detail .v2-pattern-page { padding-inline: 0; }
+.v3-v2-detail .v2-pattern-hero__inner {
+  width: min(100% - 3rem, 1200px);
+  max-width: 1200px;
+  padding-inline: 0;
 }
 
 .v3-v2-detail .v2-pattern-jump {
@@ -13,149 +37,33 @@
 
 .v3-authored-preview {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   min-width: 0;
 }
 
-.v3-authored-preview > .v3-theme-toggle {
-  margin-bottom: .15rem;
+/* A quieter shared frame gives each example room to read as a real surface. */
+.v3-authored-preview .v2-preview {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sh-background) 75%, transparent);
 }
-
-/*
- * Each v2 authored preview renders in two theme systems by remapping the
- * token namespaces it reads from. The shadcn variant leans on the Open UI
- * SDK bridge (--sh-*), and inherits v2's Outshift --color-* palette for the
- * rest. The Material variant hits both namespaces, so the Material surface,
- * primary, and shape language reach every preview element, including the
- * ones that read --color-* or --radius-* directly, without changing any
- * v2 code.
- *
- * The Material 3 Light tokens below are taken from the system's reference
- * palette (surface #fef7ff, primary #6750a4, container #eaddff) and mapped
- * to v2's variable names so the chat bubble, connection dot, capability
- * chips, state signals, and preview chrome all shift to Material shape and
- * color together.
- */
-.v3-authored-preview[data-theme="shadcn"] {
-  --sh-background: #ffffff;
-  --sh-foreground: #09090b;
-  --sh-card: #ffffff;
-  --sh-card-foreground: #09090b;
-  --sh-popover: #ffffff;
-  --sh-popover-foreground: #09090b;
-  --sh-primary: #18181b;
-  --sh-primary-foreground: #fafafa;
-  --sh-secondary: #f4f4f5;
-  --sh-secondary-foreground: #18181b;
-  --sh-muted: #f4f4f5;
-  --sh-muted-foreground: #71717a;
-  --sh-accent-foreground: #18181b;
-  --sh-destructive: #ef4444;
-  --sh-success: #16a34a;
-  --sh-warning: #ea580c;
-  --sh-border: #e4e4e7;
-  --sh-input: #e4e4e7;
-  --sh-ring: #18181b;
-
-  --color-bg: #ffffff;
-  --color-text: #09090b;
-  --color-text-muted: #52525b;
-  --color-text-subtle: #3f3f46;
-  --color-text-faint: #a1a1aa;
-  --color-border: rgb(9 9 11 / 8%);
-  --color-border-medium: rgb(9 9 11 / 14%);
-  --color-border-soft: rgb(9 9 11 / 5%);
-  --color-surface: #ffffff;
-  --color-surface-sunken: #fafafa;
-  --color-hover: rgb(9 9 11 / 4%);
-  --color-shadow: rgb(9 9 11 / 8%);
-  --color-tag-bg: rgb(24 24 27 / 6%);
-  --color-tag-border: rgb(24 24 27 / 12%);
-  --color-tag-text: #18181b;
-  --color-accent: #18181b;
-  --color-accent-hover: #27272a;
-  --color-success: #16a34a;
-  --color-warning: #ea580c;
-  --color-danger: #ef4444;
-  --color-evidence: #6366f1;
-
-  --radius-card: 8px;
-  --radius-face: 8px;
-  --radius-mini: 6px;
-  --radius-control: 6px;
-  --radius-pill: 999px;
-}
-
-.v3-authored-preview[data-theme="material"] {
-  --sh-background: #fef7ff;
-  --sh-foreground: #1d1b20;
-  --sh-card: #fffbfe;
-  --sh-card-foreground: #1d1b20;
-  --sh-popover: #fffbfe;
-  --sh-popover-foreground: #1d1b20;
-  --sh-primary: #6750a4;
-  --sh-primary-foreground: #ffffff;
-  --sh-secondary: #e7e0ec;
-  --sh-secondary-foreground: #1d1b20;
-  --sh-muted: #e7e0ec;
-  --sh-muted-foreground: #49454f;
-  --sh-accent-foreground: #1d1b20;
-  --sh-destructive: #ba1a1a;
-  --sh-success: #006d3a;
-  --sh-warning: #8a5200;
-  --sh-border: #cac4d0;
-  --sh-input: #79747e;
-  --sh-ring: #6750a4;
-
-  --color-bg: #fef7ff;
-  --color-text: #1d1b20;
-  --color-text-muted: #49454f;
-  --color-text-subtle: #38363d;
-  --color-text-faint: #79747e;
-  --color-border: rgb(121 116 126 / 24%);
-  --color-border-medium: rgb(121 116 126 / 38%);
-  --color-border-soft: rgb(121 116 126 / 14%);
-  --color-surface: #fffbfe;
-  --color-surface-sunken: #f3edf7;
-  --color-hover: rgb(103 80 164 / 8%);
-  --color-shadow: rgb(29 27 32 / 14%);
-  --color-tag-bg: #eaddff;
-  --color-tag-border: #d0bcff;
-  --color-tag-text: #21005d;
-  --color-accent: #6750a4;
-  --color-accent-hover: #4f378b;
-  --color-success: #006d3a;
-  --color-warning: #8a5200;
-  --color-danger: #ba1a1a;
-  --color-evidence: #7d5260;
-
-  --radius-card: 16px;
-  --radius-face: 12px;
-  --radius-mini: 8px;
-  --radius-control: 8px;
-  --radius-pill: 999px;
-
-  /* The outer v2 preview surface mixes these glints into --sh-card. Shifting
-     them to Material tones makes the ambient gradient read as Material too,
-     rather than the Outshift "blown glass" tint. */
-  --v2-glint-violet: #d0bcff;
-  --v2-glint-cyan: #ccc2dc;
-  --v2-glass-1: #e6deff;
-  --v2-glass-2: #d0bcff;
-  --v2-glass-3: #b69df8;
-  --v2-spark-link: #7d5260;
-}
-
-/* Material preview chrome: soft elevation and warm surface across the
-   authored frames so the shape language reads as Material 3, not shadcn. */
-.v3-authored-preview[data-theme="material"] .v2-preview__frame,
-.v3-authored-preview[data-theme="material"] .v2-presence {
-  border-radius: var(--radius-card);
-  box-shadow:
-    0 1px 2px rgb(29 27 32 / 12%),
-    0 2px 6px rgb(29 27 32 / 8%);
-}
-
-.v3-authored-preview[data-theme="material"] .v2-preview__stage {
-  background: var(--color-surface-sunken);
+.v3-authored-preview {
+  --sh-background: var(--color-bg);
+  --sh-foreground: var(--color-text);
+  --sh-card: var(--color-surface);
+  --sh-card-foreground: var(--color-text);
+  --sh-popover: var(--color-surface);
+  --sh-popover-foreground: var(--color-text);
+  --sh-primary: var(--color-accent);
+  --sh-primary-foreground: var(--color-text);
+  --sh-secondary: var(--color-hover);
+  --sh-secondary-foreground: var(--color-text);
+  --sh-muted: var(--color-hover);
+  --sh-muted-foreground: var(--color-text-muted);
+  --sh-accent-foreground: var(--color-text);
+  --sh-destructive: var(--color-danger);
+  --sh-success: var(--color-success);
+  --sh-warning: var(--color-warning);
+  --sh-border: var(--color-border);
+  --sh-input: var(--color-border-medium);
+  --sh-ring: var(--color-accent);
 }

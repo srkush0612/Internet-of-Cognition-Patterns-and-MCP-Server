@@ -4,7 +4,7 @@ import { V3Header } from "@/components/v3/V3Header";
 import { V3HowStack } from "@/components/v3/V3HowStack";
 import { HAX_PRINCIPLES } from "@/lib/v2/principles";
 import { getPatternsForPrinciple } from "@/lib/v3/principle-catalog";
-import { getV3Patterns } from "@/lib/v3/catalog";
+import { getV3FrontendPatterns } from "@/lib/v3/frontend-catalog";
 import { HeroParticles } from "@/components/v2/HeroParticles";
 import { V3Comparison } from "@/components/v3/V3Comparison";
 import { V3Audience } from "@/components/v3/V3Audience";
@@ -36,7 +36,7 @@ const FEATURED_PATTERNS = [
 ] as const;
 
 export default function V3Homepage() {
-  const totalPatterns = getV3Patterns().length;
+  const totalPatterns = getV3FrontendPatterns().length;
   return (
     <div className="v3">
       <V3Header />

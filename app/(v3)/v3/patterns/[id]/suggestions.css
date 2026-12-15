@@ -1,0 +1,36 @@
+.v3-suggestions-stage { margin-top: 0; }
+.v3-suggestions-preview { overflow: hidden; border: 1px solid var(--sh-border); border-radius: var(--radius-face); background: var(--sh-background); color: var(--sh-foreground); box-shadow: 0 14px 36px color-mix(in srgb, var(--sh-foreground) 8%, transparent); }
+.v3-suggestions-preview p, .v3-suggestions-preview h3 { margin: 0; }
+.v3-suggestions-header { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: 1rem 1.25rem; border-bottom: 1px solid var(--sh-border); background: color-mix(in srgb, var(--sh-secondary) 42%, var(--sh-background)); }
+.v3-suggestions-header > div { display: grid; gap: .1rem; }
+.v3-suggestions-header strong, .v3-suggestions-answer strong { font-size: 14px; }
+.v3-suggestions-header > div span { color: var(--sh-muted-foreground); font-size: 12px; }
+.v3-suggestions-avatar { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: .7rem; color: var(--sh-primary); background: color-mix(in srgb, var(--sh-primary) 13%, var(--sh-background)); }
+.v3-suggestions-avatar--large { width: 2.8rem; height: 2.8rem; margin: 0 auto .85rem; border-radius: .9rem; }
+.v3-suggestions-ready { margin-left: auto; color: var(--sh-success); font-size: 12px; }
+.v3-suggestions-views { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--sh-border); }
+.v3-suggestions-views span, .v3-suggestions-options > span { color: var(--sh-muted-foreground); font-size: 12px; font-weight: 600; }
+.v3-suggestions-preview button { font: inherit; cursor: pointer; }
+.v3-suggestions-views button { padding: .35rem .65rem; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--sh-muted-foreground); font-size: 12px; }
+.v3-suggestions-views button[aria-pressed="true"] { border-color: var(--sh-border); background: var(--sh-secondary); color: var(--sh-foreground); }
+.v3-suggestions-thread { max-width: 48rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2rem); }
+.v3-suggestions-welcome { text-align: center; padding: 1.25rem 0 1.5rem; }
+.v3-suggestions-welcome h3 { font-size: clamp(17px, 2vw, 21px); }
+.v3-suggestions-welcome p { margin-top: .35rem; color: var(--sh-muted-foreground); font-size: 14px; }
+.v3-suggestions-answer { display: flex; align-items: flex-start; gap: .75rem; padding: .5rem 0 1.5rem; }
+.v3-suggestions-answer p { margin-top: .4rem; max-width: 39rem; color: var(--sh-foreground); font-size: 14px; line-height: 1.6; }
+.v3-suggestions-sent { width: fit-content; max-width: 100%; margin: 0 0 1rem auto; padding: .7rem .9rem; border-radius: .8rem .8rem .2rem .8rem; background: var(--sh-secondary); overflow-wrap: anywhere; }
+.v3-suggestions-sent span, .v3-suggestions-sent small { color: var(--sh-muted-foreground); font-size: 11px; }
+.v3-suggestions-sent p { margin: .15rem 0; font-size: 13px; }
+.v3-suggestions-options { display: grid; gap: .6rem; }
+.v3-suggestions-options > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.v3-suggestions-options button { padding: .55rem .75rem; border: 1px solid var(--sh-border); border-radius: .65rem; background: var(--sh-card); color: var(--sh-foreground); font-size: 12px; text-align: left; }
+.v3-suggestions-options button:hover { background: var(--sh-secondary); border-color: var(--sh-ring); }
+.v3-suggestions-composer { display: grid; gap: .4rem; margin-top: 1.25rem; }
+.v3-suggestions-composer label, .v3-suggestions-composer > p { color: var(--sh-muted-foreground); font-size: 12px; }
+.v3-suggestions-composer > div { display: flex; align-items: flex-end; gap: .6rem; padding: .55rem; border: 1px solid var(--sh-border); border-radius: .75rem; background: var(--sh-card); }
+.v3-suggestions-composer textarea { flex: 1; min-width: 0; resize: vertical; padding: .35rem; border: 0; background: transparent; color: var(--sh-foreground); font: inherit; font-size: 14px; }
+.v3-suggestions-composer button { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; flex: none; border: 0; border-radius: .5rem; background: var(--sh-primary); color: var(--sh-primary-foreground); }
+.v3-suggestions-composer button:disabled { opacity: .45; cursor: default; }
+.v3-suggestions-preview button:focus-visible, .v3-suggestions-preview textarea:focus-visible { outline: 2px solid var(--sh-ring); outline-offset: 2px; }
+@media (max-width: 480px) { .v3-suggestions-header, .v3-suggestions-views { padding-inline: .85rem; } .v3-suggestions-thread { padding: 1rem .85rem; } .v3-suggestions-options button { flex: 1 1 100%; } .v3-suggestions-composer textarea { font-size: 16px; } }
