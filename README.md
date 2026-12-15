@@ -1,177 +1,111 @@
-# Human Agent IoC Patterns
+# HAX interaction patterns
 
-Next.js pattern library for human–agent collaboration UX research.
+A Next.js pattern library for human and agent collaboration. The V3 frontend
+shows **46 retained patterns**. The MCP knowledge base covers all **112 reviewed
+entries**: 46 Keep, 51 Move, and 15 Merge.
 
-## Run locally
+## Start with V3
+
+The V3 changes are merged into **`main`**. Pull `main` to build or develop the
+current version.
 
 ```bash
-npm install
-npm run dev:restart   # kills stale servers, clears .next cache, starts dev
+git switch main
+git pull --ff-only
+npm ci
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+| Route | What you’ll find |
+| --- | --- |
+| [`/v3`](http://localhost:3000/v3) | V3 homepage |
+| [`/v3/patterns`](http://localhost:3000/v3/patterns) | The 46-pattern catalog |
+| `/v3/patterns/[id]` | Pattern guidance and interactive previews |
+| [`/v3/studio`](http://localhost:3000/v3/studio) | Pattern composition workspace |
+| [`/v3/mcp-server`](http://localhost:3000/v3/mcp-server) | Local MCP connection instructions |
+
+V1 and V2 routes are also available from the same checkout.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| [`app/(v3)/v3/`](./app/%28v3%29/v3/) | V3 routes and pages |
+| [`components/v3/`](./components/v3/) | V3 layouts and interactive previews |
+| [`components/v2/`](./components/v2/) | Shared pattern previews and Studio components |
+| [`lib/v3/frontend-catalog.ts`](./lib/v3/frontend-catalog.ts) | The 46 retained patterns shown in V3 |
+| [`lib/v3/workbook-dispositions.ts`](./lib/v3/workbook-dispositions.ts) | Move and Merge decisions and merge targets |
+| [`server/mcp-knowledge-base.ts`](./server/mcp-knowledge-base.ts) | Reference guidance and metadata for the 112 reviewed entries |
+| [`server/mcp-stdio.ts`](./server/mcp-stdio.ts) | MCP stdio entry point |
+| [`server/mcp-server.ts`](./server/mcp-server.ts) | Discovery, fetch, and live instance handling |
+| [`app/api/`](./app/api/) | HTTP routes for discovery, fetch, chat, and instances |
 
 ## MCP server
 
-The **pattern registry and instance engine** lives in [`server/mcp-server.ts`](./server/mcp-server.ts). It reads all patterns from [`lib/patterns.ts`](./lib/patterns.ts) at startup and exposes tools agents can use to discover patterns, spin up live instances, update state, and hand off between patterns.
-
-The core is a **TypeScript module**, not a daemon, Next.js API routes import it in-process. Two entrypoints wrap it:
-
-- [`server/mcp-server.ts`](./server/mcp-server.ts), run directly to verify the registry (prints a banner, no transport).
-- [`server/mcp-stdio.ts`](./server/mcp-stdio.ts), a real **MCP stdio server** (`@modelcontextprotocol/sdk`) exposing the seven tools below to any MCP client (Claude Desktop, Cursor, Windsurf, MCP Inspector).
-
-### Verify the registry
+From the repo root, run:
 
 ```bash
-npm run mcp
+npm run mcp:stdio
 ```
 
-Expect one registration line per pattern (17 total) and `Registry initialized with 17 patterns`.
-
-### Run the MCP stdio server
-
-```bash
-npm run mcp:stdio          # serves on stdio
-node scripts/smoke-mcp-stdio.mjs   # handshake + full-flow smoke test
-```
-
-Tools exposed: `discover_patterns`, `fetch_pattern`, `instantiate_pattern`, `update_instance`, `get_instance`, `list_installations`, `handoff`.
-
-Claude Desktop (`claude_desktop_config.json`):
+For a client that launches its own stdio server, use the following configuration.
+Replace both placeholder paths with the absolute path to your checkout.
 
 ```json
 {
   "mcpServers": {
     "ioc-patterns": {
       "command": "node",
+      "cwd": "/absolute/path/to/checkout",
       "args": [
         "--conditions=react-server",
-        "--import", "tsx",
-        "/abs/path/to/server/mcp-stdio.ts"
+        "--import",
+        "tsx",
+        "/absolute/path/to/checkout/server/mcp-stdio.ts"
       ]
     }
   }
 }
 ```
 
-### What it can do
+| Tool | Purpose |
+| --- | --- |
+| `discover_patterns` | Search by name or keyword and get matching slugs and metadata |
+| `fetch_pattern` | Get guidance or a live component definition by slug |
+| `instantiate_pattern` | Create an instance of a supported live component |
+| `update_instance` | Merge new fields into an instance’s state |
+| `get_instance` | Read an instance’s current state |
+| `list_installations` | List registered installations and their instances |
+| `handoff` | Pass context from one live instance to another |
 
-| Capability | Function | Description |
-|------------|----------|-------------|
-| **Discover** | `discoverComponents(query)` | Tokenized keyword search (light stemming, stop-word filtering) over pattern slugs, names, triggers, and descriptions. Returns ranked metadata (backing strength, evidence count). Handles multi-word / natural-language queries. Powers the `/advisor` chat recommendations. |
-| **Fetch** | `fetchComponent(slug)` | Full component definition: metadata, state schema, handlers, and UI text sections for one pattern. |
-| **Instantiate** | `instantiateComponent(slug, initialState, agentId?, persistent?)` | Creates a live instance with a unique ID and timestamped state. Tracks which agent installed which pattern. |
-| **Update** | `updateInstanceState(instanceId, updates)` | Deep-merges new fields into instance state (nested objects like `workspace` merge key-by-key; arrays/primitives overwrite). Bumps `state.updatedAt`. |
-| **Get** | `getInstanceState(instanceId)` | Reads the current instance snapshot. |
-| **List** | `listInstallations(agentId?)` | Lists pattern installations and instance IDs for one agent, or all agents. |
-| **Handoff** | `brokerStateHandoff(fromId, toSlug, toAgentId, context?)` | Creates a new instance on a different pattern, inheriting context from the source (e.g. Decision Ledger → Convergence Point). |
+For example, search with `discover_patterns({ "query": "References" })`, then
+call `fetch_pattern({ "slug": "nx-references" })`. The result includes the
+`merge` disposition and the target `source-attribution`, which can also be
+fetched. Both tools return `keep`, `move`, or `merge` for reviewed entries.
 
-Each registered pattern includes:
+The 112 reviewed entries are available for lookup. Live instance tools use the
+separate runtime component registry in [`lib/patterns.ts`](./lib/patterns.ts).
+Instance state is stored in memory for the lifetime of the server process.
 
-- **Triggers**, auto-generated from slug, title, and explanation for discovery
-- **State schema**, `title`, `description`, `evidence`, `context`, `workspace`, etc. (backing strength is pattern metadata only, not instance state)
-- **Handlers**, `instantiate`, `updateState`, `handoffTo`
-- **UI sections**, structured copy for chat previews and pattern cards
+The Next.js app also exposes the same lookup through
+`POST /api/patterns/discover` (`{ "query": "References" }`) and
+`GET /api/patterns/nx-references`.
 
-### HTTP API (used by the web app)
-
-When `npm run dev` is running, the MCP layer is reachable over HTTP:
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/api/patterns/discover` | POST | `{ "query": "record decisions" }` → ranked pattern matches |
-| `/api/patterns/[slug]` | GET | Full component definition for one slug |
-| `/api/instances` | POST | Instance lifecycle, see actions below |
-| `/api/chat` | POST | `{ "message": "..." }` → AI-style recommendations (uses discover + fetch internally) |
-
-**`/api/instances` actions:**
-
-```json
-{ "action": "instantiate", "slug": "decision-ledger", "initial_state": { "workspace": {} }, "agent_id": "my-agent", "persistent": true }
-{ "action": "update", "instance_id": "...", "updates": { "workspace": { "decision": "Ship OAuth" } } }
-{ "action": "get", "instance_id": "..." }
-{ "action": "list", "agent_id": "my-agent" }
-{ "action": "handoff", "from_instance_id": "...", "to_component_slug": "convergence-point", "to_agent_id": "facilitator", "context_data": {} }
-```
-
-The `/advisor` UI uses **instantiate** and **update** when you click "Try this" and save a workspace form.
-
-### Architecture
-
-```
-lib/patterns.ts          ← single source of truth (17 patterns)
-       ↓
-server/mcp-server.ts     ← registry + in-memory instances
-       ↓
-app/api/*                ← HTTP layer for the Next.js app
-       ↓
-/advisor, /gallery       ← UI
-```
-
-### Notes
-
-- **In-memory storage**, instances reset when the dev server restarts. For production, swap the `instances` / `installations` maps in `mcp-server.ts` for a database adapter.
-- **No Anthropic dependency**, the registry itself is pure TypeScript; `/api/chat` uses keyword discovery today (LLM integration can wrap the same tools).
-- **Full setup walkthrough**, see [/setup](http://localhost:3000/setup) or run the app and open `/setup`.
-
-## Deploy
-
-**GitHub:** push from this folder (remote: `IoC-patterns-and-server`).
-
-**Reviewa** (static prototype, advisor runs in-browser; instances are session-local):
+## Build and verify
 
 ```bash
-npm run deploy:reviewa
+npm test
+node scripts/smoke-mcp-stdio.mjs
+npm run build
 ```
 
-Updates https://epbhm84q.reviewa.work/
-
-## Project layout
-
-```
-app/
-  (site)/          Main site, homepage, gallery, advisor, pattern pages, setup, studio
-  (themed)/        Theme-switcher gallery at /design-system (internal reference)
-  api/             Chat + instance APIs (dev only; excluded from Reviewa export)
-components/
-  patterns/        Reference design components per pattern
-  workspaces/      Interactive advisor forms (middle column)
-  gallery/         Legacy token gallery primitives (design-system route)
-lib/               Pattern catalog, advisor logic, workspace state defaults
-scripts/           Reviewa export, static path fixes, theme verification
-server/            MCP registry core + stdio server
-```
-
-## Build
+Build the static V3 review preview with:
 
 ```bash
-npm run build            # Next.js server build → .next/
-npm run build:reviewa    # static export → out/ (runs scripts/fix-static-export-paths.mjs)
+npm run build:reviewa:v3
 ```
 
-## Routes
-
-| Route | Purpose |
-|-------|---------|
-| `/` | Homepage |
-| `/gallery` | Pattern gallery (Outshift UI) |
-| `/patterns/[slug]` | Pattern detail pages |
-| `/advisor` | Chat + interactive workspaces |
-| `/setup` | Setup guide |
-| `/design-system` | Themed component gallery (5 themes) |
-
-## Docs
-
-- [`patterns.md`](./patterns.md), numbered catalog (01–16)
-
-## What stays private
-
-This repo is **only** the Next.js pattern library. Research tooling (Dovetail export scripts, transcript CSVs, `agent.py`, interview sync state) lives **outside** this folder and is listed in `.gitignore` so it cannot be pushed by mistake.
-
-## Themes
-
-Five themes for `/design-system`: midnight, slate, signal, glass, mono.
-
-```bash
-npm run verify:themes
-```
+The export is written to `.next-reviewa-v3/`. The
+[published Reviewa catalog](https://01kxisn2.reviewa.work/v3/patterns.html)
+is the frontend review surface. Run the MCP server from a checkout to test
+discovery and fetch.
